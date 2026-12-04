@@ -1798,3 +1798,9 @@ O pacote DEVE conter schema/versão, base, head, política, prompt normativo, li
 Provedor é adaptador opcional sob CT-4: ausência, credencial ausente, timeout, falha ou saída inválida resulta em `pending`/diagnóstico, nunca aprovação. Achado válido declara arquivo, região, severidade, norma, explicação e sugestão; resultado automatizado não substitui revisão humana.
 
 Workflow distribuível usa `contents: read`, checkout sem credencial persistida, actions fixadas conforme política, timeout/concurrency e artifact temporário com retenção; `pull_request_target`, segredo implícito, escrita, push e envio externo não configurado são proibidos. Aceite cobre alteração/não alteração, draft, página, renomeação, remoção, traversal, symlink, base inválida, limites, provedor ausente, sanitização, reprodutibilidade e corpus/Git inalterados. [PENDENTE-CODIGO]
+
+## 25. Papel operacional e recursos da execução
+
+O consumidor DEVE selecionar exclusivamente a designação confiável desta execução e raiz antes da leitura especializada. SOBERANO autônomo dispensa a integração, SUPERVISOR exige designação ativa e LOCALWORKER exige despacho vinculado a job e conversa. Sinais insuficientes ou conflitantes preservam somente a governança comum até resolução pelo anfitrião. Os papéis de repositório continuam cumulativos. [PENDENTE-CODIGO]
+
+A interface condicional DEVE preservar as capacidades autorizadas do provedor, a identidade da execução e os recibos. O cálculo local de SHA-256 do escopo SW-HYBRID v1 preserva a projeção e os defaults do protocolo. Nenhuma operação deriva permissão do nome da ferramenta ou pontuação de risco do hash. [PENDENTE-CODIGO]

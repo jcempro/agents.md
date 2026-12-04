@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { closeSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import router from "../dist/.ia.rules/resources/execution-role/route.js";
+import operations from "../dist/.ia.rules/resources/execution-role/operations.js";
 const { loadExecutionRole, resolveExecutionRole } = router;
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -64,8 +66,46 @@ const noLaunch = spawnSync(process.execPath, [product, "--load"], {
 assert.equal(noLaunch.status, 2);
 assert.equal(JSON.parse(noLaunch.stdout).role, null);
 const manifest = JSON.parse(readFileSync(path.join(root, "src/.ia.rules/distribution/source-manifest.json"), "utf8"));
-for (const file of ["shared.md", "supervisor.md", "worker.md", "route.ts"]) {
+for (const file of ["shared.md", "supervisor.md", "worker.md", "route.ts", "operations.ts"]) {
   assert.ok(manifest.entries.some((item) => item.destination === files + file && item.path === item.destination));
   const source = readFileSync(path.join(root, "src", files, file), "utf8").replace(/\r\n/gu, "\n");
   assert.equal(readFileSync(path.join(root, "dist", files, file), "utf8").replace(/\r\n/gu, "\n"), source);
 }
+
+// Oracle indépendant: matérialisation littérale ordonnée des champs de delegation-policy.mts v1.
+const repoPath = process.platform === "win32" ? path.resolve(root).toLowerCase() : path.resolve(root);
+const request = { repoPath: root, task: "ação", thread_id: threadId, provided_evidence: {content: " x ", source: " y "},
+  maintenance_supervision: { version: 1, criticality: 4, scope_sha256: "anterior" },
+  response_contract: {version: 1}, authorized_commands: [{id: "check"}] };
+const oracle = { assessment: {criticality: 4, version: 1}, authorized_commands: [{id: "check", mode: "write", network: false, repeatable: false}],
+  command_sequence: [], commit_policy: "worker", expect_changes: false, mode: "read-only", provided_evidence: {content: "x", source: "y"},
+  repoPath, required_change_paths: [], required_command_ids: [], required_read_paths: [], response_contract: {version: 1}, task: "ação", thread_id: threadId };
+const digest = createHash("sha256").update(JSON.stringify(oracle)).digest("hex");
+assert.equal(operations.scopeHash(request), digest);
+assert.notEqual(operations.scopeHash({...request, mode: "write"}), digest);
+assert.throws(() => operations.scopeHash({...request, provided_evidence: {}}));
+const hashed = spawnSync(process.execPath, [path.join(root, "dist", files, "operations.js"), "--hash-base64",
+  Buffer.from(JSON.stringify(request)).toString("base64")], {encoding:"utf8"});
+assert.equal(hashed.status, 0, hashed.stderr);
+assert.equal(hashed.stdout.trim(), digest);
+
+const receipt = Object.freeze({status:"COMPLETED", revision: 3});
+const calls = [];
+const host = { ownsJob: (thread, job) => thread === threadId && job === jobId,
+  authorize(context) {
+    if (context.name === "local_delete") return undefined;
+    return () => { calls.push(context); return receipt; };
+  } };
+const sup = {...identity, supervisor}, worker = {...identity, dispatch};
+const call = (launch, name, args) => operations.invokeOperation(launch, root, host, name, args);
+assert.equal(call(sup, "local_analyze", request), receipt);
+assert.equal(calls[0].args, request);
+assert.equal(call(sup, "local_review", {job_id:jobId, reviewer_thread_id:threadId, reviewer_repo_path:root}), receipt);
+assert.equal(call(worker, "read_file", {path:"AGENTS.md"}), receipt);
+assert.equal(calls.at(-1).jobId, jobId);
+for (const [launch, name, args] of [
+  [worker, "local_review", {}], [sup, "read_file", {}], [{...identity, autonomous:true}, "local_monitor", {}],
+  [sup, "local_status", {job_id:threadId}], [sup, "local_delete", {job_id:jobId}],
+  [sup, "local_analyze", {...request, thread_id:jobId}], [sup, "local_analyze", {...request,repoPath:tmpdir()}],
+]) assert.throws(() => call(launch, name, args));
+assert.equal(calls.length, 3);
