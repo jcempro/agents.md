@@ -19,7 +19,7 @@
         "contents:write"
       ],
       "install": "managed-copy",
-      "sha256": "1a4fdb346c6ee6dbb5700faec5e72e572d8fe0e963ab7986b8098fe3ff39534a"
+      "sha256": "69f90bd7ac9b518546e74f8fc3e6fce6c42018e6431d2f4b90e8c4903c0c5d90"
     },
     {
       "id": "rcf-trace",

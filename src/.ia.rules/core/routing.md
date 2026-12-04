@@ -56,7 +56,9 @@ Linguagem natural com modalidade RFC 2119 e referências `MN-*` permanece canôn
 
 Aplicar `MN-UNIT`, `MN-DISC` e `MN-EVID`. O entrypoint permanece em até 400 tokens, medidos em UTF-8/LF por `tiktoken 0.13.0` com `o200k_base`; índice, mapa e teste DEVEM declarar e validar os mesmos parâmetros. Regra que exceda o teto ingressa no módulo coeso aplicável sem perda de sujeito, modalidade, condição, exceção, precedência ou aceite.
 
-O índice expõe somente metadados necessários à seleção. Skill, Subagent, estado, execução longa, visual, terceiro, edição autoral, fala ou auditoria de custo aplicável deriva diretamente do entrypoint; corpo e recurso auxiliar só entram após o gatilho material. Rota falsa, cadeia profunda, ciclo, leitura integral preventiva ou recurso carregado por proximidade são proibidos. Falha de rota, conflito, baixa confiança ou índice/cache inválido aciona o fallback integral já declarado.
+Para seleção, `../generated/discovery.json` expõe autoridade, raiz, nós sem medições, arestas e fallback do índice canônico. Use a visão da mesma revisão validada por geração ou instalação íntegra; sem essa evidência, consulte o índice diretamente. O SHA-256 identifica o índice em UTF-8/LF. Hashes de módulos, guardas, métricas e caminhos calculados estão no índice. Divergência invalida a visão e aciona a recuperação integral de §1.
+
+Skill, Subagent, estado, execução longa, visual, terceiro, edição autoral, fala ou auditoria de custo aplicável deriva diretamente do entrypoint; corpo e recurso auxiliar só entram após o gatilho material. Rota falsa, cadeia profunda, ciclo, leitura integral preventiva ou recurso carregado por proximidade são proibidos. Falha de rota, conflito, baixa confiança ou índice/cache inválido aciona o fallback integral já declarado.
 
 ## 9. Matriz de escolha
 

@@ -7,6 +7,7 @@ on:
       - AGENTS.md
       - .ia.rules/**/*.md
       - .ia.rules/normative-index.json
+      - .ia.rules/generated/discovery.json
       - .ia.rules/core/formats/normative-index.v1.schema.json
       - .ia.rules/scenarios/governance/scripts/normative-graph.py
       - .ia.rules/scenarios/governance/scripts/requirements-normative-graph.txt

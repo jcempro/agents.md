@@ -12,7 +12,9 @@ function main() {
   const root = path.join(__dirname, "..");
   const indexPath = path.join(root, "src", ".ia.rules", "normative-index.json");
   const mapPath = path.join(root, "src", ".ia.rules", "generated", "normative-map.md");
-  const before = [hash(indexPath), hash(mapPath), hash(path.join(root, "README.md"))];
+  const discoveryPath = path.join(path.dirname(mapPath), "discovery.json");
+  const generatedFiles = [indexPath, discoveryPath, mapPath, path.join(root, "README.md")];
+  const before = generatedFiles.map(hash);
   const result = childProcess.spawnSync("python", [
     path.join(root, "src", ".ia.rules", "scenarios", "governance", "scripts", "normative-graph.py"),
     "--check",
@@ -29,9 +31,26 @@ function main() {
   assert.equal(result.status, 0, result.stderr || result.stdout);
   assert.match(result.stdout, /NORMATIVE_GRAPH_OK/u);
   assert.match(result.stdout, /\| tipo \| mínimo \| média \| mediana \| desvio padrão \| máximo \|/u);
-  assert.deepEqual([hash(indexPath), hash(mapPath), hash(path.join(root, "README.md"))], before);
+  assert.deepEqual(generatedFiles.map(hash), before);
   const indexText = fs.readFileSync(indexPath, "utf8");
   const index = JSON.parse(indexText);
+  const discovery = JSON.parse(fs.readFileSync(discoveryPath, "utf8"));
+  const schema = JSON.parse(fs.readFileSync(path.join(root, "src", ".ia.rules", "core", "formats",
+    "normative-index.v1.schema.json"), "utf8"));
+  const selectionFields = schema.properties.nodes.items.required;
+  assert.deepStrictEqual(discovery, {
+    schema: "agents-normative-discovery/v1",
+    source: "../normative-index.json",
+    indexSha256: crypto.createHash("sha256").update(indexText.replace(/\r\n/gu, "\n")).digest("hex"),
+    authority: index.authority,
+    root: index.root,
+    nodes: index.nodes.map((node) => Object.fromEntries(selectionFields.map((key) => [key, node[key]]))),
+    edges: index.edges,
+    fallback: index.fallback,
+  });
+  assert.equal(path.resolve(path.dirname(discoveryPath), discovery.source), indexPath);
+  const distributedView = path.join(root, "dist", ".ia.rules", "generated", "discovery.json");
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(distributedView, "utf8")), discovery);
   const recordLines = indexText.split(/\r?\n/u)
     .filter((line) => line.startsWith('{"'))
     .map((line) => JSON.parse(line.replace(/,$/u, "")));

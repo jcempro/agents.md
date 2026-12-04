@@ -6,6 +6,7 @@ on:
       - src/AGENTS.md
       - src/.ia.rules/**/*.md
       - src/.ia.rules/normative-index.json
+      - src/.ia.rules/generated/discovery.json
       - src/.ia.rules/core/formats/normative-index.v1.schema.json
       - src/.ia.rules/scenarios/governance/scripts/normative-graph.py
       - src/.ia.rules/scenarios/governance/scripts/requirements-normative-graph.txt

@@ -1,17 +1,17 @@
 # Mapa normativo gerado
 
-Origem: `3e29256ede9ea9778a7d8596f17cb1f7079abbe183658181cf8d6441c100b19b`; revisão: `3f61e8f`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
+Origem: `ef9cd805393e5d3dd84b9a836486471f07338eb9d2de8bb4c17b24a1fd224dc9`; revisão: `16bd409`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
 
 Custos são tokens acumulados do conteúdo efetivamente carregado. Aresta passiva lê o nó integral; imediata lê até seu marcador inclusivo; folha e híbrido terminal incluem conteúdo integral; rotas distintas permanecem separadas e um nó compartilhado não é contado duas vezes na mesma rota.
 
 ```mermaid
 flowchart TD
-  core_agents["core.agents\nhybrid\n399 tokens"]
+  core_agents["core.agents\nhybrid\n400 tokens"]
   core_agents_full["core.agents-full\nleaf\n8194 tokens"]
   core_authority["core.authority\nleaf\n1130 tokens"]
   core_microconcepts["core.microconcepts\nleaf\n3433 tokens"]
   core_contracts["core.contracts\nleaf\n2069 tokens"]
-  core_routing["core.routing\nleaf\n1844 tokens"]
+  core_routing["core.routing\nleaf\n1936 tokens"]
   core_update["core.update\nleaf\n2172 tokens"]
   role_final["role.final\nleaf\n663 tokens"]
   role_constructor["role.constructor\nderivation\n930 tokens"]
@@ -105,55 +105,55 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 
 | Terminal | Rotas | Mínimo | Média | Mediana | Desvio padrão | Máximo |
 |---|---:|---:|---:|---:|---:|---:|
-| Folha | 39 | 498 | 1587.26 | 1127 | 1397.32 | 8593 |
-| Híbrido | 6 | 399 | 1279.67 | 1479.5 | 519.55 | 1866 |
+| Folha | 39 | 499 | 1590.62 | 1128 | 1398.5 | 8594 |
+| Híbrido | 6 | 400 | 1280.67 | 1480.5 | 519.55 | 1867 |
 
 ## Caminhos
 
 | ID | Rota | Terminal | Tokens |
 |---|---|---|---:|
-| path-001 | core.agents | hybrid | 399 |
-| path-002 | core.agents → core.authority | leaf | 1529 |
-| path-003 | core.agents → core.routing | leaf | 2243 |
-| path-004 | core.agents → core.microconcepts | leaf | 3832 |
-| path-005 | core.agents → core.contracts | leaf | 2468 |
-| path-006 | core.agents → role.final | leaf | 1062 |
-| path-007 | core.agents → role.constructor → scenario.constructor-operation | leaf | 2231 |
-| path-008 | core.agents → scenario.request-lifecycle | hybrid | 1362 |
-| path-009 | core.agents → scenario.request-lifecycle → scenario.refused-decisions | leaf | 2563 |
-| path-010 | core.agents → scenario.official-gap | leaf | 954 |
-| path-011 | core.agents → scenario.upstream-sharing | hybrid | 1597 |
-| path-012 | core.agents → scenario.upstream-sharing → scenario.issue-lifecycle | leaf | 2056 |
-| path-013 | core.agents → core.update | leaf | 2571 |
-| path-014 | core.agents → resource.scripts | hybrid | 1866 |
-| path-015 | core.agents → resource.scripts → meta.cli | leaf | 2005 |
-| path-016 | core.agents → resource.workflows | leaf | 1272 |
-| path-017 | core.agents → resource.traceability | leaf | 1364 |
-| path-018 | core.agents → scenario.release | hybrid | 1667 |
-| path-019 | core.agents → scenario.release → capability.package-registry | leaf | 2124 |
-| path-020 | core.agents → scenario.application-update | leaf | 797 |
-| path-021 | core.agents → scenario.content-publication | leaf | 821 |
-| path-022 | core.agents → scenario.web-page-like | hybrid | 787 |
-| path-023 | core.agents → scenario.web-page-like → capability.web-browser | leaf | 2188 |
-| path-024 | core.agents → scenario.web-page-like → capability.web-static | leaf | 1069 |
-| path-025 | core.agents → scenario.web-page-like → capability.web-editorial | leaf | 1854 |
-| path-026 | core.agents → meta.build | leaf | 636 |
-| path-027 | core.agents → meta.ia | leaf | 506 |
-| path-028 | core.agents → meta.maintenance | leaf | 499 |
-| path-029 | core.agents → meta.publish | leaf | 534 |
-| path-030 | core.agents → meta.release | leaf | 560 |
-| path-031 | core.agents → meta.update | leaf | 600 |
-| path-032 | core.agents → meta.upstream | leaf | 528 |
-| path-033 | core.agents → meta.validation | leaf | 498 |
-| path-034 | core.agents → bootstrap.init-repo | leaf | 3376 |
-| path-035 | core.agents → resource.skills | leaf | 960 |
-| path-036 | core.agents → resource.subagents | leaf | 915 |
-| path-037 | core.agents → resource.long-running | leaf | 910 |
-| path-038 | core.agents → resource.external-tools | leaf | 824 |
-| path-039 | core.agents → scenario.state-and-todo | leaf | 1430 |
-| path-040 | core.agents → scenario.visual-precision | leaf | 852 |
-| path-041 | core.agents → core.agents-full | leaf | 8593 |
-| path-042 | core.agents → resource.editorial-authoring | leaf | 1118 |
-| path-043 | core.agents → resource.spoken-normalization | leaf | 1207 |
-| path-044 | core.agents → resource.context-cost-audit | leaf | 1227 |
-| path-045 | core.agents → resource.editorial-review | leaf | 1127 |
+| path-001 | core.agents | hybrid | 400 |
+| path-002 | core.agents → core.authority | leaf | 1530 |
+| path-003 | core.agents → core.routing | leaf | 2336 |
+| path-004 | core.agents → core.microconcepts | leaf | 3833 |
+| path-005 | core.agents → core.contracts | leaf | 2469 |
+| path-006 | core.agents → role.final | leaf | 1063 |
+| path-007 | core.agents → role.constructor → scenario.constructor-operation | leaf | 2232 |
+| path-008 | core.agents → scenario.request-lifecycle | hybrid | 1363 |
+| path-009 | core.agents → scenario.request-lifecycle → scenario.refused-decisions | leaf | 2564 |
+| path-010 | core.agents → scenario.official-gap | leaf | 955 |
+| path-011 | core.agents → scenario.upstream-sharing | hybrid | 1598 |
+| path-012 | core.agents → scenario.upstream-sharing → scenario.issue-lifecycle | leaf | 2057 |
+| path-013 | core.agents → core.update | leaf | 2572 |
+| path-014 | core.agents → resource.scripts | hybrid | 1867 |
+| path-015 | core.agents → resource.scripts → meta.cli | leaf | 2006 |
+| path-016 | core.agents → resource.workflows | leaf | 1273 |
+| path-017 | core.agents → resource.traceability | leaf | 1365 |
+| path-018 | core.agents → scenario.release | hybrid | 1668 |
+| path-019 | core.agents → scenario.release → capability.package-registry | leaf | 2125 |
+| path-020 | core.agents → scenario.application-update | leaf | 798 |
+| path-021 | core.agents → scenario.content-publication | leaf | 822 |
+| path-022 | core.agents → scenario.web-page-like | hybrid | 788 |
+| path-023 | core.agents → scenario.web-page-like → capability.web-browser | leaf | 2189 |
+| path-024 | core.agents → scenario.web-page-like → capability.web-static | leaf | 1070 |
+| path-025 | core.agents → scenario.web-page-like → capability.web-editorial | leaf | 1855 |
+| path-026 | core.agents → meta.build | leaf | 637 |
+| path-027 | core.agents → meta.ia | leaf | 507 |
+| path-028 | core.agents → meta.maintenance | leaf | 500 |
+| path-029 | core.agents → meta.publish | leaf | 535 |
+| path-030 | core.agents → meta.release | leaf | 561 |
+| path-031 | core.agents → meta.update | leaf | 601 |
+| path-032 | core.agents → meta.upstream | leaf | 529 |
+| path-033 | core.agents → meta.validation | leaf | 499 |
+| path-034 | core.agents → bootstrap.init-repo | leaf | 3377 |
+| path-035 | core.agents → resource.skills | leaf | 961 |
+| path-036 | core.agents → resource.subagents | leaf | 916 |
+| path-037 | core.agents → resource.long-running | leaf | 911 |
+| path-038 | core.agents → resource.external-tools | leaf | 825 |
+| path-039 | core.agents → scenario.state-and-todo | leaf | 1431 |
+| path-040 | core.agents → scenario.visual-precision | leaf | 853 |
+| path-041 | core.agents → core.agents-full | leaf | 8594 |
+| path-042 | core.agents → resource.editorial-authoring | leaf | 1119 |
+| path-043 | core.agents → resource.spoken-normalization | leaf | 1208 |
+| path-044 | core.agents → resource.context-cost-audit | leaf | 1228 |
+| path-045 | core.agents → resource.editorial-review | leaf | 1128 |

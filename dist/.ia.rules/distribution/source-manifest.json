@@ -1031,6 +1031,24 @@
       ]
     },
     {
+      "path": ".ia.rules/generated/discovery.json",
+      "profile": "consumer-core",
+      "destination": ".ia.rules/generated/discovery.json",
+      "purpose": "metadados do índice canônico para seleção normativa",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "always",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "derived-current"
+      ]
+    },
+    {
       "path": ".ia.rules/generated/normative-map.md",
       "profile": "consumer-core",
       "destination": ".ia.rules/generated/normative-map.md",
