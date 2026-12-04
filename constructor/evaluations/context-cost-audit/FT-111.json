@@ -1,0 +1,340 @@
+{
+  "produto": "1de58baa920db2d146bec83db113581497b6b90e",
+  "baseline": "b89c802ad48fd9335e68bb39b3623c07b53bb90a",
+  "revisões": [
+    "b89c802ad48fd9335e68bb39b3623c07b53bb90a",
+    "fbaedcd",
+    "c4fad2b",
+    "2d7dd83",
+    "da03225",
+    "1de58baa920db2d146bec83db113581497b6b90e"
+  ],
+  "método": {
+    "fonte": "Git blobs, tiktoken 0.13.0, o200k_base, alvo gpt-4o, UTF-8/LF. Soma por arquivo transmitido separadamente e deduplicado por path.",
+    "cenários": "constructor/evaluations/context-cost-audit/experiment.json, listas units e scenarios da baseline. Mesmos inputs de estado/RCF da baseline em todas as comparações.",
+    "acréscimos_comuns": [
+      ".ia.rules/state/decisions/refused/index.json",
+      "src/.ia.rules/core/contracts.md",
+      "src/.ia.rules/core/concepts/microconceitos.md",
+      "src/.ia.rules/core/routing.md",
+      "RCF.md"
+    ],
+    "papel_construtor_adiciona": [
+      "src/.ia.rules/scenarios/governance/constructor-operation.md",
+      "src/.ia.rules/meta/build.md"
+    ],
+    "seleção": "Antes do ciclo 3, acrescentar o índice canônico. A partir do ciclo 3, acrescentar a visão validada. recovery acrescenta todos os 46 módulos e o índice completo. continued-audit considera todas as unidades e a rota já validadas e retidas nesta solicitação. Pesos unitários experimentais.",
+    "limites": "O ensaio lê RCF, contratos e microconceitos integrais para fixar uma carga comum conservadora. Cada leitura é uma abertura lógica de arquivo do ensaio. Tokens medem os buffers serializados; retenção e economia paga dependem de transmissão e política de cache reais."
+  },
+  "arquivos": {
+    "b89c802ad48fd9335e68bb39b3623c07b53bb90a": {
+      "canônico": {
+        "bytes": 68399,
+        "tokens": 18938,
+        "sha256": "8d2719ecccb7c1da61c4c2ff6bf017c7bd18868c068df6ad091ca68b4d43e739"
+      },
+      "visão": null
+    },
+    "fbaedcd": {
+      "canônico": {
+        "bytes": 44046,
+        "tokens": 12012,
+        "sha256": "4f341edaea759364139c9941d7e2a09078412a7060ea5d0640c64153e0ebcc28"
+      },
+      "visão": null
+    },
+    "c4fad2b": {
+      "canônico": {
+        "bytes": 44144,
+        "tokens": 12031,
+        "sha256": "5c32e3447cb26537b8f784e0f72bd740802075c4b315827629e7d45bc46754a4"
+      },
+      "visão": null
+    },
+    "2d7dd83": {
+      "canônico": {
+        "bytes": 44143,
+        "tokens": 12018,
+        "sha256": "a388681cbe7ec3bf34ef47b5b2af3b5d5546c01e66ddf883217dcbb0e2a0a87c"
+      },
+      "visão": {
+        "bytes": 18961,
+        "tokens": 4542,
+        "sha256": "a30bf4b7ac279b5069365dd57bdc0cb1745635ec8044ef82e6321ce497b4aead"
+      }
+    },
+    "da03225": {
+      "canônico": {
+        "bytes": 44144,
+        "tokens": 12032,
+        "sha256": "ab85d800cfe64fb8d31eac57888f6d15b2331a1ccdd9345d6e259a625bc9fa4d"
+      },
+      "visão": {
+        "bytes": 18961,
+        "tokens": 4540,
+        "sha256": "41c6c37119a7589714201c0a62a6579aeac5b8b043bbee5ee28145d40e9f5484"
+      }
+    },
+    "1de58baa920db2d146bec83db113581497b6b90e": {
+      "canônico": {
+        "bytes": 44144,
+        "tokens": 12034,
+        "sha256": "f8fd173acfcf3c65a53b66ea554f2c3c6f1bbe5767b97b64319257ad4dcdf13a"
+      },
+      "visão": {
+        "bytes": 18961,
+        "tokens": 4540,
+        "sha256": "6838fbb454f82cb0654f38283705800bca55588117ffc14fe7b74c2d913a2ca9"
+      }
+    }
+  },
+  "cenários": {
+    "cold-audit": {
+      "b89c802ad48fd9335e68bb39b3623c07b53bb90a": {
+        "tokens": 99069,
+        "bytes": 417549,
+        "leituras": 17
+      },
+      "fbaedcd": {
+        "tokens": 92143,
+        "bytes": 393196,
+        "leituras": 17
+      },
+      "c4fad2b": {
+        "tokens": 92162,
+        "bytes": 393278,
+        "leituras": 17
+      },
+      "2d7dd83": {
+        "tokens": 84766,
+        "bytes": 368535,
+        "leituras": 17
+      },
+      "da03225": {
+        "tokens": 84764,
+        "bytes": 368548,
+        "leituras": 17
+      },
+      "1de58baa920db2d146bec83db113581497b6b90e": {
+        "tokens": 84764,
+        "bytes": 368548,
+        "leituras": 17
+      }
+    },
+    "continued-audit": {
+      "b89c802ad48fd9335e68bb39b3623c07b53bb90a": {
+        "tokens": 0,
+        "bytes": 0,
+        "leituras": 0
+      },
+      "fbaedcd": {
+        "tokens": 0,
+        "bytes": 0,
+        "leituras": 0
+      },
+      "c4fad2b": {
+        "tokens": 0,
+        "bytes": 0,
+        "leituras": 0
+      },
+      "2d7dd83": {
+        "tokens": 0,
+        "bytes": 0,
+        "leituras": 0
+      },
+      "da03225": {
+        "tokens": 0,
+        "bytes": 0,
+        "leituras": 0
+      },
+      "1de58baa920db2d146bec83db113581497b6b90e": {
+        "tokens": 0,
+        "bytes": 0,
+        "leituras": 0
+      }
+    },
+    "todo-operation": {
+      "b89c802ad48fd9335e68bb39b3623c07b53bb90a": {
+        "tokens": 105466,
+        "bytes": 446766,
+        "leituras": 16
+      },
+      "fbaedcd": {
+        "tokens": 98540,
+        "bytes": 422413,
+        "leituras": 16
+      },
+      "c4fad2b": {
+        "tokens": 98559,
+        "bytes": 422495,
+        "leituras": 16
+      },
+      "2d7dd83": {
+        "tokens": 91163,
+        "bytes": 397752,
+        "leituras": 16
+      },
+      "da03225": {
+        "tokens": 91161,
+        "bytes": 397765,
+        "leituras": 16
+      },
+      "1de58baa920db2d146bec83db113581497b6b90e": {
+        "tokens": 91161,
+        "bytes": 397765,
+        "leituras": 16
+      }
+    },
+    "recovery": {
+      "b89c802ad48fd9335e68bb39b3623c07b53bb90a": {
+        "tokens": 131723,
+        "bytes": 563789,
+        "leituras": 52
+      },
+      "fbaedcd": {
+        "tokens": 124797,
+        "bytes": 539436,
+        "leituras": 52
+      },
+      "c4fad2b": {
+        "tokens": 124816,
+        "bytes": 539518,
+        "leituras": 52
+      },
+      "2d7dd83": {
+        "tokens": 124896,
+        "bytes": 539957,
+        "leituras": 52
+      },
+      "da03225": {
+        "tokens": 124918,
+        "bytes": 540071,
+        "leituras": 52
+      },
+      "1de58baa920db2d146bec83db113581497b6b90e": {
+        "tokens": 124920,
+        "bytes": 540071,
+        "leituras": 52
+      }
+    },
+    "resume": {
+      "b89c802ad48fd9335e68bb39b3623c07b53bb90a": {
+        "tokens": 97301,
+        "bytes": 410030,
+        "leituras": 15
+      },
+      "fbaedcd": {
+        "tokens": 90375,
+        "bytes": 385677,
+        "leituras": 15
+      },
+      "c4fad2b": {
+        "tokens": 90394,
+        "bytes": 385759,
+        "leituras": 15
+      },
+      "2d7dd83": {
+        "tokens": 82998,
+        "bytes": 361016,
+        "leituras": 15
+      },
+      "da03225": {
+        "tokens": 82996,
+        "bytes": 361029,
+        "leituras": 15
+      },
+      "1de58baa920db2d146bec83db113581497b6b90e": {
+        "tokens": 82996,
+        "bytes": 361029,
+        "leituras": 15
+      }
+    },
+    "historical-query": {
+      "b89c802ad48fd9335e68bb39b3623c07b53bb90a": {
+        "tokens": 91947,
+        "bytes": 383856,
+        "leituras": 11
+      },
+      "fbaedcd": {
+        "tokens": 85021,
+        "bytes": 359503,
+        "leituras": 11
+      },
+      "c4fad2b": {
+        "tokens": 85040,
+        "bytes": 359585,
+        "leituras": 11
+      },
+      "2d7dd83": {
+        "tokens": 77644,
+        "bytes": 334842,
+        "leituras": 11
+      },
+      "da03225": {
+        "tokens": 77642,
+        "bytes": 334855,
+        "leituras": 11
+      },
+      "1de58baa920db2d146bec83db113581497b6b90e": {
+        "tokens": 77642,
+        "bytes": 334855,
+        "leituras": 11
+      }
+    }
+  },
+  "leitura_local": {
+    "método": "CPython 3.14.0, Windows AMD64. Cópias UTF-8/LF dos blobs, cache de arquivos do SO aquecido. 11 grupos rotativos de 150 Path.read_bytes + json.loads por variante. Mediana de parede e CPU; pico de uma execução em tracemalloc, fora da cronometragem.",
+    "colunas": [
+      "parede_µs",
+      "CPU_µs",
+      "pico_bytes"
+    ],
+    "baseline": [
+      976,
+      938,
+      251064
+    ],
+    "da03225_completo": [
+      907,
+      938,
+      227047
+    ],
+    "final_completo": [
+      927,
+      938,
+      227047
+    ],
+    "final_visão": [
+      512,
+      521,
+      101457
+    ]
+  },
+  "reexecução_gerador": {
+    "método": "materialize(write=True, check=True) com fontes do mesmo commit e cópias em LF. Observação de Path.replace e tamanho do temporário.",
+    "da03225": {
+      "substituições": 4,
+      "bytes": 99652
+    },
+    "final": {
+      "substituições": 0,
+      "bytes": 0
+    }
+  },
+  "seleção_local_exata": {
+    "id": "scenario.web-page-like",
+    "método": "Serializar sem espaços o objeto {node,edges}, removendo bytes/guard/sha256/tokens do nó, com arestas em que from ou to corresponde ao ID. Não é uma rota executável isolada.",
+    "bytes_antes_e_depois": 784,
+    "tokens_antes_e_depois": 188
+  },
+  "integridade": {
+    "módulos": 46,
+    "arestas": 45,
+    "rotas": 45,
+    "microconceitos_nomeados": 21,
+    "suítes": 31,
+    "referências_corrigidas": 11,
+    "teto_entrypoint": 400,
+    "diff_original_produto": "46 IDs, ordem e papéis, topologia, modos, escopos e ação de fallback comparados. Dois gatilhos expandidos segundo core.routing §1. Nos nove módulos de remissões, a única diferença textual são os destinos e a identificação de §17 em core.update. Dois módulos adicionais registram o novo caminho de descoberta e recuperação. Demais fontes normativas com mesmo SHA-256."
+  }
+}
