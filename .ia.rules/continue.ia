@@ -238,3 +238,9 @@ release=pendente
   1/2 Commitar e publicar desenvolvimento [pendente]
   2/2 Incluir em release e encerrar issue [pendente]
 pendencias=Iniciar desenvolvimento e executar o plano da issue.
+
+FT-111|nome=Consulta econômica à cadeia normativa|escopo=Tecnico|status=concluida|validacao=pendente_desenvolvedor
+resultado=Descoberta e remissões verificadas; produto 1de58ba, auditoria 4028cf7. Detalhe: constructor/evaluations/context-cost-audit/FT-111.md.
+
+FT-112|nome=Representação física do índice v1|escopo=Tecnico|status=concluida|validacao=pendente_desenvolvedor
+resultado=Índice compacto e escrita idempotente; ver constructor/evaluations/context-cost-audit/FT-111.json.
