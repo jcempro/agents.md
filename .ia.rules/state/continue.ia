@@ -263,3 +263,13 @@ FT-110|nome=Integração e aceite de solicitações compactas|tipo=validacao_int
 objetivo=Comprovar redução contextual, integridade, paths únicos, retenção, migração, distribuição e ausência de regressão das FTs 104 a 109.
 origem=.ia.rules/state/requests/FT-107/request.md; depende=FT-105,FT-106,FT-109.
 pendencias=Implementações dependentes concluídas e autorização humana nova.
+
+FT-111|nome=Consulta econômica à cadeia normativa|tipo=implementacao_normativa|escopo=Tecnico|status=em_andamento|criado_em=2026-12-03T21:43:35-03:00
+origem=.ia.rules/state/requests/FT-111/request.md|sha256=E5F8678C2761560E3EF24FCF816D9557E72592B46FAD29741BFF87166592D139
+1/2 Medir alternativas e preservar o contrato vigente de descoberta (RCF §§18 e 21).
+2/2 Explicitar no entrypoint a consulta seletiva já prevista, conferir todos os gatilhos e concluir integração.
+
+FT-112|nome=Representação física do índice v1|tipo=implementacao_codigo|escopo=Tecnico|status=em_andamento|criado_em=2026-12-03T21:43:36-03:00
+origem=.ia.rules/state/requests/FT-111/request.md|autorizacao=execucao_direta_ponta_a_ponta
+1/2 Aplicar fluxo mecânico reduzido à serialização do índice sob contrato já vigente. Gerar e conferir derivados.
+2/2 Comparar dados, rotas, integridade, custo frio e reuso com a baseline antes da evolução editorial FT-111.
