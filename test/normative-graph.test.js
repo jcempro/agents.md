@@ -133,7 +133,7 @@ function main() {
     populationStandardDeviation: null,
     max: null,
   });
-  const writeTest = childProcess.spawnSync("python", [path.join(__dirname, "normative-graph-write.py")], {
+  const writeTest = childProcess.spawnSync("python", ["-B", path.join(__dirname, "normative-graph-write.py")], {
     cwd: root,
     encoding: "utf8",
     env: { ...process.env, PYTHONPATH: path.join(root, ".ia.rules", "cache", "python"), PYTHONUTF8: "1" },
