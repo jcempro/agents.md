@@ -1,6 +1,6 @@
 # Núcleo — Microconceitos normativos
 
-Extensão direta de `./AGENTS.md` §2. Identificadores são estáveis; citação incorpora integralmente somente a seção identificada e suas dependências explícitas, conforme `MN-REF`. Proximidade no arquivo NÃO autoriza carregar outro conceito.
+Extensão direta de `../../agents.inc.md` §2. Identificadores são estáveis; citação incorpora integralmente somente a seção identificada e suas dependências explícitas, conforme `MN-REF`. Proximidade no arquivo NÃO autoriza carregar outro conceito.
 
 ## MN-2119 — modalidade exclusiva
 

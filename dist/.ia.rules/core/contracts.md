@@ -1,6 +1,6 @@
 # Contratos de composição e extensibilidade
 
-Extensão de `./AGENTS.md` §§17–18. Cenário é composição tipada de capacidades; herança só PODE existir em cadeia única comprovadamente estável. Cenário de borda, inclusive Web Page Like, NÃO DEVE simular herança múltipla: DEVE declarar capacidades, ordem e adaptações.
+Extensão de `../agents.inc.md` §§17–18. Cenário é composição tipada de capacidades; herança só PODE existir em cadeia única comprovadamente estável. Cenário de borda, inclusive Web Page Like, NÃO DEVE simular herança múltipla: DEVE declarar capacidades, ordem e adaptações.
 
 ## CT-1 — Camadas
 

@@ -47,6 +47,21 @@ assert.match(activeEntrypoint, /CURRENT\/CONSUMED.*SOURCE\/DEVELOPED/u);
 assert.match(sourceEntrypoint, /CURRENT\/CONSUMED.*SOURCE\/DEVELOPED/u);
 assert.doesNotMatch(activeEntrypoint, /^## 18\. API operacional/mu);
 
+// A remissão numerada deve chegar ao título existente na fonte indicada (MN-REF).
+const sourceRoot = path.join(root, "src");
+for (const node of index.nodes) {
+  const source = path.join(sourceRoot, node.path);
+  const references = readLf(source).matchAll(/`([^`\n]*(?:AGENTS\.md|agents\.inc\.md))` §§?(\d+(?:\.\d+)*(?:(?:–|, )\d+(?:\.\d+)*)*)/gu);
+  for (const [, location, sections] of references) {
+    const base = location === "./AGENTS.md" || location.startsWith("./.ia.rules/") ? sourceRoot : path.dirname(source);
+    const target = readLf(path.resolve(base, location));
+    const headings = new Set(Array.from(target.matchAll(/^#{2,6} (\d+(?:\.\d+)*)[. ]/gmu), (match) => match[1]));
+    for (const section of sections.split(/–|, /u)) {
+      assert.ok(headings.has(section), `${node.path}: ${location} §${section}`);
+    }
+  }
+}
+
 const directUnits = [
   "resource.skills",
   "resource.subagents",

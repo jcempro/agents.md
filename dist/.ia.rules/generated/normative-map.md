@@ -1,6 +1,6 @@
 # Mapa normativo gerado
 
-Origem: `ef9cd805393e5d3dd84b9a836486471f07338eb9d2de8bb4c17b24a1fd224dc9`; revisão: `16bd409`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
+Origem: `77f3e5496ef2039084dc5475a0e763b32144e771bced3aafbed25e21e671242c`; revisão: `f52e4f7`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
 
 Custos são tokens acumulados do conteúdo efetivamente carregado. Aresta passiva lê o nó integral; imediata lê até seu marcador inclusivo; folha e híbrido terminal incluem conteúdo integral; rotas distintas permanecem separadas e um nó compartilhado não é contado duas vezes na mesma rota.
 
@@ -12,7 +12,7 @@ flowchart TD
   core_microconcepts["core.microconcepts\nleaf\n3433 tokens"]
   core_contracts["core.contracts\nleaf\n2069 tokens"]
   core_routing["core.routing\nleaf\n1936 tokens"]
-  core_update["core.update\nleaf\n2172 tokens"]
+  core_update["core.update\nleaf\n2178 tokens"]
   role_final["role.final\nleaf\n663 tokens"]
   role_constructor["role.constructor\nderivation\n930 tokens"]
   scenario_constructor_operation["scenario.constructor-operation\nleaf\n902 tokens"]
@@ -37,8 +37,8 @@ flowchart TD
   capability_package_registry["capability.package-registry\nleaf\n457 tokens"]
   scenario_application_update["scenario.application-update\nleaf\n398 tokens"]
   scenario_content_publication["scenario.content-publication\nleaf\n422 tokens"]
-  scenario_web_page_like["scenario.web-page-like\nhybrid\n388 tokens"]
-  capability_web_browser["capability.web-browser\nleaf\n1401 tokens"]
+  scenario_web_page_like["scenario.web-page-like\nhybrid\n389 tokens"]
+  capability_web_browser["capability.web-browser\nleaf\n1402 tokens"]
   capability_web_static["capability.web-static\nleaf\n282 tokens"]
   capability_web_editorial["capability.web-editorial\nleaf\n1067 tokens"]
   scenario_visual_precision["scenario.visual-precision\nleaf\n453 tokens"]
@@ -105,8 +105,8 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 
 | Terminal | Rotas | Mínimo | Média | Mediana | Desvio padrão | Máximo |
 |---|---:|---:|---:|---:|---:|---:|
-| Folha | 39 | 499 | 1590.62 | 1128 | 1398.5 | 8594 |
-| Híbrido | 6 | 400 | 1280.67 | 1480.5 | 519.55 | 1867 |
+| Folha | 39 | 499 | 1590.87 | 1128 | 1398.63 | 8594 |
+| Híbrido | 6 | 400 | 1280.83 | 1480.5 | 519.39 | 1867 |
 
 ## Caminhos
 
@@ -124,7 +124,7 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 | path-010 | core.agents → scenario.official-gap | leaf | 955 |
 | path-011 | core.agents → scenario.upstream-sharing | hybrid | 1598 |
 | path-012 | core.agents → scenario.upstream-sharing → scenario.issue-lifecycle | leaf | 2057 |
-| path-013 | core.agents → core.update | leaf | 2572 |
+| path-013 | core.agents → core.update | leaf | 2578 |
 | path-014 | core.agents → resource.scripts | hybrid | 1867 |
 | path-015 | core.agents → resource.scripts → meta.cli | leaf | 2006 |
 | path-016 | core.agents → resource.workflows | leaf | 1273 |
@@ -133,10 +133,10 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 | path-019 | core.agents → scenario.release → capability.package-registry | leaf | 2125 |
 | path-020 | core.agents → scenario.application-update | leaf | 798 |
 | path-021 | core.agents → scenario.content-publication | leaf | 822 |
-| path-022 | core.agents → scenario.web-page-like | hybrid | 788 |
-| path-023 | core.agents → scenario.web-page-like → capability.web-browser | leaf | 2189 |
-| path-024 | core.agents → scenario.web-page-like → capability.web-static | leaf | 1070 |
-| path-025 | core.agents → scenario.web-page-like → capability.web-editorial | leaf | 1855 |
+| path-022 | core.agents → scenario.web-page-like | hybrid | 789 |
+| path-023 | core.agents → scenario.web-page-like → capability.web-browser | leaf | 2191 |
+| path-024 | core.agents → scenario.web-page-like → capability.web-static | leaf | 1071 |
+| path-025 | core.agents → scenario.web-page-like → capability.web-editorial | leaf | 1856 |
 | path-026 | core.agents → meta.build | leaf | 637 |
 | path-027 | core.agents → meta.ia | leaf | 507 |
 | path-028 | core.agents → meta.maintenance | leaf | 500 |

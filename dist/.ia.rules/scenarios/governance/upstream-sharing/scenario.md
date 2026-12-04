@@ -1,6 +1,6 @@
 # Cenário Evolução upstream de AGENTS.md
 
-Extensão de `./AGENTS.md` §§0, 17–18; aplicar `MN-ROLE`, `MN-EXT`, `MN-REF`, `MN-OUT`, `MN-CMD`, `MN-API`, `MN-DEF`, `MN-STATE`, `MN-VAL` e `./.ia.rules/core/contracts.md`. Aplica-se ao consumidor que identifica contribuição reutilizável e ao construtor somente para inbox/avaliação formal de issue; não transfere autoridade.
+Extensão de `../../../agents.inc.md` §§0, 17–18; aplicar `MN-ROLE`, `MN-EXT`, `MN-REF`, `MN-OUT`, `MN-CMD`, `MN-API`, `MN-DEF`, `MN-STATE`, `MN-VAL` e `./.ia.rules/core/contracts.md`. Aplica-se ao consumidor que identifica contribuição reutilizável e ao construtor somente para inbox/avaliação formal de issue; não transfere autoridade.
 
 ## 1. Papéis, fontes e autoridade
 
