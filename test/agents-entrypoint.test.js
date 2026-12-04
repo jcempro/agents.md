@@ -104,4 +104,5 @@ for (const schemaName of ["skill-descriptor.v1.schema.json", "subagent-descripto
   assert.ok(Array.isArray(schema.required) && schema.required.length >= 20);
 }
 
+require("node:child_process").execFileSync(process.execPath, [path.join(__dirname, "execution-role.test.mjs")]);
 console.log("agents-entrypoint.test.js: OK");

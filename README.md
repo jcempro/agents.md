@@ -43,13 +43,13 @@ Governança operacional portátil para agentes de IA, distribuída como contrato
 <!-- agents:normative-metrics:start -->
 ### Métricas do grafo normativo
 
-Tokenizer exato: `tiktoken 0.13.0` (`o200k_base`, alvo `gpt-4o`); revisão `6eeefd6`; fonte `77a3276b818f`. [Mapa completo](src/.ia.rules/generated/normative-map.md).
+Tokenizer exato: `tiktoken 0.13.0` (`o200k_base`, alvo `gpt-4o`); revisão `a6912b6`; fonte `596e27578235`. [Mapa completo](src/.ia.rules/generated/normative-map.md).
 
 O desvio padrão é populacional e considera uma observação por rota válida.
 
 | Terminal | Rotas | Mínimo | Média | Mediana | Desvio padrão | Máximo |
 |---|---:|---:|---:|---:|---:|---:|
-| Folha | 39 | 499 | 1590.87 | 1128 | 1398.63 | 8594 |
+| Folha | 39 | 499 | 1597.05 | 1128 | 1398.88 | 8594 |
 | Híbrido | 6 | 400 | 1280.83 | 1480.5 | 519.39 | 1867 |
 <!-- agents:normative-metrics:end -->
 

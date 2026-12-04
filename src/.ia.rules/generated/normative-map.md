@@ -1,6 +1,6 @@
 # Mapa normativo gerado
 
-Origem: `77a3276b818f17a2dca99840ae88c6533a8baf8fa41e56ede2f28049e3d193b4`; revisão: `6eeefd6`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
+Origem: `596e2757823530217b85c68303810a32deb7ad93da363a0e187484d066ed885a`; revisão: `a6912b6`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
 
 Custos são tokens acumulados do conteúdo efetivamente carregado. Aresta passiva lê o nó integral; imediata lê até seu marcador inclusivo; folha e híbrido terminal incluem conteúdo integral; rotas distintas permanecem separadas e um nó compartilhado não é contado duas vezes na mesma rota.
 
@@ -8,7 +8,7 @@ Custos são tokens acumulados do conteúdo efetivamente carregado. Aresta passiv
 flowchart TD
   core_agents["core.agents\nhybrid\n400 tokens"]
   core_agents_full["core.agents-full\nleaf\n8194 tokens"]
-  core_authority["core.authority\nleaf\n1130 tokens"]
+  core_authority["core.authority\nleaf\n1371 tokens"]
   core_microconcepts["core.microconcepts\nleaf\n3433 tokens"]
   core_contracts["core.contracts\nleaf\n2069 tokens"]
   core_routing["core.routing\nleaf\n1936 tokens"]
@@ -105,7 +105,7 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 
 | Terminal | Rotas | Mínimo | Média | Mediana | Desvio padrão | Máximo |
 |---|---:|---:|---:|---:|---:|---:|
-| Folha | 39 | 499 | 1590.87 | 1128 | 1398.63 | 8594 |
+| Folha | 39 | 499 | 1597.05 | 1128 | 1398.88 | 8594 |
 | Híbrido | 6 | 400 | 1280.83 | 1480.5 | 519.39 | 1867 |
 
 ## Caminhos
@@ -113,7 +113,7 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 | ID | Rota | Terminal | Tokens |
 |---|---|---|---:|
 | path-001 | core.agents | hybrid | 400 |
-| path-002 | core.agents → core.authority | leaf | 1530 |
+| path-002 | core.agents → core.authority | leaf | 1771 |
 | path-003 | core.agents → core.routing | leaf | 2336 |
 | path-004 | core.agents → core.microconcepts | leaf | 3833 |
 | path-005 | core.agents → core.contracts | leaf | 2469 |

@@ -1254,6 +1254,81 @@
       ]
     },
     {
+      "path": ".ia.rules/resources/execution-role/shared.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/execution-role/shared.md",
+      "purpose": "contrato comum a execuções integradas",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "integrated-execution",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/execution-role/supervisor.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/execution-role/supervisor.md",
+      "purpose": "responsabilidades exclusivas do Supervisor designado",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "active-supervisor",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/execution-role/worker.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/resources/execution-role/worker.md",
+      "purpose": "responsabilidades exclusivas do Worker despachado",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "active-worker-dispatch",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
+      "path": ".ia.rules/resources/execution-role/route.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/resources/execution-role/route.ts",
+      "purpose": "resolução offline de papel e leitura seletiva pelo anfitrião",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "execution-role-resolution",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/resources/execution-role/route.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
       "path": ".ia.rules/resources/external-tools.md",
       "profile": "consumer-scenario",
       "destination": ".ia.rules/resources/external-tools.md",
