@@ -30,7 +30,12 @@ function main() {
   assert.match(result.stdout, /NORMATIVE_GRAPH_OK/u);
   assert.match(result.stdout, /\| tipo \| mínimo \| média \| mediana \| desvio padrão \| máximo \|/u);
   assert.deepEqual([hash(indexPath), hash(mapPath), hash(path.join(root, "README.md"))], before);
-  const index = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  const indexText = fs.readFileSync(indexPath, "utf8");
+  const index = JSON.parse(indexText);
+  const recordLines = indexText.split(/\r?\n/u)
+    .filter((line) => line.startsWith('{"'))
+    .map((line) => JSON.parse(line.replace(/,$/u, "")));
+  assert.deepStrictEqual(recordLines, [...index.nodes, ...index.edges, ...index.paths]);
   assert.equal(index.generated, true);
   assert.equal(index.generation.tokenizer, "tiktoken");
   assert.equal(index.generation.tokenizerVersion, "0.13.0");

@@ -373,6 +373,22 @@ def replace_region(text: str, replacement: str) -> str:
     return f"{text[:start]}{replacement}{text[end:]}"
 
 
+def serialize_index(data: dict[str, Any]) -> str:
+    """Mantém cada registro completo em uma linha pesquisável do mesmo JSON v1."""
+    def compact(value: Any) -> str:
+        """Serializa um valor JSON sem espaços entre elementos."""
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+    fields = []
+    for key, value in data.items():
+        if isinstance(value, list) and value:
+            content = "[\n" + ",\n".join(compact(record) for record in value) + "\n]"
+        else:
+            content = compact(value)
+        fields.append(f"{compact(key)}:{content}")
+    return "{\n" + ",\n".join(fields) + "\n}\n"
+
+
 def materialize(root: Path, write: bool, check: bool, accept_normative_change: bool = False) -> dict[str, Any]:
     """Calcula derivados, grava atomicamente quando autorizado e detecta obsolescência."""
     rules = governance_root(root)
@@ -411,7 +427,7 @@ def materialize(root: Path, write: bool, check: bool, accept_normative_change: b
         "metrics": summary,
         "paths": paths,
     })
-    index_text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    index_text = serialize_index(data)
     map_path = rules / "generated" / "normative-map.md"
     map_text = render_map(data, paths, summary, generation)
     readme_path = root / "README.md"
