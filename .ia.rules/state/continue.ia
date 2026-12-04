@@ -266,6 +266,7 @@ pendencias=Implementações dependentes concluídas e autorização humana nova.
 
 FT-111|nome=Consulta econômica à cadeia normativa|tipo=implementacao_normativa|escopo=Tecnico|status=em_andamento|criado_em=2026-12-03T21:43:35-03:00
 origem=.ia.rules/state/requests/FT-111/request.md|sha256=E5F8678C2761560E3EF24FCF816D9557E72592B46FAD29741BFF87166592D139
+pedido_canonico=.ia.rules/state/requests/FT-111/adendo-01.md|substitui=request.md|aplica=FT-111,FT-112
 1/2 Medir alternativas e preservar o contrato vigente de descoberta (RCF §§18 e 21).
 2/2 Explicitar no entrypoint a consulta seletiva já prevista, conferir todos os gatilhos e concluir integração.
 
