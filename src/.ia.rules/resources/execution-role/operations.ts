@@ -1,6 +1,9 @@
 /** Operações portáveis da FT-113. O provedor conserva suas guardas e o controle de efeitos. */
 const { createHash } = require("node:crypto");
+const { execFile } = require("node:child_process");
+const { lstatSync, realpathSync } = require("node:fs");
 const path = require("node:path");
+const { promisify } = require("node:util");
 const { resolveExecutionRole } = require("./route.js");
 
 const supervisorTools = new Set(["local_analyze", "local_status", "local_result", "local_monitor",
@@ -8,6 +11,42 @@ const supervisorTools = new Set(["local_analyze", "local_status", "local_result"
 const workerTools = new Set(["repo_tree", "list_dir", "read_file", "search_text", "git_status",
   "git_diff", "git_commit_unit", "file_info", "write_file", "move_file", "delete_file",
   "run_authorized_command", "edit_file", "run_command", "delegate_readonly_subagent", "context_recall"]);
+
+/** Adapta somente a ponte oficial explicitamente instalada e autorizada, sem efeitos na descoberta. */
+function createBridgeHost({ installRoot, allow, ownsJob }) {
+  if (!path.isAbsolute(installRoot) || typeof allow !== "function" || typeof ownsJob !== "function") {
+    throw new Error("Instalação verificada e autorização do anfitrião são obrigatórias");
+  }
+  const root = realpathSync.native(installRoot);
+  const bridge = path.join(root, "mcp-call.mjs");
+  const server = path.join(root, "server.mjs");
+  const supported = new Set(["local_analyze", "local_status", "local_result", "local_monitor", "local_review"]);
+  return {
+    ownsJob,
+    authorize(context) {
+      if (context.role !== "SUPERVISOR" || !supported.has(context.name) || allow(context) !== true) return undefined;
+      const json = Buffer.from(JSON.stringify(context.args), "utf8");
+      if (json.length > 256 * 1024) throw new Error("Argumentos excedem 256 KiB");
+      return async () => {
+        for (const file of [bridge, server]) {
+          if (!lstatSync(file).isFile() || path.relative(file, realpathSync.native(file)) !== "") {
+            throw new Error("Instalação da ponte divergente");
+          }
+        }
+        const env = { ...process.env, LOCAL_WORKER_BRIDGE_SERVER: server };
+        try {
+          const result = await promisify(execFile)(process.execPath, [bridge, context.name, json.toString("base64")],
+            { cwd: root, env, shell: false, windowsHide: true, maxBuffer: 8 * 1024 * 1024, timeout: 255000 });
+          return result.stdout;
+        } catch (error) {
+          // O erro de execFile contém a linha de comando e pode incluir credenciais Q8S.
+          throw new Error("Falha da ponte (" + (error.code ?? error.signal ?? "indeterminada") +
+            "); reconciliar o efeito antes de qualquer nova chamada");
+        }
+      };
+    },
+  };
+}
 
 /** Entrega exatamente uma chamada à capacidade do host vinculada à sessão e autorização atuais. */
 function invokeOperation(launch, repository, host, name, args) {
@@ -92,4 +131,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { invokeOperation, scopeHash };
+module.exports = { createBridgeHost, invokeOperation, scopeHash };

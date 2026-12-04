@@ -2,6 +2,8 @@
 
 Para vincular o pedido de manutenção avaliado, use a função distribuída `scopeHash(request)` ou `node operations.js --hash-base64 <pedido em Base64 UTF-8>`. A saída é o SHA-256 do escopo SW-HYBRID v1. Alteração de escopo exige nova avaliação. O cálculo local não concede despacho.
 
+Com a instalação oficial confirmada pelo cliente, `createBridgeHost({installRoot, allow, ownsJob})` fornece o host a `invokeOperation` para analyze, status, result, monitor e review. Informe a raiz física confiável com mcp-call.mjs e server.mjs da mesma instalação. O cliente autoriza a operação e os argumentos exatos em `allow(context)`, inclusive a intenção vigente do usuário. O retorno é o stdout textual da ponte. Cancelamento e exclusão usam somente o canal nativo autorizado.
+
 Minimizar cota, contexto e processamento pagos antes, durante e após delegação é requisito central. Execute o determinístico diretamente por mecanismos gratuitos verificados do alvo. Para operação recorrente sem mecanismo, implemente solução reutilizável quando autorizada. Limite saída de lotes longos e preserve resultados consultáveis. Justifique previamente acionar agente para lote mecânico, inclusive command_sequence. Verifique operadores, ordem/sobrescrita, índices, condições e transições por probe seguro no runtime, com controles negativos; não execute código histórico/desconhecido como dado confiável. Evidência verificável dispensa inferência equivalente. Trabalho cognitivo compatível vai ao Worker local gratuito, deliberadamente lento, com contexto e capacidade menores; decisões críticas, arquitetura e aceite permanecem aqui.
 
 ## Despacho

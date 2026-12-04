@@ -109,3 +109,30 @@ for (const [launch, name, args] of [
   [sup, "local_analyze", {...request, thread_id:jobId}], [sup, "local_analyze", {...request,repoPath:tmpdir()}],
 ]) assert.throws(() => call(launch, name, args));
 assert.equal(calls.length, 3);
+
+// Transporte de teste sem servidor: o processo filho somente devolve argv e o path de destino.
+const fixture = mkdtempSync(path.join(tmpdir(), "role-bridge-"));
+try {
+  writeFileSync(path.join(fixture, "server.mjs"), "throw Error('servidor inerte');");
+  writeFileSync(path.join(fixture, "mcp-call.mjs"), [
+    "const [name, payload] = process.argv.slice(2);",
+    "if (name === 'local_review') process.exit(3);",
+    "console.log(JSON.stringify([name,JSON.parse(Buffer.from(payload,'base64')),process.env.LOCAL_WORKER_BRIDGE_SERVER]));",
+  ].join("\n"));
+  const bridge = operations.createBridgeHost({installRoot:fixture, allow:()=>true, ownsJob:host.ownsJob});
+  const invoke = (name,args) => operations.invokeOperation(sup,root,bridge,name,args);
+  const content = {...request, task:"acentuação e caracteres de shell & $ |"};
+  const [name, received, server] = JSON.parse(await invoke("local_analyze",content));
+  assert.equal(name, "local_analyze");
+  assert.deepEqual(received, content);
+  assert.equal(path.basename(server), "server.mjs");
+  assert.throws(() => invoke("local_delete",{job_id:jobId}));
+  assert.throws(() => invoke("local_analyze",{...request, task:"x".repeat(262144)}));
+  const denied = operations.createBridgeHost({installRoot:fixture, allow:()=>false, ownsJob:host.ownsJob});
+  assert.throws(() => operations.invokeOperation(sup,root,denied,"local_monitor",{}));
+  await assert.rejects(invoke("local_review",{job_id:jobId,reviewer_repo_path:root,reviewer_thread_id:threadId,
+    receipt_token:"credencial-de-teste"}), error => error.message.includes("Falha da ponte") &&
+    !error.message.includes("credencial-de-teste"));
+} finally {
+  rmSync(fixture,{recursive:true});
+}
