@@ -276,3 +276,7 @@ origem=.ia.rules/state/requests/FT-111/request.md|autorizacao=execucao_direta_po
 1/2 Aplicar fluxo mecânico reduzido à serialização do índice sob contrato já vigente. Gerar e conferir derivados.
 2/2 Comparar dados, rotas, integridade, custo frio e reuso com a baseline antes da evolução editorial FT-111.
 resultado=Índice v1 compacto e reexecução sem gravar derivados idênticos. Conteúdo fbaedcd e 1de58ba. Evidências quantitativas em constructor/evaluations/context-cost-audit/FT-111.json.
+
+FT-113|nome=Absorção operacional do auto-local|tipo=integracao|escopo=Tecnico|status=em_andamento
+origem=.ia.rules/state/requests/FT-111/adendo-02.md|complementa=FT-111,FT-112|baseline_adendo=2b00d7f
+plano=Inventário e precedência; identificação do papel; especializações e funcionalidades; distribuição, comparação e aceite.
