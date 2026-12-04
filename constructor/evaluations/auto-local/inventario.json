@@ -1,0 +1,355 @@
+{
+  "origem": "89cbd331023cef138370dc7799c7749c73f24d03",
+  "baseline_destino": "2b00d7faacfb2b2b81d99c0d987e03e0be85d812",
+  "colunas": [
+    "path em src",
+    "grupo",
+    "SHA-256 UTF-8/LF",
+    "comparação com a instalação Worker quando aplicável"
+  ],
+  "grupos": {
+    "norma-supervisor": "Absorção normativa no papel SUPERVISOR.",
+    "norma-worker": "Absorção normativa no papel LOCALWORKER; os dois paths são espelhos.",
+    "instalação": "Excluído do produto consumidor; instalação, registro e atualização continuam com o provedor.",
+    "suporte": "Evidência para contratos, parâmetros e localização; fora da rota frequente.",
+    "motor": "Execução, armazenamento, hardware e serviços permanecem com o provedor. Acesso exclusivamente pela interface autorizada.",
+    "transporte": "Reutilização da interface MCP/ponte e monitor existentes quando autorizados. O destino não deve abrir serviços para detectar papel.",
+    "qualidade": "Reutilização do registro Q8S com recibo, revisão e identidade do supervisor.",
+    "continuidade": "Integração opcional U6C/SR-001 por instalação e conversa. Agendador, locks e app-server permanecem com o provedor.",
+    "evidência": "Extração e renderização verificáveis permanecem no backend; normas de citação seletivas no destino.",
+    "contrato de saída": "R8V v1, limites e validação do servidor permanecem canônicos para o protocolo.",
+    "manutenção supervisionada": "Vínculo determinístico do escopo é operação de Supervisor; cálculo de risco e aceite exclusivamente humanos ou do supervisor autorizado."
+  },
+  "arquivos": [
+    [
+      "agents.supervisor.md",
+      "norma-supervisor",
+      "b09e54ffbbe6e6c9803ae634219c53561cdf2a1d99654c27fccbe896538f2468"
+    ],
+    [
+      "agents.worker.md",
+      "norma-worker",
+      "43e2c94f751ae095639f5dab18ca2e8b953e55319fc698223269ede7c0ade77a"
+    ],
+    [
+      "install.ps1",
+      "instalação",
+      "cfb246b604d170886b788fa294cc1a3841867a648895f40706d3a7f06c311467"
+    ],
+    [
+      "localworker/AGENTS.md",
+      "norma-worker",
+      "43e2c94f751ae095639f5dab18ca2e8b953e55319fc698223269ede7c0ade77a",
+      "diferente"
+    ],
+    [
+      "localworker/config.json",
+      "motor",
+      "642a741b3fdb62c505dfe31fcb580919b6c577688e3b497929f26b936d96634f",
+      "diferente"
+    ],
+    [
+      "localworker/context-manager.mjs",
+      "motor",
+      "addcc0cf78334908092424403b930782430a2e411fafd79ae64ff3cd43433f6d",
+      "igual"
+    ],
+    [
+      "localworker/continuity.mjs",
+      "continuidade",
+      "739301ccb005e09927875cfdd4ca0199099978895ecdbf6abfbf9d39968e682c",
+      "igual"
+    ],
+    [
+      "localworker/continuity.mts",
+      "continuidade",
+      "8863572d25d32a632dc1fde2dd91836edb6c061c81c37ee0891d53ecfd11b258",
+      "igual"
+    ],
+    [
+      "localworker/continuity.ps1",
+      "continuidade",
+      "85f51151ba955a5abcc84ebb8a729fbe32d85a7c562705c4e7fa27826f0bc47c",
+      "igual"
+    ],
+    [
+      "localworker/delegation-policy.mjs",
+      "manutenção supervisionada",
+      "9d424dbe6ab0dc0640ce2ef98364f6d2ab73c3fcc92d0239f9aa3930f1ec534d",
+      "igual"
+    ],
+    [
+      "localworker/delegation-policy.mts",
+      "manutenção supervisionada",
+      "450ac2416ff1fb87f45e4d98f64a5c2a5ab2d63745b335257beca5d0d57940c9",
+      "igual"
+    ],
+    [
+      "localworker/delivery.mjs",
+      "motor",
+      "cad3fc68586d2fb0ebbbf34684f1e50295a38d908b263e4e2702eb72aa10fc02",
+      "diferente"
+    ],
+    [
+      "localworker/delivery.mts",
+      "motor",
+      "cad3fc68586d2fb0ebbbf34684f1e50295a38d908b263e4e2702eb72aa10fc02",
+      "diferente"
+    ],
+    [
+      "localworker/evidence-rendering.mjs",
+      "evidência",
+      "559dc055951dfd85fab06fca72c52f320827f1f2642192092658ec809b3b37c8",
+      "diferente"
+    ],
+    [
+      "localworker/evidence-rendering.mts",
+      "evidência",
+      "0e8e1e9ed1dc1a588dbb6fb934a68310796d3db3fb9581673ef47e5430e84299",
+      "diferente"
+    ],
+    [
+      "localworker/install.ps1",
+      "instalação",
+      "3fbd5c6b310c2b71d3ae2e0709ab50fae27b95cb734f933b6a44db6b9cefa8a8",
+      "ausente"
+    ],
+    [
+      "localworker/job-control.mjs",
+      "motor",
+      "627b26ae4028e3e3435b89653d48a8f954f07eae1a9e5b6bc23d4ddcc1eeeca1",
+      "igual"
+    ],
+    [
+      "localworker/job-store.mjs",
+      "motor",
+      "e61fc8c102cc8fa5850fdc112043f0ef220d87a96d772489ac85bca270a26c15",
+      "igual"
+    ],
+    [
+      "localworker/mcp-call.mjs",
+      "transporte",
+      "2f1e2823a4b05a741997f3b345b0da40303e06ed71747635e14c6edc881fe01e",
+      "igual"
+    ],
+    [
+      "localworker/mcp-config.mjs",
+      "instalação",
+      "7fa6b853c9eb57b5fc3aa2c7ffeeb95818653874d6498955c98e0711906d1cdb",
+      "igual"
+    ],
+    [
+      "localworker/monitor-page.mjs",
+      "transporte",
+      "762ca8da196a1af84e340e785ee60064a88a015bb2322becc495b2a590c64967",
+      "igual"
+    ],
+    [
+      "localworker/monitor.mjs",
+      "transporte",
+      "188a30bda9e7c367ff7773bb2e9144e03cf27160f2a844b473e30d4b8701f2c6",
+      "igual"
+    ],
+    [
+      "localworker/notify.ps1",
+      "motor",
+      "013280cd736de251f2e687f61fb3a83bbb6c9ee83a08eeec67cc22b9adef66cc",
+      "igual"
+    ],
+    [
+      "localworker/package-lock.json",
+      "motor",
+      "1c1f7f1e2c68af0041ea911237d1dee9ff36bc604f3a7c52ba75de470110b91f",
+      "igual"
+    ],
+    [
+      "localworker/package.json",
+      "motor",
+      "27a6750c9ce0bb5d65ff7034a7010c29a07df210b9c769532a18c52ecc39c953",
+      "igual"
+    ],
+    [
+      "localworker/progress-guard.mjs",
+      "motor",
+      "8d127ab9947545f79c435a06f0147ac6f813b195d417db93fdce1ac42a99b1bb",
+      "igual"
+    ],
+    [
+      "localworker/register-watchdog.ps1",
+      "instalação",
+      "0096c03844666cf25ae1bddad89fbf4280cb3b5b9805a0d98ecab9f6e4254d28",
+      "ausente"
+    ],
+    [
+      "localworker/response-contract.mjs",
+      "contrato de saída",
+      "17457d13030387d9413523fe40179197e08c6cd9e1133da4ccd4e3604791e1ab",
+      "igual"
+    ],
+    [
+      "localworker/response-contract.mts",
+      "contrato de saída",
+      "27bc1ffbf52e32b5758e30922aa400f6e15480db8f50adfc937f770ad226c19e",
+      "igual"
+    ],
+    [
+      "localworker/server.mjs",
+      "transporte",
+      "17bf561726266af197297343eed29f1f350d4d2c3ed69ad2eb797b8d3d8ab623",
+      "igual"
+    ],
+    [
+      "localworker/server.mts",
+      "transporte",
+      "17bf561726266af197297343eed29f1f350d4d2c3ed69ad2eb797b8d3d8ab623",
+      "igual"
+    ],
+    [
+      "localworker/supervisor-review.mjs",
+      "qualidade",
+      "53210647454bd3b062f1425749ee19054cd9ede5cdcb2446410cf8fc55988576",
+      "igual"
+    ],
+    [
+      "localworker/supervisor-review.mts",
+      "qualidade",
+      "3293b645f10bc9270fe5b01ff69b315a72a20a8fce7024c462b3b230209b1d89",
+      "igual"
+    ],
+    [
+      "localworker/thread-check.mjs",
+      "transporte",
+      "83683a14a1f451f20d2761eac851522241e870366b1b25be2582ccfeacddbb79",
+      "igual"
+    ],
+    [
+      "localworker/update-installed.ps1",
+      "instalação",
+      "161dde2c5fc042ffdc202baf4cec662064d46fcd7a781399d308d50ec29be592",
+      "ausente"
+    ],
+    [
+      "localworker/watchdog-launch.vbs.template",
+      "instalação",
+      "72a8461cf986ef5d4f737a4fdb61348a9f212576930b4530c3df6ac9022bd3f3",
+      "ausente"
+    ],
+    [
+      "localworker/watchdog.mjs",
+      "motor",
+      "e1e2097128d3a171320037eba966cdf949569cb6fd2f1da0d580a6dcc412a99e",
+      "igual"
+    ],
+    [
+      "localworker/worker-core.mjs",
+      "motor",
+      "a4a4c7238e786b9bd08eb7987941c3031b3a8113bc9f351518585ed4342b14fe",
+      "diferente"
+    ],
+    [
+      "localworker/worker-core.mts",
+      "motor",
+      "a4a4c7238e786b9bd08eb7987941c3031b3a8113bc9f351518585ed4342b14fe",
+      "diferente"
+    ],
+    [
+      "localworker/worker-runner.mjs",
+      "motor",
+      "24f08b80b2d507a2efd379cc2ac26c7286420057bc9ba8f67818877527926a59",
+      "diferente"
+    ],
+    [
+      "README.md",
+      "suporte",
+      "f6359365202969e23624082c715eee7c79d142441fda58dea15af146b8c86ccc"
+    ],
+    [
+      "supervisor/continuity.mjs",
+      "continuidade",
+      "739301ccb005e09927875cfdd4ca0199099978895ecdbf6abfbf9d39968e682c"
+    ],
+    [
+      "supervisor/continuity.mts",
+      "continuidade",
+      "8863572d25d32a632dc1fde2dd91836edb6c061c81c37ee0891d53ecfd11b258"
+    ],
+    [
+      "supervisor/continuity.ps1",
+      "continuidade",
+      "85f51151ba955a5abcc84ebb8a729fbe32d85a7c562705c4e7fa27826f0bc47c"
+    ],
+    [
+      "supervisor/core.mjs",
+      "continuidade",
+      "95a30716e050eaae40fa2dec77e06c29bdbadf762f36dd4d2aedfb6a88b61ed9"
+    ],
+    [
+      "supervisor/core.mts",
+      "continuidade",
+      "08aa52f224acdfa92206f0f5792a600be79debae7a3c7034cf680167bf352769"
+    ],
+    [
+      "supervisor/install.ps1",
+      "instalação",
+      "519a4c4071121ccd3adddd517558685320554f3187378ccfdf6b773132660d3e"
+    ],
+    [
+      "supervisor/platform.ps1",
+      "continuidade",
+      "56f059a445107bff10e54463934382040eaa4e0fc944175819c5a7b0db1c51e6"
+    ],
+    [
+      "supervisor/README.md",
+      "suporte",
+      "ee132ea9b60d76ac7462c8a14560320a3c71d35ca9533a649f91fc39ecf6d272"
+    ],
+    [
+      "supervisor/receipts.mjs",
+      "continuidade",
+      "9ae5ed4a69248385ababcafc8c53c0d08963c54e000bbd8b662c5a57621a7955"
+    ],
+    [
+      "supervisor/receipts.mts",
+      "continuidade",
+      "fda754fe4058f2ef35ed513958fe7f46f12a7269593c7815bf4482216dd354e3"
+    ],
+    [
+      "supervisor/rpc.mjs",
+      "continuidade",
+      "6745f678c8c2c629c9cc27f42f0a162ad26b7608310a84a7676924d6dbe23fe0"
+    ],
+    [
+      "supervisor/rpc.mts",
+      "continuidade",
+      "8cc5b9e550bf068a60d7383a9fb46894cc13ec8c2503b8b3601e3049c6b39709"
+    ],
+    [
+      "supervisor/run.mjs",
+      "continuidade",
+      "31e04f1acce617c42a76d81c350e3e3edfe2ef6e49a8f890ca44798846c1afee"
+    ],
+    [
+      "supervisor/run.mts",
+      "continuidade",
+      "ef7e9567e2752fd367f9409d98dbdfdbe1598a401fe5ad85fa29d7a0808cd92b"
+    ]
+  ],
+  "instalação": {
+    "supervisor": "CODEX_HOME, AGENTS.override.md se presente senão AGENTS.md; bloco delimitado LOCALWORKER_GLOBAL.",
+    "hash_bloco_instalado": "9ae984a986fd57404fc5599ed2e484f377ea4dafa243a3e3f10e4ecef2ed5b84",
+    "hash_supervisor_fonte_trim": "d1a6f6fa2e987cc6f4d0fdbb611a6f4f58fdf0025703cdb0ffc8e36db8d75195",
+    "worker": "LOCAL_WORKER_RULES, senão AGENTS.md de LOCAL_WORKER_HOME; servidor registrado em mcp_servers.localworker, args aponta a server.mjs da instalação.",
+    "hash_worker_instalado_trim": "91d885006fc5a4c464798f1b51b50d73a30211f2808a1bf9140adb02f2758fd5",
+    "hash_worker_fonte_trim": "d88547820b95ad9b9fa6a1e48c7219e024a414df135bfccc8e251a4e289f141c",
+    "retomada": "Instalação opcional por conversa, destino do instalador supervisor/install.ps1. Estado, tokens, IDs e dados de jobs não integram a distribuição."
+  },
+  "fora_de_src": {
+    "localworker/, supervisor/": "Implementações, testes e fontes dos espelhos distribuídos. sync-src.mjs fixa a seleção positiva e a transformação TS→JS.",
+    "constructor/": "Avaliações e ensaios do construtor, inclusive registros privados e histórico de execução; não publicados como norma do consumidor.",
+    "scripts/, .githooks/, .trunk/": "Build, verificação, pontes legadas e hooks da origem.",
+    ".ia.rules/, AGENTS.md, INIT-REPO.md, package.json": "Produto de governança recebido e especialização da raiz. Não reimportar a cópia consumida como fonte.",
+    "agents.local.md, .localworker-maintenance-id": "Política SW-HYBRID e identidade exclusivas do repositório, não transferíveis.",
+    "release*, TODO.ia.md, .git*, RCF.md, howto.md": "Estado, Git, release e documentação da origem. Contratos e procedimentos de uso são insumos de comparação.",
+    "jobs/, recovery/, backups, node_modules/": "Dados de execução, instalação ou dependências. Sem ingestão de conteúdo pessoal."
+  }
+}
