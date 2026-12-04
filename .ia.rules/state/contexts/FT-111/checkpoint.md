@@ -1,5 +1,9 @@
 # Controle transitório · FT-111 e FT-112
 
+Inventário aprovado e publicado em 12ab88284b3f779e3ebc7e75cd48d23b41118eea: 55/55 paths de src, 11 grupos, hashes confrontados com arquivos, instalação identificada pelo registro MCP e regras instaladas distintas da fonte. É evidência de identificação, não aceite de absorção.
+
+CI Windows ultrapassou o erro original de autoupdate após ada01e4. O próximo erro, em context-cost-report.test.js, confronta a saída UTF-8/LF do gerador com dois snapshots sujeitos a autocrlf. Registrar eol=lf somente para report.json e report.md do ensaio histórico em .gitattributes daquele diretório. Manter o teste byte a byte e o hash independente. Validar atributos, blobs originais, teste local e matriz.
+
 2643067 passou no Ubuntu em 47339693941. ada01e468b6547fecb0380b7f2110eaa2aa775eb altera somente a preparação temporária de npm test; teste de resolução local passou, matriz 47340119893 em validação. A autorização posterior do usuário permite escrever na origem exclusivamente em TODO.ia.md como indicação por recurso efetivamente absorvido. Mantidos os demais arquivos e Git da origem sem escrita.
 
 FT-113 / inventário e contrato. Base do adendo 2b00d7f, origem 89cbd33, árvore da origem limpa antes do registro indicativo. Inventariar os 55 artefatos de src e grupos de suporte, conferir regras instaladas por hash, mapear injetor e consumidor, sem ler dados pessoais de jobs. Criar evidência interna do construtor. Para a implementação subsequente: contrato normativo para sinais de lançamento/despacho fora da tarefa, autoridade comum e modo incerto, axes independentes; carregador determinístico sem serviço (cenário), rotas especializadas e manifesto de distribuição. Riscos de autodesignação, conflito, vazamento entre papéis e instalação legada. Testar soberano sem integração, designação positiva, ausência, conflito, identidade divergente e leitura exclusiva das fontes aplicáveis. Derivados e testes devem acompanhar o conteúdo.
