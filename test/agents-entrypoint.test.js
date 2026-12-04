@@ -29,6 +29,17 @@ assert.ok(auxiliaryNode && auxiliaryNode.tokens > 0);
 assert.equal(entrypointNode.sha256, hash(sourceEntrypoint));
 assert.equal(auxiliaryNode.sha256, hash(sourceAuxiliary));
 assert.ok(index.edges.some((edge) => edge.from === "core.agents" && edge.to === "core.agents-full" && edge.mode === "passive"));
+// core.routing §1 exige recuperação integral também nestes dois casos.
+const recoveryEdge = index.edges.find((edge) => edge.from === "core.agents" && edge.to === auxiliaryNode.id);
+for (const [trigger, condition, wording] of [
+  ["fragmentation", "fragmentation", "fragmentação"],
+  ["ambiguous-scope", "ambiguous scope", "escopo ambíguo"],
+]) {
+  assert.ok(index.fallback.on.includes(trigger));
+  assert.ok(auxiliaryNode.triggers.includes(trigger));
+  assert.ok(recoveryEdge.condition.includes(condition));
+  assert.ok(sourceEntrypoint.includes(wording));
+}
 assert.match(activeEntrypoint, /\.ia\.rules\/normative-index\.json/u);
 assert.match(activeEntrypoint, /\.ia\.rules\/agents\.inc\.md/u);
 assert.match(activeEntrypoint, /agregam Construtor/u);

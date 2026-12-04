@@ -1,6 +1,6 @@
 # Mapa normativo gerado
 
-Origem: `d9a2396f84d78f6e6168a01315263ec7312b8e05d69543152bc770798f4296e4`; revisão: `48556a1`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
+Origem: `3e29256ede9ea9778a7d8596f17cb1f7079abbe183658181cf8d6441c100b19b`; revisão: `3f61e8f`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
 
 Custos são tokens acumulados do conteúdo efetivamente carregado. Aresta passiva lê o nó integral; imediata lê até seu marcador inclusivo; folha e híbrido terminal incluem conteúdo integral; rotas distintas permanecem separadas e um nó compartilhado não é contado duas vezes na mesma rota.
 
@@ -86,7 +86,7 @@ flowchart TD
   core_agents -->|"passive: upstream operation"| meta_upstream
   core_agents -->|"passive: validation"| meta_validation
   core_agents -->|"passive: repository normative bootstrap"| bootstrap_init_repo
-  core_agents -->|"passive: route change, context loss, normative conflict, rule not found, invalid index/cache, preservation audit or low confidence"| core_agents_full
+  core_agents -->|"passive: route change, context loss, normative conflict, rule not found, invalid index/cache, preservation audit, low confidence, fragmentation or ambiguous scope"| core_agents_full
   core_agents -->|"passive: skill evaluation, discovery, lifecycle or validation"| resource_skills
   core_agents -->|"passive: subagent evaluation, delegation, lifecycle or validation"| resource_subagents
   core_agents -->|"passive: long-running operation, timeout, wait, cancellation, resume or orphan"| resource_long_running
