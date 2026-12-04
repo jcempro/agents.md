@@ -1801,6 +1801,6 @@ Workflow distribuível usa `contents: read`, checkout sem credencial persistida,
 
 ## 25. Papel operacional e recursos da execução
 
-O consumidor DEVE selecionar exclusivamente a designação confiável desta execução e raiz antes da leitura especializada. SOBERANO autônomo dispensa a integração, SUPERVISOR exige designação ativa e LOCALWORKER exige despacho vinculado a job e conversa. Sinais insuficientes ou conflitantes preservam somente a governança comum até resolução pelo anfitrião. Os papéis de repositório continuam cumulativos. [PENDENTE-CODIGO]
+O consumidor DEVE selecionar exclusivamente a designação confiável desta execução e raiz antes da leitura especializada. SOBERANO autônomo dispensa a integração, SUPERVISOR exige designação ativa e LOCALWORKER exige despacho vinculado a job e conversa. Sinais insuficientes ou conflitantes preservam somente a governança comum até resolução pelo anfitrião. Os papéis de repositório continuam cumulativos. [fa99c28]
 
-A interface condicional DEVE preservar as capacidades autorizadas do provedor, a identidade da execução e os recibos. O cálculo local de SHA-256 do escopo SW-HYBRID v1 preserva a projeção e os defaults do protocolo. Nenhuma operação deriva permissão do nome da ferramenta ou pontuação de risco do hash. [PENDENTE-CODIGO]
+A interface condicional DEVE preservar as capacidades autorizadas do provedor, a identidade da execução e os recibos. O cálculo local de SHA-256 do escopo SW-HYBRID v1 preserva a projeção e os defaults do protocolo. Nenhuma operação deriva permissão do nome da ferramenta ou pontuação de risco do hash. [9cb230c]
