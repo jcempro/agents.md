@@ -133,6 +133,12 @@ function main() {
     populationStandardDeviation: null,
     max: null,
   });
+  const writeTest = childProcess.spawnSync("python", [path.join(__dirname, "normative-graph-write.py")], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, PYTHONPATH: path.join(root, ".ia.rules", "cache", "python"), PYTHONUTF8: "1" },
+  });
+  assert.equal(writeTest.status, 0, writeTest.stderr || writeTest.stdout);
   console.log("NORMATIVE_GRAPH_TEST_OK");
 }
 

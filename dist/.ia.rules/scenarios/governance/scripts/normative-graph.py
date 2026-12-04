@@ -448,12 +448,19 @@ def materialize(root: Path, write: bool, check: bool, accept_normative_change: b
     map_link = (map_path.relative_to(root)).as_posix()
     readme_text = replace_region(readme_original, render_readme_region(summary, generation, map_link))
     expected = {index_path: index_text, discovery_path: discovery_text, map_path: map_text, readme_path: readme_text}
-    stale = [path for path, content in expected.items() if not path.is_file() or path.read_text(encoding="utf-8") != content]
+    stale = []
+    for path, content in expected.items():
+        if path.is_file():
+            # A consulta aceita o EOL do checkout; --write materializa bytes UTF-8/LF.
+            with path.open(encoding="utf-8", newline="" if write else None) as existing:
+                if existing.read() == content:
+                    continue
+        stale.append(path)
     if write:
-        for path, content in expected.items():
+        for path in stale:
             path.parent.mkdir(parents=True, exist_ok=True)
             temporary = path.with_name(f"{path.name}.agents-{os.getpid()}.tmp")
-            temporary.write_text(content, encoding="utf-8", newline="\n")
+            temporary.write_text(expected[path], encoding="utf-8", newline="\n")
             temporary.replace(path)
         stale = []
     if check and stale:

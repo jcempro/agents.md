@@ -1,6 +1,6 @@
 # Mapa normativo gerado
 
-Origem: `77f3e5496ef2039084dc5475a0e763b32144e771bced3aafbed25e21e671242c`; revisão: `f52e4f7`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
+Origem: `77a3276b818f17a2dca99840ae88c6533a8baf8fa41e56ede2f28049e3d193b4`; revisão: `6eeefd6`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
 
 Custos são tokens acumulados do conteúdo efetivamente carregado. Aresta passiva lê o nó integral; imediata lê até seu marcador inclusivo; folha e híbrido terminal incluem conteúdo integral; rotas distintas permanecem separadas e um nó compartilhado não é contado duas vezes na mesma rota.
 

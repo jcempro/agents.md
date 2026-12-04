@@ -101,7 +101,7 @@
 {"from":"core.agents","to":"resource.context-cost-audit","mode":"passive","condition":"context token, route, memory, status, recovery or resume cost audit","order":36}
 ],
 "fallback":{"on":["missing-route","conflict","low-confidence","fragmentation","invalid-cache","ambiguous-scope"],"action":"read-all-normative-nodes-by-precedence"},
-"generation":{"commit":"f52e4f7","commitDate":"2026-12-04T03:29:05-03:00","encoding":"o200k_base","model":"gpt-4o","script":".ia.rules/scenarios/governance/scripts/normative-graph.py","serialization":"UTF-8; CRLF normalizado para LF; arquivo integral por nó","sourceDigest":"77f3e5496ef2039084dc5475a0e763b32144e771bced3aafbed25e21e671242c","tokenizer":"tiktoken","tokenizerVersion":"0.13.0"},
+"generation":{"commit":"6eeefd6","commitDate":"2026-12-04T03:32:53-03:00","encoding":"o200k_base","model":"gpt-4o","script":".ia.rules/scenarios/governance/scripts/normative-graph.py","serialization":"UTF-8; CRLF normalizado para LF; arquivo integral por nó","sourceDigest":"77a3276b818f17a2dca99840ae88c6533a8baf8fa41e56ede2f28049e3d193b4","tokenizer":"tiktoken","tokenizerVersion":"0.13.0"},
 "metrics":{"leaf":{"count":39,"min":499,"average":1590.87,"median":1128,"populationStandardDeviation":1398.63,"max":8594},"hybrid":{"count":6,"min":400,"average":1280.83,"median":1480.5,"populationStandardDeviation":519.39,"max":1867}},
 "paths":[
 {"id":"path-001","nodes":["core.agents"],"segments":[{"id":"core.agents","mode":"terminal","tokens":400}],"terminal":"core.agents","terminalType":"hybrid","tokens":400},
