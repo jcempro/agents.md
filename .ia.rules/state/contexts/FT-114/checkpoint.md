@@ -1,5 +1,7 @@
 # FT-114 · Controle transitório
 
+Aceite de encerramento: relatório e estado em 58288ec297f6ae88c2774a5ccc4bdc9b1375097a publicados. RCF assinado; mapa 47564153920 e Windows/macOS/Ubuntu na matriz 47564153891 aprovados. Markdown público no commit ed4f562, 13.678 bytes e Git blob 4758b0fc3824e9997f6d73d4520f149852ecc68f, idêntico ao arquivo local. Entrega e limites conferidos contra os oito itens do consolidado. Retirar exclusivamente o presente controle em commit/push final e conferir HEAD remoto, índice e árvore.
+
 Prompt definitivo relido em ed4f562cfecdbf53b23b2c373b9a56b25ceb64c1: oito seções, 1.673 palavras, duas proibições de divergência expressas e escopo de tecnologia/arquitetura explícito. O último produto funcional permanece df07620. RCF assinado e validado (351 entradas, 346 unidades), as 350 entradas anteriores preservadas. Com o RCF assinado, seis cargas somam 466.193 tokens. Concluir relatório e registro da FT após a matriz.
 
 Conferência editorial cruzada antes do encerramento identificou duas proibições distintas nos originais: adaptar a norma a código divergente e alterar código para legitimar norma divergente. O primeiro consolidado formula a primeira e implica a segunda. Tornar ambas explícitas no próprio prompt, bem como a proibição de inventar arquitetura ou introduzir tecnologia sem necessidade demonstrável. Reler a versão final, atualizar a contagem e a referência de download no relatório. A auditoria do produto já corresponde a essas restrições.
