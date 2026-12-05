@@ -5194,13 +5194,13 @@
         "src/.ia.rules/scenarios/governance/constructor-operation.md",
         "src/.ia.rules/scenarios/governance/normative-editing/scenario.md"
       ],
-      "commit": "",
+      "commit": "df07620f892660098297f279ae56db5e9435dcf2",
       "ft": "FT-114",
       "id": "ed67b955ef4f0a1a9f28e4ed",
       "line": 1810,
       "rcf": "RCF.md",
       "sentenceSha256": "6ba157c300cfad5051d5b49447a6549cb5699eb237d65de879aa2d0c151cf239",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     }
   ]
