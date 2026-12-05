@@ -1,7 +1,7 @@
 {
 "schema":"agents-normative-discovery/v1",
 "source":"../normative-index.json",
-"indexSha256":"dfc8a11840df26ceed9d9e754f8233cd13156de8301b8e29c0cb65ffcc48078d",
+"indexSha256":"aa2a89380a63806c47b168e8a4256fed7226f50e69eac7c749488b4c63345688",
 "authority":"AGENTS.md",
 "root":"core.agents",
 "nodes":[
@@ -50,7 +50,8 @@
 {"id":"meta.update","path":".ia.rules/meta/update.md","class":"meta","type":"leaf","roles":["final","constructor"],"triggers":["update:agents"],"inputs":["update-context"],"outputs":[]},
 {"id":"meta.upstream","path":".ia.rules/meta/upstream.md","class":"meta","type":"leaf","roles":["final","constructor"],"triggers":["upstream","issue-inbox"],"inputs":["upstream-context"],"outputs":[]},
 {"id":"meta.validation","path":".ia.rules/meta/validation.md","class":"meta","type":"leaf","roles":["final","constructor"],"triggers":["test","lint","verify","validation"],"inputs":["validation-context"],"outputs":[]},
-{"id":"bootstrap.init-repo","path":"INIT-REPO.md","class":"bootstrap","type":"leaf","roles":["final"],"triggers":["repository-initialization","normative-bootstrap"],"inputs":["new-repository"],"outputs":[]}
+{"id":"bootstrap.init-repo","path":"INIT-REPO.md","class":"bootstrap","type":"leaf","roles":["final"],"triggers":["repository-initialization","normative-bootstrap"],"inputs":["new-repository"],"outputs":[]},
+{"id":"scenario.normative-editing","path":".ia.rules/scenarios/governance/normative-editing/scenario.md","class":"scenario","type":"leaf","roles":["final","constructor"],"triggers":["normative-editing","AGENTS.md change","RCF change","adopted normative RFC change"],"inputs":["authorized-normative-change","approved-baseline"],"outputs":["validated-normative-change"]}
 ],
 "edges":[
 {"from":"core.agents","to":"core.authority","mode":"passive","condition":"always","order":1},
@@ -97,7 +98,8 @@
 {"from":"core.agents","to":"resource.editorial-authoring","mode":"passive","condition":"editorial authoring, authorial revision or accessible text transformation","order":34},
 {"from":"core.agents","to":"resource.editorial-review","mode":"passive","condition":"changed-document editorial review, diff selection, editorial package or read-only review findings","order":37},
 {"from":"core.agents","to":"resource.spoken-normalization","mode":"passive","condition":"spoken representation, TTS normalization, pronunciation, editorial delimiter or biblical reference","order":35},
-{"from":"core.agents","to":"resource.context-cost-audit","mode":"passive","condition":"context token, route, memory, status, recovery or resume cost audit","order":36}
+{"from":"core.agents","to":"resource.context-cost-audit","mode":"passive","condition":"context token, route, memory, status, recovery or resume cost audit","order":36},
+{"from":"core.agents","to":"scenario.normative-editing","mode":"passive","condition":"creation or revision of AGENTS, associated rules, RCF or adopted normative RFC","order":38}
 ],
 "fallback":{"on":["missing-route","conflict","low-confidence","fragmentation","invalid-cache","ambiguous-scope"],"action":"read-all-normative-nodes-by-precedence"}
 }

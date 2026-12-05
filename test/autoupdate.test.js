@@ -264,6 +264,26 @@ async function main() {
       source: { label: "release:v-test", ref: "v-test", type: "release" },
     });
     assert.equal(fs.existsSync(path.join(partialRoot, ".ia.rules", "normative-index.json")), true);
+    // RCF §26: as três entradas instaladas devem chegar à mesma definição no consumidor.
+    const installedRules = (relative) => fs.readFileSync(path.join(partialRoot, ".ia.rules", relative), "utf8");
+    const editingRoutes = [
+      [installedRules("core/authority.md"), "## 2. Proteção estrutural"],
+      [installedRules("agents.inc.md"), "## 2. Edição normativa"],
+      [installedRules("scenarios/governance/constructor-operation.md"), "## 2. Fonte e localização"],
+    ];
+    for (const [document, heading] of editingRoutes) {
+      const section = document.split(heading)[1]?.split(/^## /mu)[0] ?? "";
+      assert.match(section, /MN-IA-OPT/u, heading);
+    }
+    const concept = installedRules("core/concepts/microconceitos.md").split("## MN-IA-OPT ")[1].split(/^## /mu)[0];
+    const reference = concept.match(/`([^`]+\.md)` §(\d+)/u);
+    assert.ok(reference, "o microconceito precisa identificar a seção aplicável");
+    const procedure = installedRules(path.join("core", "concepts", reference[1]))
+      .split(`## ${reference[2]}. Edição normativa contínua`)[1]?.split(/^## /mu)[0] ?? "";
+    for (const obligation of [/projeto consumidor/u, /AGENTS\.md/u, /RCF/u, /RFC normativa adotada/u,
+      /último conteúdo aprovado/u, /tokens\/bytes e leituras/u, /piora injustificada bloqueia/u]) {
+      assert.match(procedure, obligation);
+    }
     assert.equal(fs.existsSync(path.join(partialRoot, ".agents")), false);
     assert.equal(fs.existsSync(path.join(partialRoot, "scripts", ".agents")), false);
     const migratedPackage = JSON.parse(fs.readFileSync(path.join(partialRoot, "package.json"), "utf8"));

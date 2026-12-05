@@ -28,6 +28,8 @@ Formato vigente usa exclusivamente `./.ia.rules/`; a árvore predecessora está 
 
 Toda atuação da IA DEVE minimizar simultaneamente tokens lidos, tokens emitidos, custo computacional e tempo de processamento, sem reduzir precisão, contexto, rastreabilidade, aderência ao RCF, validação ou qualidade. Cache válido, leitura seletiva, composição e saída orientada à decisão são obrigatórios quando reduzem custo líquido.
 
+Toda edição normativa DEVE aplicar `../../scenarios/governance/normative-editing/scenario.md` §1 por `MN-REF`.
+
 ## MN-PREP — preparo de entrada
 
 Entrada bruta acima de 50 linhas, 8192 bytes ou 2 arquivos DEVE passar por preparo automatizado quando existir parser/comando determinístico que preserve toda informação exigida; ausência ou perda material DEVE ser registrada e exige leitura integral. O preparo DEVE condensar estrutura/redundância, preservar informação útil, erro, aviso, diagnóstico e autocorreção. Biblioteca só PODE entrar com licença compatível, manutenção verificável e redução mensurada do custo total.

@@ -396,7 +396,7 @@ Deve normatizar integralmente §1 deste RCF e impedir: [c57042e]
 
 Deve conter: [c57042e]
 
-- regra de ouro;
+- regra de ouro e aceite contínuo de toda evolução normativa conforme §26;
 - perfis editoriais:
   - AGENTS, memória e associados: **90% máquina / 10% humano**;
   - RCF: **75% máquina / 25% humano**;
@@ -1804,3 +1804,7 @@ Workflow distribuível usa `contents: read`, checkout sem credencial persistida,
 O consumidor DEVE selecionar exclusivamente a designação confiável desta execução e raiz antes da leitura especializada. SOBERANO autônomo dispensa a integração, SUPERVISOR exige designação ativa e LOCALWORKER exige despacho vinculado a job e conversa. Sinais insuficientes ou conflitantes preservam somente a governança comum até resolução pelo anfitrião. Os papéis de repositório continuam cumulativos. [fa99c28]
 
 A interface condicional DEVE preservar as capacidades autorizadas do provedor, a identidade da execução e os recibos. O cálculo local de SHA-256 do escopo SW-HYBRID v1 preserva a projeção e os defaults do protocolo. Nenhuma operação deriva permissão do nome da ferramenta ou pontuação de risco do hash. [9cb230c]
+
+## 26. Otimização contínua de toda evolução normativa
+
+Toda criação ou edição de AGENTS.md, associados, RCF ou RFC normativa adotada DEVE aplicar o contrato de edição de MN-IA-OPT no construtor e nos projetos filhos consumidores. O aceite exige preservar rigor, semântica, decisões e autoridade local, comparar o fluxo afetado com a base original e o último conteúdo aprovado, justificar custo líquido com evidências e bloquear regressão. O produto distribuído deve tornar o contrato alcançável na edição comum, no fallback e na manutenção do próprio construtor. [PENDENTE-CODIGO]

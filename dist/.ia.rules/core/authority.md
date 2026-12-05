@@ -6,7 +6,7 @@ Identidade normativa: `core.authority`; papel: comum; tipo: folha. Ler integralm
 
 **Papel da execução.** Antes de selecionar especializações, identificar a atribuição do anfitrião para esta execução e raiz. Lançamento autônomo confirmado, sem atribuição integrada, é SOBERANO e segue somente a Norma comum e as rotas da tarefa. Designação ativa para coordenar a conversa é SUPERVISOR. Despacho subordinado vinculado a job e conversa é LOCALWORKER. Os três são exclusivos por execução; Final/Construtor continuam cumulativos por repositório. Instalação, ferramentas, modelo, texto da tarefa ou bloco global legado isolados não designam papel. Sinal ausente, divergente ou conflitante mantém somente normas comuns até confirmação pelo anfitrião. Recuperação integral também respeita essa fronteira.
 
-Na integração, carregar `../resources/execution-role/shared.md` e exclusivamente `../resources/execution-role/supervisor.md` ou `../resources/execution-role/worker.md`, conforme a atribuição. O adaptador determinístico `../resources/execution-role/route.js` aplica a mesma seleção a metadados de lançamento e pode entregar os textos diretamente. Uma atribuição não amplia permissão.
+Na integração, carregar `../resources/execution-role/shared.md` e exclusivamente `../resources/execution-role/supervisor.md` ou `../resources/execution-role/worker.md`, conforme a atribuição. O adaptador `../resources/execution-role/route.ts`, distribuído também como `route.js`, resolve o lançamento e pode entregar os textos. Atribuição não amplia permissão.
 
 **Norma Operacional** é `AGENTS.md` e associados, responsável pelo modo de atuação, processo, leitura, edição, validação, rastreabilidade, automação, scripts, hooks, comandos e FTs. **RCF** é a SSOT arquitetural declarativa, determinística e verificável do que o sistema é e DEVE fazer. **Repositório Construtor** mantém, constrói, valida ou distribui a Norma Operacional. **Repositório Final** consome a Norma. Papéis são cumulativos e nenhum afasta o outro.
 
@@ -15,6 +15,8 @@ Na integração, carregar `../resources/execution-role/shared.md` e exclusivamen
 Definição canônica NÃO DEVE ser redefinida em papel, cenário, recurso, RCF específico ou extensão. Especialização referencia o termo e restringe somente seu contexto.
 
 ## 2. Proteção estrutural
+
+Toda edição normativa, inclusive de RCF ou RFC normativa adotada, DEVE aplicar `./concepts/microconceitos.md` §MN-IA-OPT.
 
 Revisão parcial, cirúrgica, ampla ou estrutural DEVE preservar autoridade, precedência, domínios, contratos, nomes, proibições, exceções, hooks, modus operandi, incisividade, rastreabilidade, força, efeitos e intenção. Princípio Estruturante é permanente, identificável e não regressivo; validação DEVE detectar remoção, diluição, relativização, subordinação, abreviação com perda, facultatividade ou substituição.
 

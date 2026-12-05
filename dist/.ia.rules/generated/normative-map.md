@@ -1,21 +1,21 @@
 # Mapa normativo gerado
 
-Origem: `596e2757823530217b85c68303810a32deb7ad93da363a0e187484d066ed885a`; revisão: `a6912b6`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
+Origem: `d14fca234e921b06f903d451d39c1621aad1815bc4de567b9a18bd8b21b67ee2`; revisão: `f58dbe9`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
 
 Custos são tokens acumulados do conteúdo efetivamente carregado. Aresta passiva lê o nó integral; imediata lê até seu marcador inclusivo; folha e híbrido terminal incluem conteúdo integral; rotas distintas permanecem separadas e um nó compartilhado não é contado duas vezes na mesma rota.
 
 ```mermaid
 flowchart TD
   core_agents["core.agents\nhybrid\n400 tokens"]
-  core_agents_full["core.agents-full\nleaf\n8194 tokens"]
-  core_authority["core.authority\nleaf\n1371 tokens"]
-  core_microconcepts["core.microconcepts\nleaf\n3433 tokens"]
+  core_agents_full["core.agents-full\nleaf\n8228 tokens"]
+  core_authority["core.authority\nleaf\n1403 tokens"]
+  core_microconcepts["core.microconcepts\nleaf\n3463 tokens"]
   core_contracts["core.contracts\nleaf\n2069 tokens"]
   core_routing["core.routing\nleaf\n1936 tokens"]
   core_update["core.update\nleaf\n2178 tokens"]
   role_final["role.final\nleaf\n663 tokens"]
   role_constructor["role.constructor\nderivation\n930 tokens"]
-  scenario_constructor_operation["scenario.constructor-operation\nleaf\n902 tokens"]
+  scenario_constructor_operation["scenario.constructor-operation\nleaf\n975 tokens"]
   resource_scripts["resource.scripts\nhybrid\n1467 tokens"]
   resource_skills["resource.skills\nleaf\n561 tokens"]
   resource_subagents["resource.subagents\nleaf\n516 tokens"]
@@ -52,6 +52,7 @@ flowchart TD
   meta_upstream["meta.upstream\nleaf\n129 tokens"]
   meta_validation["meta.validation\nleaf\n99 tokens"]
   bootstrap_init_repo["bootstrap.init-repo\nleaf\n2977 tokens"]
+  scenario_normative_editing["scenario.normative-editing\nleaf\n470 tokens"]
   core_agents -->|"passive: always"| core_authority
   core_agents -->|"passive: partial-context or discovery"| core_routing
   core_agents -->|"passive: MN-* reference or ambiguity"| core_microconcepts
@@ -97,6 +98,7 @@ flowchart TD
   core_agents -->|"passive: changed-document editorial review, diff selection, editorial package or read-only review findings"| resource_editorial_review
   core_agents -->|"passive: spoken representation, TTS normalization, pronunciation, editorial delimiter or biblical reference"| resource_spoken_normalization
   core_agents -->|"passive: context token, route, memory, status, recovery or resume cost audit"| resource_context_cost_audit
+  core_agents -->|"passive: creation or revision of AGENTS, associated rules, RCF or adopted normative RFC"| scenario_normative_editing
 ```
 
 ## Resumo
@@ -105,7 +107,7 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 
 | Terminal | Rotas | Mínimo | Média | Mediana | Desvio padrão | Máximo |
 |---|---:|---:|---:|---:|---:|---:|
-| Folha | 39 | 499 | 1597.05 | 1128 | 1398.88 | 8594 |
+| Folha | 40 | 499 | 1583.1 | 1123.5 | 1392.48 | 8628 |
 | Híbrido | 6 | 400 | 1280.83 | 1480.5 | 519.39 | 1867 |
 
 ## Caminhos
@@ -113,12 +115,12 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 | ID | Rota | Terminal | Tokens |
 |---|---|---|---:|
 | path-001 | core.agents | hybrid | 400 |
-| path-002 | core.agents → core.authority | leaf | 1771 |
+| path-002 | core.agents → core.authority | leaf | 1803 |
 | path-003 | core.agents → core.routing | leaf | 2336 |
-| path-004 | core.agents → core.microconcepts | leaf | 3833 |
+| path-004 | core.agents → core.microconcepts | leaf | 3863 |
 | path-005 | core.agents → core.contracts | leaf | 2469 |
 | path-006 | core.agents → role.final | leaf | 1063 |
-| path-007 | core.agents → role.constructor → scenario.constructor-operation | leaf | 2232 |
+| path-007 | core.agents → role.constructor → scenario.constructor-operation | leaf | 2305 |
 | path-008 | core.agents → scenario.request-lifecycle | hybrid | 1363 |
 | path-009 | core.agents → scenario.request-lifecycle → scenario.refused-decisions | leaf | 2564 |
 | path-010 | core.agents → scenario.official-gap | leaf | 955 |
@@ -152,8 +154,9 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 | path-038 | core.agents → resource.external-tools | leaf | 825 |
 | path-039 | core.agents → scenario.state-and-todo | leaf | 1431 |
 | path-040 | core.agents → scenario.visual-precision | leaf | 853 |
-| path-041 | core.agents → core.agents-full | leaf | 8594 |
+| path-041 | core.agents → core.agents-full | leaf | 8628 |
 | path-042 | core.agents → resource.editorial-authoring | leaf | 1119 |
 | path-043 | core.agents → resource.spoken-normalization | leaf | 1208 |
 | path-044 | core.agents → resource.context-cost-audit | leaf | 1228 |
 | path-045 | core.agents → resource.editorial-review | leaf | 1128 |
+| path-046 | core.agents → scenario.normative-editing | leaf | 870 |

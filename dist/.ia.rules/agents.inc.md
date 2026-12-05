@@ -56,6 +56,8 @@ Governança: AGENTS → RCF global → RCF específico → README → memória �
 
 ## 2. Edição normativa
 
+Toda evolução normativa DEVE cumprir a edição contínua de `MN-IA-OPT` na raiz autorizada, inclusive ao editar RCF ou RFC normativa adotada.
+
 Aplicar `MN-2119`, `MN-DENS`, `MN-PRES` e `MN-IA-OPT`. Perfil: AGENTS/memória/associados 90% máquina; RCF 75%; README/análogo 50%. Alteração manual NÃO DEVE regredir. Marcação de IA só DEVE incidir sobre conteúdo editorial, documentação humana ou FT Negócio semanticamente transformada; NÃO DEVE incidir sobre AGENTS, RCF, memória, código, configuração, manifesto, workflow ou técnico análogo, salvo RCF expresso. Correção mecânica NÃO DEVE exigir marcação.
 
 ## 3. Mapa, leitura e cache

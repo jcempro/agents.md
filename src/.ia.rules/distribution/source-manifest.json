@@ -1639,6 +1639,23 @@
       ]
     },
     {
+      "path": ".ia.rules/scenarios/governance/normative-editing/scenario.md",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/scenarios/governance/normative-editing/scenario.md",
+      "purpose": "edição normativa contínua em repositórios Final e Construtor",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "applicable-role-or-scenario",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
+    },
+    {
       "path": ".ia.rules/scenarios/governance/issue-lifecycle.md",
       "profile": "consumer-scenario",
       "destination": ".ia.rules/scenarios/governance/issue-lifecycle.md",

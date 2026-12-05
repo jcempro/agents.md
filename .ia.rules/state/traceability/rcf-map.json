@@ -5187,6 +5187,21 @@
       "sentenceSha256": "5fec308441258e16efe49783271c89e3382ac07259f98eec2d0c1594ee2a46fd",
       "state": "synchronized",
       "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/.ia.rules/core/concepts/microconceitos.md",
+        "src/.ia.rules/scenarios/governance/constructor-operation.md",
+        "src/.ia.rules/scenarios/governance/normative-editing/scenario.md"
+      ],
+      "commit": "",
+      "ft": "FT-114",
+      "id": "ed67b955ef4f0a1a9f28e4ed",
+      "line": 1810,
+      "rcf": "RCF.md",
+      "sentenceSha256": "6ba157c300cfad5051d5b49447a6549cb5699eb237d65de879aa2d0c151cf239",
+      "state": "pending",
+      "syncCommit": ""
     }
   ]
 }

@@ -72,6 +72,7 @@ const directUnits = [
   "resource.editorial-authoring",
   "resource.spoken-normalization",
   "resource.context-cost-audit",
+  "scenario.normative-editing",
 ];
 for (const id of directUnits) {
   const node = index.nodes.find((candidate) => candidate.id === id);
@@ -92,6 +93,7 @@ for (const relativePath of [
   ".ia.rules/resources/editorial-authoring.md",
   ".ia.rules/resources/spoken-normalization.md",
   ".ia.rules/resources/context-cost-audit.md",
+  ".ia.rules/scenarios/governance/normative-editing/scenario.md",
 ]) {
   assert.ok(sourceManifest.entries.some((entry) => entry.path === relativePath && entry.destination === relativePath));
   assert.equal(readLf(path.join(root, "src", relativePath)), readLf(path.join(root, "dist", relativePath)));
