@@ -3,4 +3,4 @@
 
 Resumo operacional gerado de `.ia.rules/continue.ia`.
 
-- **FT-117** — Revisão de issues e fila operacional. em andamento.
+Nenhuma FT em andamento.
