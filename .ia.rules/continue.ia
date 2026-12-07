@@ -253,3 +253,7 @@ resultado=Papéis em 1a88e00, operações em 26f5b46 e ponte em 7b9aa7f. Invent�
 FT-114|nome=Consolidação e otimização contínua da edição normativa|tipo=implementacao_normativa|escopo=Tecnico|status=concluida|validacao=pendente_desenvolvedor
 origem=.ia.rules/state/requests/FT-114/request.md|plano=consolidar, auditar, corrigir e validar RCF e rotas distribuídas.
 resultado=Prompt ed4f562 e produto df07620. RCF §26 e cenário distribuído; 31 suítes, 3 plataformas. Evidências em constructor/evaluations/context-cost-audit/FT-114.md.
+
+FT-115|nome=Substituição transacional de governança com hardlinks|tipo=correcao_codigo|escopo=Tecnico|status=em_andamento|criado_em=2026-12-05T12:00:00-03:00|autorizacao=humana
+origem=.ia.rules/state/requests/FT-115/request.md|baseline=4ebbefb|plano=.ia.rules/state/contexts/FT-115/checkpoint.md
+objetivo=Restaurar atualização atômica sem efeitos em aliases; validar, publicar 0.1.15-rc1 e adotar a governança pelo mecanismo oficial.
