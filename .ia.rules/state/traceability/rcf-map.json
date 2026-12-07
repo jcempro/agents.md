@@ -116,13 +116,13 @@
         "src/.ia.rules/core/runtime/scripts/repository-boundary.ts",
         "src/.ia.rules/core/runtime/scripts/update-agents.ts"
       ],
-      "commit": "",
+      "commit": "86aab291a5cd4eb17fa8715880ebb28e978622a9",
       "ft": "FT-115",
       "id": "0a545a00c3c7ba46d8f82391",
       "line": 41,
       "rcf": "RCF.md",
       "sentenceSha256": "7a7d4680baf6997ed4140c777f97f7e318c3af3130d631252453d81f2744aa49",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
@@ -569,13 +569,13 @@
         "src/.ia.rules/core/runtime/scripts/repository-boundary.ts",
         "src/.ia.rules/core/runtime/scripts/update-agents.ts"
       ],
-      "commit": "",
+      "commit": "86aab291a5cd4eb17fa8715880ebb28e978622a9",
       "ft": "FT-115",
       "id": "490fc786ff0b8312f4d2c52d",
       "line": 137,
       "rcf": "RCF.md",
       "sentenceSha256": "16801085574df264d71f9eafba6c7005e82e7063dec184bf36de52f6a280d4f5",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
@@ -826,13 +826,13 @@
         "src/.ia.rules/core/runtime/scripts/repository-boundary.ts",
         "src/.ia.rules/core/runtime/scripts/update-agents.ts"
       ],
-      "commit": "",
+      "commit": "86aab291a5cd4eb17fa8715880ebb28e978622a9",
       "ft": "FT-115",
       "id": "de9f767cef166be3e42e3163",
       "line": 187,
       "rcf": "RCF.md",
       "sentenceSha256": "c4c08fdd0b5c3a044e88518419898abd2c81254f942af54e2978136c3fb82286",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
