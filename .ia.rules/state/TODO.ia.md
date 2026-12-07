@@ -245,3 +245,7 @@ Este marcador encerra a seção de governança e inicia exclusivamente as TO-DOs
 📜 Reduzir contexto de solicitações e FTs sem perda semântica
   - Histórico: `.ia.rules/state/requests/FT-107/request.md`.
   - FTs: FT-107, FT-108, FT-109 e FT-110.
+
+- [ ] Reconciliar os metadados de release previstos em AU-2 com o payload efetivo
+  - ⬜ Avaliar a lacuna preexistente diagnosticada na FT-115: `.ia.rules/release-version`, `.ia.rules/release-manifest.json` e `.ia.rules/package.release.json` estão ausentes de `dist/` tanto em `4ebbefb` (v0.1.15) quanto em v0.1.15-rc1. Lock, `release.json` e pacote já identificam a origem, mas não comprovam esses três contratos específicos.
+  - Indicação para equalização: confrontar RCF/AU-2, manifesto positivo, descritores e gerador; definir implementação/migração e testes independentes para build, ZIP e adoção, preservando consumidores existentes. Não remover a obrigação nem criar metadados manualmente. Evidência: `constructor/reports/FT-115.md`. Esta demanda não autoriza implementação antecipada ou alteração de release publicada.
