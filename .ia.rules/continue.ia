@@ -263,3 +263,7 @@ FT-116|nome=Metadados canônicos de release|tipo=correcao_codigo|escopo=Tecnico|
 origem=.ia.rules/state/requests/FT-116/request.md|baseline=576489f|release=0.1.15-rc2
 resultado=Fix fbdd839; release 8f81e5a; adoção b581b23. Trio AU-2 validado em build/ZIP/instalação, 31 suítes e 3 plataformas. Evidências: constructor/reports/FT-116.md.
 pendencias=Somente validação do desenvolvedor.
+
+FT-117|nome=Revisão de issues e fila operacional|status=em_andamento|autorizacao=humana
+origem=.ia.rules/state/requests/FT-117/request.md|baseline=fc54ac2|release=0.1.16
+plano=Reconciliar as FTs 104–110 com o estado efetivo, reparar consumidores, entregar revisão editorial e migração de estado, validar, publicar e conferir encerramento individual.
