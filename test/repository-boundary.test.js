@@ -3,7 +3,7 @@ const childProcess = require("child_process");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { assertRepositoryGit, assertRepositoryTarget, resolveRepositoryBoundary } = require("../.ia.rules/core/runtime/scripts/repository-boundary");
+const { assertRepositoryGit, assertRepositoryTarget, replaceRepositoryFile, resolveRepositoryBoundary } = require("../.ia.rules/core/runtime/scripts/repository-boundary");
 
 const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), "agents-boundary-test-"));
 const root = path.join(sandbox, "root");
@@ -32,6 +32,11 @@ try {
   fs.writeFileSync(hardlinkSource, "same inode\n");
   fs.linkSync(hardlinkSource, hardlinkTarget);
   assert.throws(() => assertRepositoryTarget(boundary, "hardlink-source.txt"), /HARDLINK_NAO_AUTORIZADO/u);
+  replaceRepositoryFile(boundary, "hardlink-source.txt", "private inode\n");
+  assert.equal(fs.readFileSync(hardlinkTarget, "utf8"), "same inode\n");
+  assert.equal(fs.readFileSync(hardlinkSource, "utf8"), "private inode\n");
+  assert.throws(() => replaceRepositoryFile(boundary, "../sibling/external.txt", "forbidden"), /DESTINO_FORA_DO_REPOSITORIO/u);
+  assert.throws(() => replaceRepositoryFile(boundary, "vendor/nested/file.txt", "forbidden"), /FRONTEIRA_GIT_ANINHADA/u);
 
   assert.equal(assertRepositoryGit(boundary, ["status", "--short"]), boundary.root);
   assert.throws(() => assertRepositoryGit(boundary, ["-C", sibling, "status"]), /REDIRECIONAMENTO_GIT_PROIBIDO/u);
@@ -43,6 +48,7 @@ try {
   try {
     fs.symlinkSync(sibling, link, "junction");
     assert.throws(() => assertRepositoryTarget(boundary, path.join("external-link", "file.txt")), /DESTINO_FORA_DO_REPOSITORIO/u);
+    assert.throws(() => replaceRepositoryFile(boundary, path.join("external-link", "file.txt"), "forbidden"), /DESTINO_FORA_DO_REPOSITORIO/u);
   } catch (error) {
     if (!/EPERM|privilege|not permitted/iu.test(String(error.message))) throw error;
   }

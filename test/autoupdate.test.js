@@ -10,6 +10,7 @@ const { planPackageMigration, readSuccessorPolicy, withVirtualUpstream } = requi
 const { isManagedDistributionFile, isManagedScriptPath } = require("../.ia.rules/core/runtime/scripts/repo-tools");
 
 async function main() {
+  verifyHardlinkTransaction();
   assert.deepEqual(parseArgs([]), { check: false, dryRun: false, force: false, help: false });
   assert.deepEqual(parseArgs(["force", "check"]), { check: true, dryRun: false, force: true, help: false });
   const local = Buffer.from(JSON.stringify({
@@ -454,6 +455,87 @@ function collectLegacyPhysicalFixture(root, fixture) {
   }
   add("package.json");
   return Object.fromEntries([...selected.entries()].sort(([left], [right]) => left.localeCompare(right, "en")));
+}
+
+/** Reproduz snapshots locais/externos e falhas reais de troca sem usar a implementação como oráculo dos bytes esperados. */
+function verifyHardlinkTransaction() {
+  const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), "agents-hardlink-"));
+  const root = path.join(sandbox, "target");
+  const originalRename = fs.renameSync;
+  try {
+    fs.mkdirSync(root);
+    fs.writeFileSync(path.join(root, "AGENTS.md"), "# AGENTS\n");
+    assert.equal(childProcess.spawnSync("git", ["init"], { cwd: root, windowsHide: true }).status, 0);
+    const target = path.join(root, ".ia.rules", "agents.inc.md");
+    const snapshot = path.join(root, ".trunk", "tmp", "snapshot.md");
+    const outside = path.join(sandbox, "snapshot.md");
+    const lock = path.join(root, ".ia.rules", "agents-update.lock.json");
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.mkdirSync(path.dirname(snapshot), { recursive: true });
+    fs.writeFileSync(target, "norma anterior\n");
+    if (process.platform !== "win32") fs.chmodSync(target, 0o640);
+    fs.linkSync(target, snapshot);
+    fs.linkSync(target, outside);
+    const plan = {
+      changes: [{ action: "update", relativePath: ".ia.rules/agents.inc.md", content: Buffer.from("norma recebida\n") }],
+      lock: { files: { ".ia.rules/agents.inc.md": "fixture" } },
+    };
+    applyPlan(root, plan);
+    assert.equal(fs.readFileSync(target, "utf8"), "norma recebida\n");
+    assert.equal(fs.statSync(target).nlink, 1);
+    for (const alias of [snapshot, outside]) assert.equal(fs.readFileSync(alias, "utf8"), "norma anterior\n");
+    if (process.platform !== "win32") assert.equal(fs.statSync(target).mode & 0o777, 0o640);
+    assert.deepEqual(JSON.parse(fs.readFileSync(lock, "utf8")), plan.lock);
+    applyPlan(root, plan);
+    assert.equal(fs.readFileSync(target, "utf8"), "norma recebida\n");
+
+    // Falha no lock após a troca: rollback também não pode escrever sobre um snapshot recém-criado.
+    const receivedAlias = path.join(sandbox, "received.md");
+    fs.linkSync(target, receivedAlias);
+    const lockAlias = path.join(sandbox, "lock.json");
+    fs.linkSync(lock, lockAlias);
+    const lockBefore = fs.readFileSync(lock);
+    const newSnapshot = path.join(sandbox, "during-transaction.md");
+    let failLock = true;
+    fs.renameSync = (from, to) => {
+      if (to === lock && failLock) {
+        failLock = false;
+        assert.equal(fs.readFileSync(target, "utf8"), "norma seguinte\n");
+        throw Object.assign(new Error("fixture rename lock EBUSY"), { code: "EBUSY" });
+      }
+      const result = originalRename(from, to);
+      if (to === target && !fs.existsSync(newSnapshot)) fs.linkSync(target, newSnapshot);
+      return result;
+    };
+    const failing = { changes: [{ ...plan.changes[0], content: Buffer.from("norma seguinte\n") }], lock: { next: true } };
+    assert.throws(() => applyPlan(root, failing), /fixture rename lock EBUSY/u);
+    fs.renameSync = originalRename;
+    assert.equal(fs.readFileSync(target, "utf8"), "norma recebida\n");
+    assert.equal(fs.readFileSync(receivedAlias, "utf8"), "norma recebida\n");
+    assert.equal(fs.readFileSync(newSnapshot, "utf8"), "norma seguinte\n");
+    assert.ok(fs.readFileSync(lock).equals(lockBefore));
+    assert.ok(fs.readFileSync(lockAlias).equals(lockBefore));
+
+    let failTarget = true;
+    fs.renameSync = (from, to) => {
+      if (to === target && failTarget) {
+        failTarget = false;
+        throw new Error("fixture rename target EBUSY");
+      }
+      return originalRename(from, to);
+    };
+    assert.throws(() => applyPlan(root, failing), /fixture rename target EBUSY/u);
+    fs.renameSync = originalRename;
+    assert.equal(fs.readFileSync(target, "utf8"), "norma recebida\n");
+    assert.ok(fs.readFileSync(lock).equals(lockBefore));
+    assert.throws(() => applyPlan(root, { changes: [{ action: "update", relativePath: "../snapshot.md", content: Buffer.from("proibido") }], lock: {} }), /DESTINO_FORA_DO_REPOSITORIO/u);
+    assert.equal(fs.readFileSync(outside, "utf8"), "norma anterior\n");
+    assert.deepEqual(fs.readdirSync(path.dirname(target)).filter((name) => name.endsWith(".tmp")), []);
+    assert.deepEqual(fs.readdirSync(path.join(root, ".ia.rules", "cache", "update-transaction")), []);
+  } finally {
+    fs.renameSync = originalRename;
+    fs.rmSync(sandbox, { recursive: true, force: true });
+  }
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; });

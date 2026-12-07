@@ -112,17 +112,17 @@
     },
     {
       "artifacts": [
-        "package.json",
-        "src/.ia.rules/core/runtime/scripts/update-agents.ts",
-        "test/autoupdate.test.js"
+        "src/.ia.rules/core/runtime/scripts/repo-tools.ts",
+        "src/.ia.rules/core/runtime/scripts/repository-boundary.ts",
+        "src/.ia.rules/core/runtime/scripts/update-agents.ts"
       ],
-      "commit": "87312c2da01ff2a41a62f8133b52b42f1f19fc09",
-      "ft": "FT-069",
+      "commit": "",
+      "ft": "FT-115",
       "id": "0a545a00c3c7ba46d8f82391",
       "line": 41,
       "rcf": "RCF.md",
       "sentenceSha256": "7a7d4680baf6997ed4140c777f97f7e318c3af3130d631252453d81f2744aa49",
-      "state": "synchronized",
+      "state": "pending",
       "syncCommit": ""
     },
     {
@@ -565,15 +565,17 @@
     },
     {
       "artifacts": [
-        "RCF.md"
+        "src/.ia.rules/core/runtime/scripts/repo-tools.ts",
+        "src/.ia.rules/core/runtime/scripts/repository-boundary.ts",
+        "src/.ia.rules/core/runtime/scripts/update-agents.ts"
       ],
-      "commit": "b435f0fca2798089eb9b92aafcc04cc56f46a94b",
-      "ft": "FT-052",
+      "commit": "",
+      "ft": "FT-115",
       "id": "490fc786ff0b8312f4d2c52d",
-      "line": 129,
+      "line": 137,
       "rcf": "RCF.md",
       "sentenceSha256": "16801085574df264d71f9eafba6c7005e82e7063dec184bf36de52f6a280d4f5",
-      "state": "synchronized",
+      "state": "pending",
       "syncCommit": ""
     },
     {
@@ -820,6 +822,21 @@
     },
     {
       "artifacts": [
+        "src/.ia.rules/core/runtime/scripts/repo-tools.ts",
+        "src/.ia.rules/core/runtime/scripts/repository-boundary.ts",
+        "src/.ia.rules/core/runtime/scripts/update-agents.ts"
+      ],
+      "commit": "",
+      "ft": "FT-115",
+      "id": "de9f767cef166be3e42e3163",
+      "line": 187,
+      "rcf": "RCF.md",
+      "sentenceSha256": "c4c08fdd0b5c3a044e88518419898abd2c81254f942af54e2978136c3fb82286",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "RCF.md"
       ],
       "commit": "b11c642c2c6f272dc1739f542222247deda480fc",
@@ -828,23 +845,6 @@
       "line": 189,
       "rcf": "RCF.md",
       "sentenceSha256": "de45712c6c450022307ac747413294dc4cd53ba740cd92c89bb8a28a5a5b00ef",
-      "state": "synchronized",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/.ia.rules/core/authority.md",
-        "src/.ia.rules/core/runtime/scripts/repo-tools.ts",
-        "src/.ia.rules/core/runtime/scripts/repository-boundary.ts",
-        "src/AGENTS.md",
-        "test/repository-boundary.test.js"
-      ],
-      "commit": "faeb453720448b4aa74665573be9b65fb05f2ed9",
-      "ft": "FT-073",
-      "id": "de9f767cef166be3e42e3163",
-      "line": 189,
-      "rcf": "RCF.md",
-      "sentenceSha256": "c4c08fdd0b5c3a044e88518419898abd2c81254f942af54e2978136c3fb82286",
       "state": "synchronized",
       "syncCommit": ""
     },

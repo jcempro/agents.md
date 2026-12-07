@@ -7,6 +7,7 @@
 // Disclaimer: fornecido AS IS, sem garantias de qualquer tipo.
 
 const childProcess = require("child_process");
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
@@ -56,6 +57,31 @@ function assertRepositoryTarget(boundaryOrRoot, candidate, options = {}) {
     if (stat.isFile() && Number(stat.nlink) > 1) throw new RepositoryBoundaryError("HARDLINK_NAO_AUTORIZADO", relative);
   }
   return requested;
+}
+
+/** Substitui só a entrada local por inode privado; preserva modo e aliases, sem fallback destrutivo após rename falho. */
+function replaceRepositoryFile(boundaryOrRoot, candidate, content, restoredMode = null) {
+  const boundary = typeof boundaryOrRoot === "string" ? resolveRepositoryBoundary(boundaryOrRoot) : boundaryOrRoot;
+  // A exceção permite ler metadados; toda escrita ocorre em inode novo, nunca no compartilhado.
+  const target = assertRepositoryTarget(boundary, candidate, { allowHardlink: true });
+  const mode = restoredMode ?? (fs.existsSync(target) ? fs.statSync(target).mode : null);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  assertRepositoryTarget(boundary, candidate, { allowHardlink: true });
+  const temporary = `${target}.agents-update-${process.pid}-${crypto.randomBytes(12).toString("hex")}.tmp`;
+  let descriptor = null;
+  try {
+    descriptor = fs.openSync(temporary, "wx", mode === null ? 0o666 : mode & 0o777);
+    fs.writeFileSync(descriptor, content);
+    if (mode !== null) fs.fchmodSync(descriptor, mode & 0o777);
+    fs.closeSync(descriptor);
+    descriptor = null;
+    assertRepositoryTarget(boundary, candidate, { allowHardlink: true });
+    assertRepositoryTarget(boundary, temporary);
+    fs.renameSync(temporary, target);
+  } finally {
+    if (descriptor !== null) fs.closeSync(descriptor);
+    fs.rmSync(temporary, { force: true });
+  }
 }
 
 /** Valida que uma invocação Git não redireciona raiz, worktree, submódulo ou pathspec para fora. */
@@ -138,4 +164,5 @@ module.exports = {
   assertRepositoryTarget,
   resolveProspectiveRealPath,
   resolveRepositoryBoundary,
+  replaceRepositoryFile,
 };

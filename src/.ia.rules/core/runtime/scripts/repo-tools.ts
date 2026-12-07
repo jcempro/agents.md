@@ -20,7 +20,7 @@ const { resolveExistingReleaseTrigger } = require("./release-trigger-policy");
 const { filterOutput } = require("./to-ia");
 const { runPackageRegistryLifecycle } = require("../../../scenarios/release/scripts/package-registry");
 const { runReleaseHook } = require("../../../scenarios/release/scripts/release-hooks");
-const { assertRepositoryGit, assertRepositoryTarget, resolveRepositoryBoundary } = require("./repository-boundary");
+const { assertRepositoryGit, assertRepositoryTarget, replaceRepositoryFile, resolveRepositoryBoundary } = require("./repository-boundary");
 const { loadCatalog, sha256, validateDescriptor } = require("./unit-manager");
 
 const RUNTIME_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
@@ -840,10 +840,10 @@ function syncActiveRuntime() {
     const targetPath = path.join(ROOT_DIR, entry.artifact.destination);
     guardTarget(targetPath, { allowHardlink: true });
     fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-    fs.writeFileSync(targetPath, transpileTypeScript(sourcePath, {
+    replaceRepositoryFile(REPOSITORY_BOUNDARY, targetPath, transpileTypeScript(sourcePath, {
       minify: true,
       sourceLabel: toPosix(path.join("src", entry.path)),
-    }), "utf8");
+    }));
     generated += 1;
   }
   for (const entry of manifest.entries.filter((item) => item.unit && !item.artifact)) {
@@ -851,7 +851,7 @@ function syncActiveRuntime() {
     const targetPath = path.join(ROOT_DIR, entry.destination);
     guardTarget(targetPath, { allowHardlink: true });
     fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-    fs.copyFileSync(sourcePath, targetPath);
+    replaceRepositoryFile(REPOSITORY_BOUNDARY, targetPath, fs.readFileSync(sourcePath));
     generated += 1;
   }
   return generated;
