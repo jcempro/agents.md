@@ -99,13 +99,13 @@
         "src/.ia.rules/core/runtime/scripts/repo-tools.ts",
         "src/.ia.rules/core/runtime/scripts/update-agents.ts"
       ],
-      "commit": "",
+      "commit": "fbdd839fcee7830c8920a0ee711c2cea139cb67e",
       "ft": "FT-116",
       "id": "f74cebd1e6c7aceb0d6a6079",
       "line": 39,
       "rcf": "RCF.md",
       "sentenceSha256": "5192fdcf4bc9c45f5e4769b5be64898142cf6e8710dcd065d08397016c13af05",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
@@ -912,13 +912,13 @@
         "src/.ia.rules/core/runtime/scripts/repo-tools.ts",
         "src/.ia.rules/core/runtime/scripts/update-agents.ts"
       ],
-      "commit": "",
+      "commit": "fbdd839fcee7830c8920a0ee711c2cea139cb67e",
       "ft": "FT-116",
       "id": "bd153a40c353bada1c696081",
       "line": 203,
       "rcf": "RCF.md",
       "sentenceSha256": "42694237e4357fcec3938c1cfa07a0dc6f0184009520767c3d7edd3f747e4d2c",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
