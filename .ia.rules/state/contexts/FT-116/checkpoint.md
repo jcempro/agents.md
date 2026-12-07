@@ -1,0 +1,18 @@
+# FT-116 — metadados canônicos de release
+
+Baseline e último conteúdo aprovado: `576489f2f38daa64a08c753ef7840d330f9cbdd2`, dev/origin/dev, árvore limpa. Fonte: `../../requests/FT-116/request.md`; versão humana: `0.1.15-rc2`.
+
+Triagem: nenhuma correspondência com DEC-20260725-001/002. Reparo do contrato vigente AU-2 e RCF de materialização de metadados, sem norma comportamental nova. A implementação foi explicitamente autorizada nesta continuação. Manter a guarda e a substituição atômica da FT-115; não usar Localworker.
+
+Plano e registro anterior ao produto:
+1. Gerar `.ia.rules/release-version` (versão textual), `.ia.rules/package.release.json` (mesmos bytes da projeção sanitizada existente) e `.ia.rules/release-manifest.json` (formato de manifesto v2 existente, inventário positivo com tipos/destinos/perfis/hashes e namespaces preserváveis). Entradas geradas são declaradas no builder, sem criar fontes artificiais em src ou varrer arquivos para decidir elegibilidade.
+2. Reutilizar `distribution-map.ts` como módulo compartilhado por builder e atualizador, já integrante do handoff. Versão/descritor identifica presença do novo trio; ausência integral preserva releases antigas, presença parcial/declarada inválida falha antes da escrita. Validar versões, pacote sanitizado, inventário e vínculo com canonicalUpdate. Manifesto não pode conter seu próprio hash: sua entrada é explicitamente ancorada pelo hash no canonicalUpdate de release.json; nenhuma assinatura inventada nem ciclo. Os outros hashes são os já canônicos UTF-8/LF. Espelho compatível canonicalUpdate permanece para bootstraps antigos; igualdade verificada impede autoridades concorrentes.
+3. Atualizador aceita somente o path sem extensão exato `release-version`, manifestado e validado; não ampliar a allowlist para arquivos sem extensão. Materializar os três pelo mesmo plano transacional e lock/commit oficiais, preservando pacote local, hooks e estado. Limpeza continua declarada e conservadora.
+4. Testes com expectativas oriundas de AU-2: presença e bytes em build/ZIP/instalação; negativos para trio parcial, versão/pacote/inventário/hash adulterados; compatibilidade sem trio; update, idempotência, rollback, fronteira e hardlinks. Build, checagem de tipos, suite oficial e matriz remota. Sincronizar somente as assinaturas RCF causais após commit material.
+5. Publicar cada ciclo aprovado e seu controle separado; release `0.1.15-rc2` pelo comando oficial, adoção por update:agents, check/verify finais, TODO implementada pendente de validação humana, árvore limpa/local=remoto e remoção deste checkpoint no commit final.
+
+Alvos: `src/.ia.rules/core/runtime/scripts/{repo-tools,distribution-map,update-agents}.ts`, testes pertinentes e derivados oficiais; metadados são gerados, nunca escritos manualmente. Bootstrap mínimo só recompõe runtime JS desses módulos pelas opções oficiais antes do build, pois o instalado ainda é anterior à fonte corrigida.
+
+Justificativa/alternativas: três obrigações existentes estavam sem implementação. Reutilizar seleção, formato, parser e runtime reduz duplicação; rejeitados outro comando, fonte fake, retirada da obrigação, hash autorreferente, alteração de rc1 ou cópia do package consumidor sobre o local. Riscos: ciclo de hashes, expansão de tipos, fontes concorrentes, perda de campos locais e quebra de legado. Recuperação: validação antes do efeito, transação/backup e releases anteriores intactas. Ganho: contrato implementado sem rota ou corpo normativo adicional; custo em bytes dos metadados deve ser registrado, não alegar economia financeira.
+
+Estado: controle inicial. Próximo: teste vermelho e implementação.
