@@ -15,7 +15,7 @@ const path = require("path");
 const { createZipFromDirectory, extractZip } = require("./archive");
 const { compareDistributionMaps, findInstalledDistributionMap, readDistributionMap } = require("./distribution-map");
 const { applyTemplate } = require("./template-merge");
-const { assertRepositoryGit, assertRepositoryTarget, resolveRepositoryBoundary } = require("./repository-boundary");
+const { assertRepositoryGit, assertRepositoryTarget, replaceRepositoryFile, resolveRepositoryBoundary } = require("./repository-boundary");
 const { FORMAT, MARKER, VERSION, convertLegacyLock, isCurrentLock } = require("../../update/migrations/v1-to-v2");
 
 const ROOT_DIR = path.resolve(__dirname, "..", "..", "..", "..");
@@ -997,10 +997,7 @@ function applyLegacyExtensionMigrations(rootDir, migrations) {
       const source = assertRepositoryTarget(repositoryBoundary(rootDir), safeRelativePath(migration.source), { allowHardlink: true });
       const target = assertRepositoryTarget(repositoryBoundary(rootDir), safeRelativePath(migration.target), { allowHardlink: true });
       if (!migration.targetExists) {
-        fs.mkdirSync(path.dirname(target), { recursive: true });
-        const temporary = `${target}.agents-update-${process.pid}.tmp`;
-        fs.writeFileSync(temporary, migration.content);
-        fs.renameSync(temporary, target);
+        replaceRepositoryFile(repositoryBoundary(rootDir), migration.target, migration.content);
         created.push(target);
       }
       if (hashBuffer(fs.readFileSync(target)) !== hashBuffer(migration.content)) throw new Error(`MIGRACAO_EXTENSAO_DIVERGENTE:${migration.source}`);
@@ -1020,15 +1017,15 @@ function applyLegacyExtensionMigrations(rootDir, migrations) {
       });
     }
     fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
-    fs.writeFileSync(manifestPath, `${JSON.stringify({ schema: 1, entries: [...bySource.values()].sort((a, b) => a.source.localeCompare(b.source, "en")) }, null, 2)}\n`, "utf8");
+    replaceRepositoryFile(repositoryBoundary(rootDir), path.relative(rootDir, manifestPath), `${JSON.stringify({ schema: 1, entries: [...bySource.values()].sort((a, b) => a.source.localeCompare(b.source, "en")) }, null, 2)}\n`);
     return migrations;
   } catch (error) {
     for (const entry of removed.reverse()) {
       fs.mkdirSync(path.dirname(entry.source), { recursive: true });
-      fs.writeFileSync(entry.source, entry.content);
+      replaceRepositoryFile(repositoryBoundary(rootDir), path.relative(rootDir, entry.source), entry.content);
     }
     for (const target of created.reverse()) fs.rmSync(target, { force: true });
-    if (previousManifest) fs.writeFileSync(manifestPath, previousManifest);
+    if (previousManifest) replaceRepositoryFile(repositoryBoundary(rootDir), path.relative(rootDir, manifestPath), previousManifest);
     else fs.rmSync(manifestPath, { force: true });
     throw error;
   }
@@ -1137,7 +1134,7 @@ function mergePackageManifest(localContent, remoteContent) {
   merged["agentsGovernance"] = {
     ...policy,
     installedScripts,
-    repositoryProfile: "consumer",
+    repositoryProfile: previousGovernance.repositoryProfile === "canonical-constructor" ? "canonical-constructor" : "consumer",
     ...(typeof previousGovernance.productVerifyScript === "string" && previousGovernance.productVerifyScript.trim()
       ? { productVerifyScript: previousGovernance.productVerifyScript.trim() }
       : {}),
@@ -1234,23 +1231,22 @@ function applyPlan(rootDir, plan) {
   }
 }
 
-/** Executa applyTransactionalChange no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
+/** Preserva bytes/modo para rollback e troca/remove só a entrada local validada, sem escrever em aliases. */
 function applyTransactionalChange(rootDir, backupRoot, change, touched) {
-  const target = assertRepositoryTarget(repositoryBoundary(rootDir), change.relativePath, { allowHardlink: change.action === "remove" });
+  const target = assertRepositoryTarget(repositoryBoundary(rootDir), change.relativePath, { allowHardlink: true });
   const backup = path.join(backupRoot, change.relativePath);
   const existed = fs.existsSync(target);
   if (existed) {
     fs.mkdirSync(path.dirname(backup), { recursive: true });
     fs.copyFileSync(target, backup);
   }
-  touched.push({ backup, existed, relativePath: change.relativePath });
+  touched.push({ backup, existed, mode: existed ? fs.statSync(target).mode : null, relativePath: change.relativePath });
   if (change.action === "remove") {
     fs.rmSync(target, { force: true });
     removeEmptyLegacyParents(rootDir, path.dirname(target));
     return;
   }
-  fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, change.content);
+  replaceRepositoryFile(repositoryBoundary(rootDir), change.relativePath, change.content);
 }
 
 /** Remove somente diretórios vazios dos dois namespaces legados oficialmente reconhecidos. */
@@ -1268,13 +1264,12 @@ function removeEmptyLegacyParents(rootDir, startPath) {
   }
 }
 
-/** Executa restoreTransactionalChanges no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
+/** Restaura em ordem inversa por substituição privada; cópia sobre inode existente propagaria efeitos a snapshots. */
 function restoreTransactionalChanges(rootDir, backupRoot, touched) {
   for (const entry of [...touched].reverse()) {
-    const target = path.join(rootDir, entry.relativePath);
+    const target = assertRepositoryTarget(repositoryBoundary(rootDir), entry.relativePath, { allowHardlink: true });
     if (entry.existed) {
-      fs.mkdirSync(path.dirname(target), { recursive: true });
-      fs.copyFileSync(entry.backup, target);
+      replaceRepositoryFile(repositoryBoundary(rootDir), entry.relativePath, fs.readFileSync(entry.backup), entry.mode);
     } else {
       fs.rmSync(target, { force: true });
     }
@@ -1589,7 +1584,7 @@ function ensureGitignoreAllowsManagedRules(rootDir, managedPaths) {
   const current = fs.existsSync(gitignorePath) ? fs.readFileSync(gitignorePath) : Buffer.from("");
   const next = mergeManagedGitignore(current, managedPaths);
   if (hashTextContent(current) === hashTextContent(next)) return false;
-  fs.writeFileSync(gitignorePath, next);
+  replaceRepositoryFile(repositoryBoundary(rootDir), GITIGNORE_RELATIVE_PATH, next);
   return true;
 }
 

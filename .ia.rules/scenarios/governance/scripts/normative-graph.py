@@ -280,14 +280,20 @@ def display_metric(value: int | float | None) -> str:
     return "n/a" if value is None else str(value)
 
 
+def selection_metadata(data: dict[str, Any]) -> dict[str, Any]:
+    """Preserva a seleção canônica sem carregar medições de auditoria."""
+    return {
+        "authority": data["authority"],
+        "root": data["root"],
+        "nodes": [{key: value for key, value in node.items() if key not in {"bytes", "guard", "sha256", "tokens"}} for node in data["nodes"]],
+        "edges": data["edges"],
+        "fallback": data["fallback"],
+    }
+
+
 def source_digest(data: dict[str, Any], tokenized: dict[str, dict[str, Any]], script_path: Path) -> str:
     """Combina topologia e hashes das fontes para invalidar todo derivado obsoleto."""
-    topology = {
-        "edges": data["edges"],
-        "nodes": [{key: value for key, value in node.items() if key not in {"bytes", "guard", "sha256", "tokens"}} for node in data["nodes"]],
-        "root": data["root"],
-    }
-    material = json.dumps(topology, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    material = json.dumps(selection_metadata(data), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     material += json.dumps({node_id: value["sha256"] for node_id, value in sorted(tokenized.items())}, sort_keys=True)
     script_text = script_path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
     material += sha256(script_text.encode("utf-8")) + TOKENIZER_VERSION + ENCODING + MODEL
@@ -373,6 +379,22 @@ def replace_region(text: str, replacement: str) -> str:
     return f"{text[:start]}{replacement}{text[end:]}"
 
 
+def serialize_index(data: dict[str, Any]) -> str:
+    """Mantém cada registro completo em uma linha pesquisável do mesmo JSON v1."""
+    def compact(value: Any) -> str:
+        """Serializa um valor JSON sem espaços entre elementos."""
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+    fields = []
+    for key, value in data.items():
+        if isinstance(value, list) and value:
+            content = "[\n" + ",\n".join(compact(record) for record in value) + "\n]"
+        else:
+            content = compact(value)
+        fields.append(f"{compact(key)}:{content}")
+    return "{\n" + ",\n".join(fields) + "\n}\n"
+
+
 def materialize(root: Path, write: bool, check: bool, accept_normative_change: bool = False) -> dict[str, Any]:
     """Calcula derivados, grava atomicamente quando autorizado e detecta obsolescência."""
     rules = governance_root(root)
@@ -411,20 +433,34 @@ def materialize(root: Path, write: bool, check: bool, accept_normative_change: b
         "metrics": summary,
         "paths": paths,
     })
-    index_text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    index_text = serialize_index(data)
+    discovery_path = rules / "generated" / "discovery.json"
+    discovery_text = serialize_index({
+        "schema": "agents-normative-discovery/v1",
+        "source": "../normative-index.json",
+        "indexSha256": sha256(index_text.encode("utf-8")),
+        **selection_metadata(data),
+    })
     map_path = rules / "generated" / "normative-map.md"
     map_text = render_map(data, paths, summary, generation)
     readme_path = root / "README.md"
     readme_original = readme_path.read_text(encoding="utf-8")
     map_link = (map_path.relative_to(root)).as_posix()
     readme_text = replace_region(readme_original, render_readme_region(summary, generation, map_link))
-    expected = {index_path: index_text, map_path: map_text, readme_path: readme_text}
-    stale = [path for path, content in expected.items() if not path.is_file() or path.read_text(encoding="utf-8") != content]
+    expected = {index_path: index_text, discovery_path: discovery_text, map_path: map_text, readme_path: readme_text}
+    stale = []
+    for path, content in expected.items():
+        if path.is_file():
+            # A consulta aceita o EOL do checkout; --write materializa bytes UTF-8/LF.
+            with path.open(encoding="utf-8", newline="" if write else None) as existing:
+                if existing.read() == content:
+                    continue
+        stale.append(path)
     if write:
-        for path, content in expected.items():
+        for path in stale:
             path.parent.mkdir(parents=True, exist_ok=True)
             temporary = path.with_name(f"{path.name}.agents-{os.getpid()}.tmp")
-            temporary.write_text(content, encoding="utf-8", newline="\n")
+            temporary.write_text(expected[path], encoding="utf-8", newline="\n")
             temporary.replace(path)
         stale = []
     if check and stale:

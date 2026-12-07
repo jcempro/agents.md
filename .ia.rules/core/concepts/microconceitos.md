@@ -1,6 +1,6 @@
 # Núcleo — Microconceitos normativos
 
-Extensão direta de `./AGENTS.md` §2. Identificadores são estáveis; citação incorpora integralmente somente a seção identificada e suas dependências explícitas, conforme `MN-REF`. Proximidade no arquivo NÃO autoriza carregar outro conceito.
+Extensão direta de `../../agents.inc.md` §2. Identificadores são estáveis; citação incorpora integralmente somente a seção identificada e suas dependências explícitas, conforme `MN-REF`. Proximidade no arquivo NÃO autoriza carregar outro conceito.
 
 ## MN-2119 — modalidade exclusiva
 
@@ -27,6 +27,8 @@ Formato vigente usa exclusivamente `./.ia.rules/`; a árvore predecessora está 
 ## MN-IA-OPT — custo simultâneo
 
 Toda atuação da IA DEVE minimizar simultaneamente tokens lidos, tokens emitidos, custo computacional e tempo de processamento, sem reduzir precisão, contexto, rastreabilidade, aderência ao RCF, validação ou qualidade. Cache válido, leitura seletiva, composição e saída orientada à decisão são obrigatórios quando reduzem custo líquido.
+
+Toda edição normativa DEVE aplicar `../../scenarios/governance/normative-editing/scenario.md` §1 por `MN-REF`.
 
 ## MN-PREP — preparo de entrada
 

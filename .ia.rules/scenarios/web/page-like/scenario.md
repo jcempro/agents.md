@@ -1,6 +1,6 @@
 # Cenário Web Page Like — roteador
 
-Extensão de `./AGENTS.md` §17. Aplicar `MN-SCEN`, `MN-REF`, `MN-2119`, `MN-DENS` e `MN-PRES`. RCF específico prevalece na matéria do produto; este arquivo contém somente roteamento e NÃO incorpora regra dos módulos.
+Extensão de `../../../agents.inc.md` §17. Aplicar `MN-SCEN`, `MN-REF`, `MN-2119`, `MN-DENS` e `MN-PRES`. RCF específico prevalece na matéria do produto; este arquivo contém somente roteamento e NÃO incorpora regra dos módulos.
 
 ## Predicados e ordem
 
@@ -14,4 +14,4 @@ Resolver na ordem da tabela. Evidência válida é declaração do RCF, configur
 
 ## Precedência e registro
 
-Módulo selecionado aplica integralmente após suas dependências. Regra comum permanece em AGENTS/microconceito/contrato; regra do produto permanece no RCF. Memória DEVE registrar ID, resultado, evidência e dispensa. Contradição usa o formato de `AGENTS.md` §17.
+Módulo selecionado aplica integralmente após suas dependências. Regra comum permanece em AGENTS/microconceito/contrato; regra do produto permanece no RCF. Memória DEVE registrar ID, resultado, evidência e dispensa. Contradição usa o formato de `../../../agents.inc.md` §17.

@@ -10,6 +10,8 @@ Papel determina quando uma regra ou mecanismo é carregado; perfil de distribui�
 
 ## 2. Fonte e localização
 
+Ao evoluir a própria Norma, RCF ou RFC normativa adotada, o Construtor DEVE aplicar `MN-IA-OPT` à fonte e comprovar o acionamento da edição normativa nos papéis Final e Construtor do produto distribuído, preservando extensões locais. A adoção em cada projeto filho segue seu fluxo de atualização autorizado.
+
 `src/` contém exclusivamente entradas declaradas que produzam efeito direto no artefato distribuído. Cada arquivo DEVE possuir identidade, finalidade, perfil positivo, destino, propriedade, condição e validação. Existência, extensão, posição histórica ou uso local não constituem elegibilidade.
 
 Estudo, avaliação, experimento, protótipo, histórico, decisão temporária, documentação de apoio e configuração exclusiva do construtor ficam fora de `src/`, preferencialmente sob `./constructor/` quando formarem coleção própria. A raiz PODE abrigar outros namespaces internos coerentes e convenções transversais, preservadas as autoridades especiais de `/AGENTS.md` e `/.ia.rules/`. Excluir do release sem reavaliar localização física é não conforme.
