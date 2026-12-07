@@ -93,6 +93,8 @@ agents-governance-backups/
 !/.ia.rules/core/runtime/scripts/distribution-map.ts
 !/.ia.rules/core/runtime/scripts/editorial-authoring.js
 !/.ia.rules/core/runtime/scripts/editorial-authoring.ts
+!/.ia.rules/core/runtime/scripts/editorial-review.js
+!/.ia.rules/core/runtime/scripts/editorial-review.ts
 !/.ia.rules/core/runtime/scripts/extension-contract.js
 !/.ia.rules/core/runtime/scripts/extension-contract.ts
 !/.ia.rules/core/runtime/scripts/generate-agents-status.js
@@ -225,6 +227,7 @@ agents-governance-backups/
 !/.ia.rules/skills/visual-evidence/SKILL.md
 !/.ia.rules/subagents/validation-audit/descriptor.json
 !/.ia.rules/units/catalog.json
+!/.ia.rules/workflows/github/editorial-review.yml
 !/.ia.rules/workflows/github/normative-graph.yml
 !/.ia.rules/workflows/github/rcf-trace.yml
 !/.ia.rules/workflows/index.json

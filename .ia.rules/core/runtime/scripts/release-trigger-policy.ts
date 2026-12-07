@@ -14,4 +14,13 @@ function resolveExistingReleaseTrigger(existingVersion, requestedVersion, publis
   return published ? "replace" : "conflict";
 }
 
-module.exports = { resolveExistingReleaseTrigger };
+/** Confirma no GitHub que os dois arquivos esperados terminaram o upload. */
+function assertReleaseAssets(version, assets, code = "ASSETS_RELEASE_INCOMPLETOS") {
+  for (const name of [`agents-v${version}.zip`, "release-note.txt"]) {
+    if (!Array.isArray(assets) || !assets.some((asset) => asset.name === name && asset.size > 0 && String(asset.state).toLowerCase() === "uploaded")) {
+      throw new Error(`${code}:${name}`);
+    }
+  }
+}
+
+module.exports = { assertReleaseAssets, resolveExistingReleaseTrigger };

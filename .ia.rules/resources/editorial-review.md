@@ -22,6 +22,6 @@ Sem provedor configurado, `review` retorna `pending:provider_not_configured`. Pr
 
 ## 4. Workflow e aceite
 
-Workflow distribuível usa `contents: read`, checkout sem credencial persistida, ações pinadas conforme política, timeout, concorrência e artifact temporário com retenção. `pull_request_target`, conteúdo/write, push, segredo implícito ou rede sem configuração são proibidos. Execução local e workflow chamam o mesmo script.
+Workflow distribuível usa `contents: read`, checkout sem credencial persistida, ações pinadas conforme política, timeout, concorrência e artifact temporário com retenção. `pull_request_target`, conteúdo/write, push, segredo implícito ou rede sem configuração são proibidos. Execução local e workflow chamam `node .ia.rules/core/runtime/scripts/editorial-review.js BASE HEAD POLITICA.json`. O workflow lê `.ia.rules/local/editorial-review.json`. Política mínima exemplificada: `{"roots":[{"path":"docs","class":"texto-humano"}],"extensions":[".md"],"maxFiles":20,"maxFileBytes":65536,"maxTotalBytes":262144,"prompt":"Revisar segundo a política editorial local."}`. API `review(pacote, provedor?)`: região em linhas (1 ou 1-3), severidade info/warning/error, path, rule, explanation e suggestion.
 
 Testes cobrem alteração/não alteração, draft, página, renomeação, remoção, traversal, symlink, escape físico, base inválida, arquivo/lote excessivo, provedor ausente/falho, saída inválida, sanitização, reprodução byte a byte aplicável e hashes de corpus/Git inalterados.

@@ -12,7 +12,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const CANONICAL_TODO = path.join(".ia.rules", "state", "TODO.ia.md");
+const CANONICAL_TODO = "TODO.ia.md";
 const FEATURE_HISTORY_DIR = path.join(".ia.rules", "state", "history");
 const COMPLETED_FEATURES_INDEX = path.join(".ia.rules", "state", "FT.implementados.md");
 
@@ -43,7 +43,7 @@ function assertTodoIaTriaged(rootDir, options = {}) {
 
 /** Executa locateTodoFiles no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
 function locateTodoFiles(rootDir, options = {}) {
-  const candidates = [options.path || CANONICAL_TODO, "TODO.ia.md"].map((value) => path.normalize(String(value)));
+  const candidates = [options.path || CANONICAL_TODO, CANONICAL_TODO].map((value) => path.normalize(String(value)));
   return [...new Set(candidates)]
     .filter((relativePath) => !path.isAbsolute(relativePath) && fs.existsSync(path.join(rootDir, relativePath)))
     .sort((a, b) => toPosix(a).localeCompare(toPosix(b), "en"));
@@ -51,6 +51,9 @@ function locateTodoFiles(rootDir, options = {}) {
 
 /** Executa parseTodoItems no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
 function parseTodoItems(content) {
+  if (String(content).startsWith("# RCF — Governança da TO-DO")) {
+    return parseGovernedTodo(content).roots.map((item) => ({ ...item, status: item.status === "✅" ? "concluido" : "pendente" }));
+  }
   return String(content).split(/\r?\n/u).map((line, index) => ({ line, number: index + 1 }))
     .filter((entry) => /^\s*[-*]\s+(?:\[[ xX-]\]\s+)?\S/u.test(entry.line))
     .map((entry) => ({
@@ -76,7 +79,7 @@ function parseGovernedTodo(content) {
   for (const [offset, line] of operational.split("\n").entries()) {
     if (/^\s+[-*]\s+(?:\[[ xX]\]|[⬜📌📜⚖️⏳🔄🔎✅])/u.test(line)) continue;
     const checkbox = line.match(/^- \[([ xX])\] (\S.*)$/u);
-    const emoji = line.match(/^([⬜📌📜⚖️⏳🔄🔎✅]) (\S.*)$/u);
+    const emoji = line.match(/^(⬜|📌|📜|⚖️|⏳|🔄|🔎|✅) (\S.*)$/u);
     if (!checkbox && !emoji) continue;
     const status = checkbox ? (checkbox[1].toLocaleLowerCase() === "x" ? "✅" : "⬜") : emoji[1];
     roots.push({ line: offset + governance.split("\n").length, marker: checkbox ? "checkbox" : "emoji", status, text: (checkbox ? checkbox[2] : emoji[2]).trim() });
@@ -87,80 +90,64 @@ function parseGovernedTodo(content) {
   return { governanceHash: sha256(governance), operationalHash: sha256(operational), roots };
 }
 
-/** Inicializa estado canônico e preserva o exemplar raiz como projeção compatível. */
+/** Mantém legados somente como históricos identificados. Divergência nova exige conciliação explícita. */
 function migrateCanonicalState(rootDir) {
-  const rootTodo = path.join(rootDir, "TODO.ia.md");
-  if (!fs.existsSync(rootTodo)) throw new Error("TODO_RAIZ_AUSENTE");
-  const content = fs.readFileSync(rootTodo, "utf8");
-  const parsed = parseGovernedTodo(content);
   const stateDir = path.join(rootDir, ".ia.rules", "state");
-  fs.mkdirSync(stateDir, { recursive: true });
-  const legacyContinue = path.join(rootDir, ".ia.rules", "continue.ia");
-  const canonicalContinue = path.join(stateDir, "continue.ia");
-  if (!fs.existsSync(legacyContinue) && !fs.existsSync(canonicalContinue)) throw new Error("CONTINUE_IA_AUSENTE");
-  const continueContent = fs.readFileSync(fs.existsSync(canonicalContinue) ? canonicalContinue : legacyContinue, "utf8");
-  if (fs.existsSync(canonicalContinue) && fs.existsSync(legacyContinue) && sha256(fs.readFileSync(legacyContinue, "utf8")) !== sha256(continueContent)) {
-    throw new Error("CONTINUE_MIGRACAO_CONFLITO");
-  }
-  atomicWrite(canonicalContinue, continueContent);
-  const canonical = path.join(rootDir, CANONICAL_TODO);
-  if (fs.existsSync(canonical) && sha256(fs.readFileSync(canonical, "utf8")) !== sha256(content)) throw new Error("TODO_MIGRACAO_CONFLITO");
-  atomicWrite(canonical, content);
-  const defaults = {
-    "memory.md": "# Memória operacional\n\nÍndice durável; evidência não constitui autoridade.\n",
-    "fix.md": "# Correções\n\nÍndice de riscos e reclamações do desenvolvedor.\n",
-    "FT.implementados.md": "# FTs implementadas\n\nÍndice mínimo para pedidos e evidências canônicas.\n",
-  };
+  const mapPath = path.join(stateDir, "surfaces.json");
+  const saved = fs.existsSync(mapPath) ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : null;
+  const mappings = [[".ia.rules/state/TODO.ia.md", "TODO.ia.md"], [".ia.rules/state/continue.ia", ".ia.rules/continue.ia"]];
+  const plan = mappings.map(([source, destination]) => {
+    const legacy = path.join(rootDir, source), target = path.join(rootDir, destination);
+    const old = fs.existsSync(legacy) ? fs.readFileSync(legacy, "utf8") : null;
+    const current = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : null;
+    if (current === null && (old === null || saved)) throw new Error("ESTADO_CANONICO_INCOMPLETO:" + destination);
+    const entry = { source, destination, archivedSha256: old === null ? null : sha256(old) };
+    if (saved) {
+      const expected = saved.entries.find((item) => item.source === source && item.destination === destination);
+      if (!expected || expected.archivedSha256 !== entry.archivedSha256) throw new Error("ESTADO_HISTORICO_DIVERGENTE:" + source);
+    } else if (old !== null && current !== null && sha256(current) !== sha256(old)) throw new Error("ESTADO_MIGRACAO_CONFLITO:" + source);
+    return { entry, current, content: current ?? old, target };
+  });
+  const governanceHash = parseGovernedTodo(plan[0].content).governanceHash;
+  if (saved && saved.governanceHash !== governanceHash) throw new Error("TODO_GOVERNANCA_DIVERGENTE");
+  const baseline = { schema: "agents-state-surfaces/v2", governanceHash, entries: plan.map((item) => item.entry) };
+  for (const item of plan) if (item.current === null) atomicWrite(item.target, item.content);
+  const defaults = { "memory.md": "# Memória operacional\n", "fix.md": "# Correções\n", "FT.implementados.md": "# FTs implementadas\n" };
   for (const [name, initial] of Object.entries(defaults)) {
     const target = path.join(stateDir, name);
     if (!fs.existsSync(target)) atomicWrite(target, initial);
   }
-  const baseline = {
-    schema: "agents-state-migration/v1", generatedAt: new Date().toISOString(),
-    entries: [
-      { source: "TODO.ia.md", destination: ".ia.rules/state/TODO.ia.md", sha256: sha256(content) },
-      { source: ".ia.rules/continue.ia", destination: ".ia.rules/state/continue.ia", sha256: sha256(continueContent) },
-    ],
-  };
-  atomicWrite(path.join(stateDir, "migration-baseline.json"), `${JSON.stringify(baseline, null, 2)}\n`);
-  const index = {
-    schema: "agents-state-index/v1", active: "continue.ia", todo: "TODO.ia.md", durable: "memory.md",
-    corrections: "fix.md", completed: "FT.implementados.md", governanceHash: parsed.governanceHash,
-  };
-  atomicWrite(path.join(stateDir, "index.json"), `${JSON.stringify(index, null, 2)}\n`);
+  if (!saved) atomicWrite(mapPath, JSON.stringify(baseline) + "\n");
+  const indexPath = path.join(stateDir, "index.json");
+  const index = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, "utf8")) : { schema: "agents-state-index/v1", durable: "memory.md", corrections: "fix.md", completed: "FT.implementados.md" };
+  if (index.active !== "../continue.ia" || index.todo !== "../../TODO.ia.md" || index.governanceHash !== governanceHash) {
+    Object.assign(index, { active: "../continue.ia", todo: "../../TODO.ia.md", governanceHash });
+    atomicWrite(indexPath, JSON.stringify(index, null, 2) + "\n");
+  }
   return { code: "STATE_MIGRATED", baseline, index };
 }
 
-/** Projeta estado canônico nos adaptadores legados após validar a governança imutável. */
+/** O adaptador antigo continua chamável, mas só a raiz e .ia.rules/continue.ia recebem transições. */
 function syncCanonicalProjections(rootDir) {
-  const stateDir = path.join(rootDir, ".ia.rules", "state");
-  const canonicalTodo = path.join(rootDir, CANONICAL_TODO);
-  const canonicalContinue = path.join(stateDir, "continue.ia");
-  if (!fs.existsSync(canonicalTodo) || !fs.existsSync(canonicalContinue)) throw new Error("ESTADO_CANONICO_INCOMPLETO");
-  const todoContent = fs.readFileSync(canonicalTodo, "utf8");
-  const canonicalGovernance = parseGovernedTodo(todoContent).governanceHash;
-  const rootTodo = path.join(rootDir, "TODO.ia.md");
-  if (fs.existsSync(rootTodo) && parseGovernedTodo(fs.readFileSync(rootTodo, "utf8")).governanceHash !== canonicalGovernance) {
-    throw new Error("TODO_GOVERNANCA_DIVERGENTE");
-  }
-  atomicWrite(rootTodo, todoContent);
-  atomicWrite(path.join(rootDir, ".ia.rules", "continue.ia"), fs.readFileSync(canonicalContinue, "utf8"));
-  return { code: "STATE_PROJECTIONS_SYNCED", todoHash: sha256(todoContent), continueHash: sha256(fs.readFileSync(canonicalContinue, "utf8")) };
+  const migrated = migrateCanonicalState(rootDir);
+  return { code: "STATE_PROJECTIONS_SYNCED", governanceHash: migrated.baseline.governanceHash };
 }
 
 /** Transiciona uma frente canônica ou a remove após aprovação humana efetiva. */
 function transitionTodoRoot(rootDir, text, nextStatus, options = {}) {
+  migrateCanonicalState(rootDir);
   const canonical = path.join(rootDir, CANONICAL_TODO);
   if (!fs.existsSync(canonical)) throw new Error("TODO_CANONICO_AUSENTE");
-  const content = fs.readFileSync(canonical, "utf8").replace(/\r\n/gu, "\n");
+  const original = fs.readFileSync(canonical, "utf8");
+  const content = original.replace(/\r\n/gu, "\n");
   const lines = content.split("\n");
   const marker = lines.indexOf(TODO_MARKER);
-  const rootPattern = /^(?:- \[[ xX]\]|[⬜📌📜⚖️⏳🔄🔎✅]) (\S.*)$/u;
+  const rootPattern = /^(?:- \[[ xX]\]|⬜|📌|📜|⚖️|⏳|🔄|🔎|✅) (\S.*)$/u;
   const roots = lines.map((line, index) => ({ index, match: line.match(rootPattern) })).filter((entry) => entry.index > marker && entry.match);
   const matches = roots.filter((entry) => entry.match[1] === text);
   if (matches.length !== 1) throw new Error(`TODO_FRENTE_NAO_UNICA:${text}`);
   const current = matches[0];
-  const currentStatus = current.match[0].startsWith("- [") ? (/^- \[[xX]\]/u.test(current.match[0]) ? "✅" : "⬜") : current.match[0].match(/^[⬜📌📜⚖️⏳🔄🔎✅]/u)[0];
+  const currentStatus = current.match[0].startsWith("- [") ? (/^- \[[xX]\]/u.test(current.match[0]) ? "✅" : "⬜") : current.match[0].split(" ", 1)[0];
   if (options.approvedHuman) {
     if (options.authorization !== "human" || currentStatus !== "✅") throw new Error("TODO_REMOCAO_SEM_APROVACAO");
     const next = roots.find((entry) => entry.index > current.index);
@@ -172,7 +159,11 @@ function transitionTodoRoot(rootDir, text, nextStatus, options = {}) {
     }
     lines[current.index] = `${nextStatus} ${text}`;
   }
-  atomicWrite(canonical, lines.join("\n"));
+  const updated = lines.join("\n");
+  if (parseGovernedTodo(updated).governanceHash !== parseGovernedTodo(content).governanceHash) throw new Error("TODO_GOVERNANCA_DIVERGENTE");
+  const header = original.slice(0, original.search(/^# TO-DOs\r?$/mu));
+  const tail = updated.slice(updated.indexOf("\n" + TODO_MARKER + "\n") + 1);
+  atomicWrite(canonical, header + (original.includes("\r\n") ? tail.replace(/\n/gu, "\r\n") : tail));
   syncCanonicalProjections(rootDir);
   return { code: options.approvedHuman ? "TODO_ROOT_REMOVED" : "TODO_ROOT_TRANSITIONED", from: currentStatus, to: options.approvedHuman ? null : nextStatus, text };
 }
@@ -180,7 +171,8 @@ function transitionTodoRoot(rootDir, text, nextStatus, options = {}) {
 /** Conclui FTs autorizadas e reduz imediatamente seu estado corrente sem perder o registro integral. */
 function concludeFeatureState(rootDir, ids, options = {}) {
   if (options.authorization !== "human") throw new Error("FT_CONCLUSAO_NAO_AUTORIZADA");
-  const canonical = path.join(rootDir, ".ia.rules", "state", "continue.ia");
+  migrateCanonicalState(rootDir);
+  const canonical = path.join(rootDir, ".ia.rules", "continue.ia");
   if (!fs.existsSync(canonical)) throw new Error("CONTINUE_CANONICO_AUSENTE");
   let content = fs.readFileSync(canonical, "utf8").replace(/\r\n/gu, "\n");
   const now = options.timestamp || new Date().toISOString();
@@ -241,7 +233,8 @@ function reconcileFeatureState(rootDir, plan = {}, options = {}) {
   const overlap = validated.find((id) => pendingValidation.includes(id));
   if (overlap) throw new Error(`FT_CLASSIFICACAO_AMBIGUA:${overlap}`);
 
-  const canonical = path.join(rootDir, ".ia.rules", "state", "continue.ia");
+  migrateCanonicalState(rootDir);
+  const canonical = path.join(rootDir, ".ia.rules", "continue.ia");
   if (!fs.existsSync(canonical)) throw new Error("CONTINUE_CANONICO_AUSENTE");
   const parsed = parseFeatureState(fs.readFileSync(canonical, "utf8"));
   const byId = new Map();

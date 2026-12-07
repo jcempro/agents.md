@@ -22,6 +22,8 @@ Item operacional usa isoladamente ⬜, 📌, 📜, ⚖️, ⏳, 🔄, 🔎 ou �
 
 Ciclo mínimo é ⬜ → ⏳ → ✅; estado intermediário só se aplica quando verdadeiro. Após aprovação humana efetiva, a tarefa é removida integralmente; ✅ NÃO significa aprovada ou encerrada. Pedido para executar TODO inicia pela Equalização; “continuar” retoma o estado canônico sem reiniciar. Conflito material insolúvel ou possível inadequação exige consulta humana. TO-DO é normatizada com rastreabilidade, e a execução interrompe antes da implementação para autorização nova, informando pendências, dependências, ordem e impedimentos.
 
+O comando `npm run agent:state -- <operação>` oferece `migrate` (mapa `state/surfaces.json`, raízes divergentes exigem conciliação), `sync` (índice e retenção configurada), `feature FT-NNN` (uma FT), `request JSON` (id, content, addendum opcional sequencial) e `compact JSON` (id, text original, summary, fts). Após validação, `retention` simula e `retention --apply` registra a decisão antes de remover cópia temporária. A configuração opt-in `.ia.rules/local/state-retention.json` usa `{"entries":[{"id":"FT-123","file":"checkpoint.md","tag":"v1.2.3"}]}`. A tag deve conservar bytes idênticos, a FT estar validada e sem referência ativa. Fonte original e adendos ficam fora dos alvos.
+
 ## 4. Validação
 
 Parser, renderização e migração DEVEM testar raiz/subordinação, conteúdo livre pré-inicialização, resumo correlacional, redução, status/transição, adaptador legado, delta/hash, retomada, governança/Equalizer imutáveis e remoção somente após aprovação. TODO NÃO se converte por si em issue, FT, RCF ou autorização. Automação não reescreve o histórico original; altera somente a fila resumida por transição autorizada.

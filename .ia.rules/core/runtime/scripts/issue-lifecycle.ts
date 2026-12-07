@@ -40,15 +40,18 @@ async function syncApproved(options = {}) {
   const issues = Array.isArray(response.data) ? response.data.filter((issue) => !issue.pull_request) : [];
   const memory = readMemory();
   const imported = [];
-  let nextFt = maxFt(memory) + 1;
+  const requestDir = path.join(ROOT_DIR, ".ia.rules", "state", "requests");
+  const preserved = fs.existsSync(requestDir) ? fs.readdirSync(requestDir).filter((id) => /^FT-\d+$/u.test(id)).map((id) => Number(id.slice(3))) : [];
+  let nextFt = Math.max(maxFt(memory), ...preserved) + 1;
   let updated = memory;
   for (const issue of issues.sort((left, right) => Number(left.number) - Number(right.number))) {
     const issueId = `github:${repository}#${issue.number}`;
-    if (updated.includes(`issue_id=${issueId}`)) continue;
+    if (correlatedFronts(updated).some((front) => front.issueId === issueId)) continue;
     const record = normalizeIssue({ full_name: repository }, issue, "approved-sync");
-    persistRecord(record, options);
+    if (!options.dryRun) persistRecord(record, options);
     const ft = `FT-${String(nextFt).padStart(3, "0")}`;
-    updated = appendFront(updated, buildFront({ ft, issue, issueId, repository }));
+    if (!options.dryRun) require("./state-manager").recordRequest(ROOT_DIR, { id: ft, content: [issue.html_url, issue.title, issue.body || ""].join("\n\n") + "\n" });
+    updated = appendFront(updated, buildFront({ ft, issue, issueId, repository }) + "\norigem=.ia.rules/state/requests/" + ft + "/request.md");
     imported.push({ ft, issue: Number(issue.number), issueId });
     nextFt += 1;
   }
@@ -91,7 +94,9 @@ async function completeRelease(versionValue, options = {}) {
   const token = options.dryRun ? "" : required(process.env.AGENTS_GITHUB_TOKEN, "AGENTS_GITHUB_TOKEN");
   const memory = readMemory();
   const targets = releaseCompletionTargets(memory, version);
-  for (const target of targets) if (!options.dryRun) await markFixed(config, target, version, token);
+  for (const group of groupByIssue(targets).values()) {
+    if (!options.dryRun) await markFixed(config, group[0], version, token, group.map((front) => front.ft));
+  }
   if (targets.length && !options.dryRun) writeMemory(updateIssueStates(memory, targets, "corrigida"));
   return { code: options.dryRun ? "ISSUE_RELEASE_DRY_RUN" : "RELEASE_ISSUES_COMPLETED", issues: targets.map(publicTarget), published: !options.dryRun, version };
 }
@@ -104,12 +109,16 @@ async function markDevelopment(config, target, token) {
 }
 
 /** Executa markFixed no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
-async function markFixed(config, target, version, token) {
+async function markFixed(config, target, version, token, fronts = [target.ft]) {
   await ensureLabel(config, target.repository, "agents:fixed", "0e8a16", "Correção publicada", token);
   await addIssueLabel(config, target, "agents:fixed", token);
-  await ensureComment(config, target, `Correção publicada no release v${version}. FT: ${target.ft}.`, `<!-- agents-fixed:${target.issue}:${target.ft}:v${version} -->`, token);
+  await ensureComment(config, target, `Correção publicada na [v${version}](https://github.com/${target.repository}/releases/tag/v${version}). Frentes concluídas e verificadas: ${fronts.join(", ")}.`, `<!-- agents-fixed:${target.issue}:${target.ft}:v${version} -->`, token);
   const current = await github(config, `/repos/${target.repository}/issues/${target.issue}`, "GET", { token });
   if (!current.ok) throw new Error(`ISSUE_STATE_CHECK_FAILED:${target.issue}:${current.code}`);
+  if (current.data?.labels?.some((label) => label.name === "agents:in-development")) {
+    const removed = await github(config, `/repos/${target.repository}/issues/${target.issue}/labels/agents%3Ain-development`, "DELETE", { token });
+    if (!removed.ok && removed.status !== 404) throw new Error("ISSUE_LABEL_REMOVE_FAILED:" + target.issue);
+  }
   if (current.data && current.data.state === "closed") return;
   const closed = await github(config, `/repos/${target.repository}/issues/${target.issue}`, "PATCH", { body: JSON.stringify({ state: "closed", state_reason: "completed" }), token });
   if (!closed.ok) throw new Error(`ISSUE_CLOSE_FAILED:${target.issue}:${closed.code}`);

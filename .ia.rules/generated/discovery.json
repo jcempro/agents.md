@@ -1,7 +1,7 @@
 {
 "schema":"agents-normative-discovery/v1",
 "source":"../normative-index.json",
-"indexSha256":"aa2a89380a63806c47b168e8a4256fed7226f50e69eac7c749488b4c63345688",
+"indexSha256":"89ec9cb30733d4334a4218228e086eb0909b87c7412edcb3e6b038a5288948c6",
 "authority":"AGENTS.md",
 "root":"core.agents",
 "nodes":[

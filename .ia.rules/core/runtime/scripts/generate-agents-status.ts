@@ -11,7 +11,7 @@ const path = require("path");
 
 const ROOT_DIR = path.resolve(__dirname, "..", "..", "..", "..");
 const CANONICAL_FILES = [
-  path.join(".ia.rules", "state", "continue.ia"),
+  path.join(".ia.rules", "continue.ia"),
 ];
 const STATUS_FILE = "handoff.md";
 
@@ -26,7 +26,7 @@ function main(argv = process.argv.slice(2)) {
   }
   const canonical = resolveCanonicalContinueFile(ROOT_DIR);
   const content = fs.readFileSync(canonical.path, "utf8");
-  const fronts = parseWorkFronts(content).filter((front) => isTechnicalScope(front.scope));
+  const fronts = parseWorkFronts(content);
   const markdown = renderImplementationsStatus(toPosixPath(path.relative(ROOT_DIR, canonical.path)), fronts);
   fs.writeFileSync(path.join(ROOT_DIR, STATUS_FILE), markdown, "utf8");
   console.log(`Resumo operacional atualizado: ${STATUS_FILE}`);
@@ -38,8 +38,12 @@ function resolveCanonicalContinueFile(rootDir) {
     .map((name) => ({ name, path: path.join(rootDir, name) }))
     .filter((entry) => fs.existsSync(entry.path) && fs.statSync(entry.path).isFile());
 
+  if (!found.length) {
+    const legacy = path.join(rootDir, ".ia.rules", "state", "continue.ia");
+    if (fs.existsSync(legacy)) return { name: ".ia.rules/state/continue.ia", path: legacy };
+  }
   if (found.length !== 1) {
-    throw new Error("Deve existir exatamente um arquivo canonico: .ia.rules/state/continue.ia.");
+    throw new Error("Deve existir exatamente um arquivo canonico: .ia.rules/continue.ia.");
   }
 
   return found[0];
@@ -143,52 +147,15 @@ function renderImplementationsStatus(sourceName, fronts) {
   const activeFronts = fronts.filter((front) => front.status !== "concluído");
 
   if (activeFronts.length === 0) {
-    lines.push("Nenhuma FT tecnica em andamento.", "");
+    lines.push("Nenhuma FT em andamento.", "");
     return lines.join("\n");
   }
 
   for (const front of activeFronts) {
-    lines.push(`## ${front.id} - ${front.name || "Sem nome"}`);
-    lines.push("");
-    lines.push(`Objetivo: ${formatSentence(front.objective || "registrado em continue.ia")}`);
-    lines.push("");
-    lines.push("<table>");
-    lines.push("<thead><tr><th>Etapa</th><th>Tarefa</th><th>Status</th></tr></thead>");
-    lines.push("<tbody>");
-
-    for (const stage of front.stages) {
-      const tasks = stage.tasks.length ? stage.tasks : [{ name: "-", status: stage.status }];
-
-      tasks.forEach((task, index) => {
-        lines.push("<tr>");
-
-        if (index === 0) {
-          lines.push(`<td rowspan="${tasks.length}">${escapeHtml(stage.name)}</td>`);
-        }
-
-        lines.push(`<td>${escapeHtml(task.name)}</td>`);
-        lines.push(`<td>${renderStatus(task.status)}</td>`);
-        lines.push("</tr>");
-      });
-    }
-
-    lines.push("</tbody>");
-    lines.push("</table>");
-    lines.push("");
+    lines.push("- **" + front.id + "** — " + (front.name || "Sem nome") + ". " + formatSentence(front.objective || front.status));
   }
-
+  lines.push("");
   return lines.join("\n");
-}
-
-/** Executa renderStatus no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
-function renderStatus(status) {
-  const normalized = normalizeStatus(status);
-  const color = normalized === "concluído"
-    ? "#15803d"
-    : normalized === "em andamento"
-      ? "#ca8a04"
-      : "#64748b";
-  return `<span style="color:${color}">&#9679;</span> ${escapeHtml(normalized)}`;
 }
 
 /** Executa formatSentence no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
@@ -210,24 +177,6 @@ function normalizeStatus(status) {
   }
 
   return "pendente";
-}
-
-/** Executa isTechnicalScope no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
-function isTechnicalScope(scope) {
-  const value = String(scope || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/gu, "")
-    .toLocaleLowerCase("pt-BR");
-  return value === "tecnico";
-}
-
-/** Executa escapeHtml no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
-function escapeHtml(value) {
-  return String(value || "")
-    .replace(/&/gu, "&amp;")
-    .replace(/</gu, "&lt;")
-    .replace(/>/gu, "&gt;")
-    .replace(/"/gu, "&quot;");
 }
 
 /** Executa toPosixPath no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
