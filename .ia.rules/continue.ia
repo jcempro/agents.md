@@ -257,9 +257,9 @@ resultado=Prompt ed4f562 e produto df07620. RCF §26 e cenário distribuído; 31
 FT-115|nome=Substituição transacional de governança com hardlinks|tipo=correcao_codigo|escopo=Tecnico|status=concluida|criado_em=2026-12-05T12:00:00-03:00|autorizacao=humana|validacao=pendente_desenvolvedor
 origem=.ia.rules/state/requests/FT-115/request.md|baseline=4ebbefb|release=0.1.15-rc1
 resultado=Fix 86aab29; release 32e435d; adoção cf26680. 31 suítes e matriz em 3 plataformas; force/check aprovados, 9 snapshots íntegros. Evidências: constructor/reports/FT-115.md.
-pendencias=Validação do desenvolvedor; lacuna preexistente de metadados segregada na TODO.
+pendencias=Validação do desenvolvedor; metadados resolvidos pela FT-116.
 
-FT-116|nome=Metadados canônicos de release|tipo=correcao_codigo|escopo=Tecnico|status=em_andamento|criado_em=2026-12-07T04:19:08.618Z|autorizacao=humana
+FT-116|nome=Metadados canônicos de release|tipo=correcao_codigo|escopo=Tecnico|status=concluida|criado_em=2026-12-07T04:19:08.618Z|autorizacao=humana|validacao=pendente_desenvolvedor
 origem=.ia.rules/state/requests/FT-116/request.md|baseline=576489f|release=0.1.15-rc2
-plano=.ia.rules/state/contexts/FT-116/checkpoint.md
-objetivo=Implementar e adotar o trio AU-2 pela seleção positiva e validar compatibilidade antes de publicar.
+resultado=Fix fbdd839; release 8f81e5a; adoção b581b23. Trio AU-2 validado em build/ZIP/instalação, 31 suítes e 3 plataformas. Evidências: constructor/reports/FT-116.md.
+pendencias=Somente validação do desenvolvedor.
