@@ -176,6 +176,9 @@ async function main() {
     assert.ok(release.update.files.some((entry) => entry.path === handoffPath), `bootstrap omite runtime de handoff: ${handoffPath}`);
   }
   const remoteFiles = collectRemoteGovernanceFiles(distRoot);
+  for (const relativePath of [".ia.rules/release-version", ".ia.rules/release-manifest.json", ".ia.rules/package.release.json"]) {
+    assert.ok(remoteFiles.some((entry) => entry.relativePath.replace(/\\/gu, "/") === relativePath), `AU-2 ausente da adoção: ${relativePath}`);
+  }
   assert.equal(remoteFiles.some((entry) => entry.relativePath.startsWith(".agents")), false);
   assert.equal(remoteFiles.some((entry) => entry.relativePath.startsWith(path.join("scripts", ".agents"))), false);
   assert.equal(remoteFiles.length, release.canonicalUpdate.files.length - legacyBridgeEntries.length);
@@ -265,6 +268,9 @@ async function main() {
       source: { label: "release:v-test", ref: "v-test", type: "release" },
     });
     assert.equal(fs.existsSync(path.join(partialRoot, ".ia.rules", "normative-index.json")), true);
+    for (const relativePath of [".ia.rules/release-version", ".ia.rules/release-manifest.json", ".ia.rules/package.release.json"]) {
+      assert.ok(fs.readFileSync(path.join(partialRoot, relativePath)).equals(fs.readFileSync(path.join(distRoot, relativePath))));
+    }
     // RCF §26: as três entradas instaladas devem chegar à mesma definição no consumidor.
     const installedRules = (relative) => fs.readFileSync(path.join(partialRoot, ".ia.rules", relative), "utf8");
     const editingRoutes = [
@@ -307,6 +313,11 @@ async function main() {
     const previousCandidateReleasePath = path.join(previousCandidateRoot, "release.json");
     const previousCandidateRelease = JSON.parse(fs.readFileSync(previousCandidateReleasePath, "utf8"));
     delete previousCandidateRelease.canonicalUpdate;
+    // A fixture anterior ao trio não pode conservar metadados/descritor da release nova.
+    delete previousCandidateRelease.releaseMetadata;
+    for (const relativePath of [".ia.rules/release-version", ".ia.rules/release-manifest.json", ".ia.rules/package.release.json"]) {
+      fs.rmSync(path.join(previousCandidateRoot, relativePath));
+    }
     fs.writeFileSync(previousCandidateReleasePath, `${JSON.stringify(previousCandidateRelease)}\n`, "utf8");
     const previousCandidateRuntime = resolveReleaseRuntime(previousCandidateRoot);
     assert.equal(previousCandidateRuntime.entryPath, fs.realpathSync(path.join(previousCandidateRoot, ".ia.rules", "core", "runtime", "scripts", "update-agents.js")));

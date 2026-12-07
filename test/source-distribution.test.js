@@ -72,6 +72,14 @@ assert.ok(distributionMap.entries.filter((entry) => entry.type === "file" && ent
 assert.ok(!publishedPaths.some((entryPath) => /(?:^|\/)constructor(?:\/|$)|evaluations\/|rcf-projection|state\/decisions\/refused/u.test(entryPath)));
 assert.ok(publishedPaths.includes(".ia.rules/config/repository.json"));
 assert.ok(publishedPaths.includes(".ia.rules/agents.inc.md"));
+// AU-2 é a origem independente destes nomes, não o catálogo do gerador.
+const canonicalMetadata = [".ia.rules/release-version", ".ia.rules/release-manifest.json", ".ia.rules/package.release.json"];
+for (const relativePath of canonicalMetadata) {
+  assert.ok(publishedPaths.includes(relativePath), `Metadado AU-2 omitido: ${relativePath}`);
+  assert.ok(release.canonicalUpdate.files.some((entry) => entry.path === relativePath && entry.sha256));
+}
+assert.equal(fs.readFileSync(path.join(rootDir, "dist", canonicalMetadata[0]), "utf8").trim(), JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8")).version);
+assert.ok(fs.readFileSync(path.join(rootDir, "dist", canonicalMetadata[2])).equals(fs.readFileSync(path.join(rootDir, "dist", "package.json"))));
 
 const archivePath = fs.readdirSync(path.join(rootDir, "dist")).find((name) => /^agents-v.+\.zip$/u.test(name));
 assert.ok(archivePath, "ZIP de release ausente.");
@@ -88,6 +96,9 @@ try {
   assert.ok(fs.existsSync(path.join(extracted, ".ia.rules", "scenarios", "governance", "constructor-operation.md")));
   assert.ok(fs.existsSync(path.join(extracted, ".ia.rules", "config", "repository.json")));
   assert.ok(fs.existsSync(path.join(extracted, ".ia.rules", "agents.inc.md")));
+  for (const relativePath of canonicalMetadata) {
+    assert.ok(fs.readFileSync(path.join(extracted, relativePath)).equals(fs.readFileSync(path.join(rootDir, "dist", relativePath))));
+  }
 } finally {
   fs.rmSync(extracted, { force: true, recursive: true });
 }

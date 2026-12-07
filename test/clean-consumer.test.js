@@ -28,9 +28,9 @@ try {
   assert.equal(status.status, 0, status.stderr || status.stdout);
 
   const release = JSON.parse(fs.readFileSync(path.join(temporary, "release.json"), "utf8"));
-  for (const requiredPath of [".ia.rules/config/repository.json", ".ia.rules/agents.inc.md"]) {
+  for (const requiredPath of [".ia.rules/config/repository.json", ".ia.rules/agents.inc.md", ".ia.rules/release-version", ".ia.rules/release-manifest.json", ".ia.rules/package.release.json"]) {
     const published = release.files.find((entry) => entry.path === requiredPath);
-    assert.equal(published.profile, "consumer-core");
+    assert.equal(published.profile, requiredPath.startsWith(".ia.rules/release-") || requiredPath === ".ia.rules/package.release.json" ? "generated-release" : "consumer-core");
     const managed = release.canonicalUpdate.files.find((entry) => entry.path === requiredPath);
     assert.ok(managed && /^[a-f0-9]{64}$/u.test(managed.sha256), `Entrada gerenciada ausente: ${requiredPath}`);
   }

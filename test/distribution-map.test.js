@@ -8,6 +8,7 @@ const {
   distributionMapFileName,
   distributionMapRelativePath,
   normalizeMapPath,
+  readReleaseMetadata,
   validateDistributionMap,
 } = require("../.ia.rules/core/runtime/scripts/distribution-map");
 const { planDistributionTransition } = require("../.ia.rules/core/runtime/scripts/update-agents");
@@ -93,6 +94,41 @@ try {
   fs.writeFileSync(path.join(remoteWithBadMap, "release.json"), JSON.stringify({ distributionMap: { path: selfPath } }), "utf8");
   fs.writeFileSync(path.join(remoteWithBadMap, selfPath), "{", "utf8");
   assert.throws(() => planDistributionTransition(root, remoteWithBadMap), /MAPA_DISTRIBUICAO_JSON_INVALIDO/u);
+
+  // Nomes/versão/pacote são expectativas de AU-2 e do release real, independentes da função geradora.
+  const metadataRoot = path.join(root, "metadata");
+  const dist = path.join(__dirname, "..", "dist");
+  const release = JSON.parse(fs.readFileSync(path.join(dist, "release.json"), "utf8"));
+  const paths = [".ia.rules/release-version", ".ia.rules/release-manifest.json", ".ia.rules/package.release.json", "package.json"];
+  for (const relativePath of paths) {
+    fs.mkdirSync(path.dirname(path.join(metadataRoot, relativePath)), { recursive: true });
+    fs.copyFileSync(path.join(dist, relativePath), path.join(metadataRoot, relativePath));
+  }
+  const received = readReleaseMetadata(metadataRoot, release);
+  assert.ok(received.files.some((entry) => entry.path === ".ia.rules/release-manifest.json" && /^[a-f0-9]{64}$/u.test(entry.sha256)));
+  const self = JSON.parse(fs.readFileSync(path.join(metadataRoot, paths[1]), "utf8"));
+  assert.equal(self.files.find((entry) => entry.path === paths[1]).sha256, undefined, "auto-hash impossível não pode ser inventado");
+  const empty = path.join(root, "legacy-metadata");
+  fs.mkdirSync(empty);
+  assert.equal(readReleaseMetadata(empty, { schema: 1 }), null, "release anterior sem trio continua aceita");
+  assert.throws(() => readReleaseMetadata(empty, release), /RELEASE_METADATA_INCOMPLETA/u);
+  const version = fs.readFileSync(path.join(metadataRoot, paths[0]));
+  fs.rmSync(path.join(metadataRoot, paths[0]));
+  assert.throws(() => readReleaseMetadata(metadataRoot, release), /RELEASE_METADATA_INCOMPLETA/u);
+  fs.writeFileSync(path.join(metadataRoot, paths[0]), "9.9.9\n");
+  assert.throws(() => readReleaseMetadata(metadataRoot, release), /RELEASE_METADATA_VERSAO_DIVERGENTE/u);
+  fs.writeFileSync(path.join(metadataRoot, paths[0]), version);
+  const projection = fs.readFileSync(path.join(metadataRoot, paths[2]));
+  fs.writeFileSync(path.join(metadataRoot, paths[2]), projection.toString().replace('"consumer"', '"canonical-constructor"'));
+  assert.throws(() => readReleaseMetadata(metadataRoot, release), /RELEASE_METADATA_PACOTE_DIVERGENTE/u);
+  fs.writeFileSync(path.join(metadataRoot, paths[2]), projection);
+  self.files.pop();
+  fs.writeFileSync(path.join(metadataRoot, paths[1]), JSON.stringify(self));
+  assert.throws(() => readReleaseMetadata(metadataRoot, release), /RELEASE_METADATA_INVENTARIO_INCOMPLETO/u);
+  fs.copyFileSync(path.join(dist, paths[1]), path.join(metadataRoot, paths[1]));
+  const altered = JSON.parse(JSON.stringify(release));
+  altered.canonicalUpdate.files.find((entry) => entry.path === paths[1]).sha256 = "0".repeat(64);
+  assert.throws(() => readReleaseMetadata(metadataRoot, altered), /RELEASE_METADATA_HASH_DIVERGENTE/u);
 } finally {
   fs.rmSync(root, { force: true, recursive: true });
 }

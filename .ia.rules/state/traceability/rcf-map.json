@@ -95,19 +95,17 @@
     },
     {
       "artifacts": [
-        "src/.ia.rules/core/runtime/scripts/legacy-update-entry.ts",
+        "src/.ia.rules/core/runtime/scripts/distribution-map.ts",
         "src/.ia.rules/core/runtime/scripts/repo-tools.ts",
-        "src/.ia.rules/distribution/source-manifest.json",
-        "test/autoupdate.test.js",
-        "test/fixtures/legacy-physical-updater-v0.1.3.json"
+        "src/.ia.rules/core/runtime/scripts/update-agents.ts"
       ],
-      "commit": "2cf8ecc5ee2fa97d97cbf8e77c68d36d796b3804",
-      "ft": "FT-084",
+      "commit": "",
+      "ft": "FT-116",
       "id": "f74cebd1e6c7aceb0d6a6079",
       "line": 39,
       "rcf": "RCF.md",
       "sentenceSha256": "5192fdcf4bc9c45f5e4769b5be64898142cf6e8710dcd065d08397016c13af05",
-      "state": "synchronized",
+      "state": "pending",
       "syncCommit": ""
     },
     {
@@ -751,19 +749,6 @@
       "artifacts": [
         "RCF.md"
       ],
-      "commit": "e3be89776970685cccbde0d4621a7722d823ef85",
-      "ft": "FT-052",
-      "id": "bd153a40c353bada1c696081",
-      "line": 183,
-      "rcf": "RCF.md",
-      "sentenceSha256": "42694237e4357fcec3938c1cfa07a0dc6f0184009520767c3d7edd3f747e4d2c",
-      "state": "synchronized",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "RCF.md"
-      ],
       "commit": "b11c642c2c6f272dc1739f542222247deda480fc",
       "ft": "FT-052",
       "id": "2df159b2c9579d3a035b14a2",
@@ -919,6 +904,21 @@
       "rcf": "RCF.md",
       "sentenceSha256": "85f53bd8021f04bc612f7ed29cf24cc68103c4c1d1a772281935cbe3a352e8de",
       "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/.ia.rules/core/runtime/scripts/distribution-map.ts",
+        "src/.ia.rules/core/runtime/scripts/repo-tools.ts",
+        "src/.ia.rules/core/runtime/scripts/update-agents.ts"
+      ],
+      "commit": "",
+      "ft": "FT-116",
+      "id": "bd153a40c353bada1c696081",
+      "line": 203,
+      "rcf": "RCF.md",
+      "sentenceSha256": "42694237e4357fcec3938c1cfa07a0dc6f0184009520767c3d7edd3f747e4d2c",
+      "state": "pending",
       "syncCommit": ""
     },
     {

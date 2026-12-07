@@ -13,7 +13,7 @@ const https = require("https");
 const path = require("path");
 
 const { createZipFromDirectory, extractZip } = require("./archive");
-const { compareDistributionMaps, findInstalledDistributionMap, readDistributionMap } = require("./distribution-map");
+const { RELEASE_METADATA, compareDistributionMaps, findInstalledDistributionMap, readDistributionMap, readReleaseMetadata } = require("./distribution-map");
 const { applyTemplate } = require("./template-merge");
 const { assertRepositoryGit, assertRepositoryTarget, replaceRepositoryFile, resolveRepositoryBoundary } = require("./repository-boundary");
 const { FORMAT, MARKER, VERSION, convertLegacyLock, isCurrentLock } = require("../../update/migrations/v1-to-v2");
@@ -645,7 +645,9 @@ function discoverGovernanceManifest(remoteRoot) {
   for (const candidate of candidates) {
     if (!fs.existsSync(candidate.filePath)) continue;
     const raw = JSON.parse(fs.readFileSync(candidate.filePath, "utf8"));
-    return { ...candidate, manifest: parseGovernanceManifest(raw, candidate.label), raw };
+    const manifest = parseGovernanceManifest(raw, candidate.label);
+    const metadata = readReleaseMetadata(candidate.baseRoot, raw);
+    return { ...candidate, manifest: metadata ? parseGovernanceManifest({ canonicalUpdate: metadata }, candidate.label) : manifest, raw };
   }
   throw new Error("Manifesto remoto de atualizacao ausente.");
 }
@@ -723,7 +725,8 @@ function addRemoteFile(files, remoteRoot, relativePath, targetRelativePath = rel
     throw new Error(`Arquivo normativo remoto ausente: ${toPosixPath(safeRel)}`);
   }
 
-  if (!MANAGED_EXTENSIONS.has(path.extname(sourcePath).toLocaleLowerCase("en-US"))) {
+  if (!MANAGED_EXTENSIONS.has(path.extname(sourcePath).toLocaleLowerCase("en-US")) &&
+    !(toPosixPath(safeRel) === RELEASE_METADATA.version && toPosixPath(targetRelativePath) === RELEASE_METADATA.version)) {
     throw new Error(`Tipo normativo não permitido: ${toPosixPath(safeRel)}`);
   }
 

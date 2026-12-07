@@ -54,6 +54,10 @@ try {
     const content = Buffer.from(`governanca ${position}\n`);
     return { action: "add", commitContent: content, content, indexContent: content, kind: "file", relativePath, remoteContent: content };
   });
+  for (const relativePath of [".ia.rules/release-version", ".ia.rules/release-manifest.json", ".ia.rules/package.release.json"]) {
+    const content = fs.readFileSync(path.join(__dirname, "..", "dist", relativePath));
+    generatedChanges.push({ action: "add", commitContent: content, content, indexContent: content, kind: "file", relativePath, remoteContent: content });
+  }
   const plan = {
     changes: [{
       action: "update",
