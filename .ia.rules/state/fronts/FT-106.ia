@@ -1,0 +1,13 @@
+FT-106|nome=Autoconsistência da distribuição gerenciada|tipo=implementacao_codigo|escopo=Tecnico|prioridade=critica|status=concluido|criado_em=2026-09-25T05:36:11-03:00|atualizacao=2026-09-25T05:36:11-03:00|autorizacao=humana
+objetivo=Corrigir as quatro inconsistências reproduzíveis da issue 13 e validar consumidor real sem alterar o consumidor externo.
+origem=.ia.rules/state/requests/FT-106/request.md.
+
+issue_id=github:jcempro/agents.md#13
+issue_repo=jcempro/agents.md
+issue_number=13
+issue_url=https://github.com/jcempro/agents.md/issues/13
+issue_state=em_desenvolvimento
+release=0.1.16
+resultado=Verificação, doctor/repair de consumidor, assets e cabeçalho do TODO reconciliados.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.

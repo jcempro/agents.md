@@ -1,0 +1,13 @@
+FT-105|nome=Implementação da revisão editorial portável por diff|tipo=implementacao_codigo|escopo=Tecnico|prioridade=alta|status=concluido|criado_em=2026-09-25T05:36:11-03:00|atualizacao=2026-09-25T05:36:11-03:00|autorizacao=humana
+objetivo=Implementar seleção segura, pacote determinístico, estado pendente sem provedor, CLI/workflow opt-in e testes da issue 14.
+origem=.ia.rules/state/requests/FT-104/request.md; depende=FT-104.
+
+issue_id=github:jcempro/agents.md#14
+issue_repo=jcempro/agents.md
+issue_number=14
+issue_url=https://github.com/jcempro/agents.md/issues/14
+issue_state=em_desenvolvimento
+release=0.1.16
+resultado=Runtime e workflow editorial funcionais; testes de pacote por diff e de provedor validado.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.

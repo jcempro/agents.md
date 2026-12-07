@@ -25,3 +25,10 @@ assert.throws(() => assertPreflight({
 }), /WORKTREE_NAO_LIMPO: M src\/runtime\.ts/u);
 
 process.stdout.write("RELEASE_TRIGGER_POLICY_OK\n");
+
+const { assertReleaseAssets } = require("../.ia.rules/core/runtime/scripts/release-trigger-policy");
+const assets = ["agents-v1.0.0.zip", "release-note.txt"].map((name) => ({ name, size: 1, state: "uploaded" }));
+assert.doesNotThrow(() => assertReleaseAssets("1.0.0", assets));
+for (const invalid of [assets.slice(1), [assets[0], { ...assets[1], size: 0 }], [assets[0], { ...assets[1], state: "new" }]]) {
+  assert.throws(() => assertReleaseAssets("1.0.0", invalid), /ASSETS_RELEASE_INCOMPLETOS/u);
+}

@@ -202,10 +202,11 @@ function waitForRemoteRelease(version, triggerCommit, options) {
   if (dev !== primaryCommit) {
     throw new Error(`CONVERGENCIA_REMOTA_PENDENTE:dev=${dev};${primary}=${primaryCommit}`);
   }
-  const release = JSON.parse(run("gh", ["release", "view", `v${version}`, "--json", "url,tagName,isDraft,isPrerelease"], { timeout: 120000 }).stdout);
+  const release = JSON.parse(run("gh", ["release", "view", `v${version}`, "--json", "url,tagName,isDraft,isPrerelease,assets"], { timeout: 120000 }).stdout);
   if (release.tagName !== `v${version}` || release.isDraft || release.isPrerelease) {
     throw new Error(`RELEASE_REMOTO_INVALIDO:v${version}`);
   }
+  require("../../../core/runtime/scripts/release-trigger-policy").assertReleaseAssets(version, release.assets, "ASSETS_RELEASE_INCOMPLETOS");
   return { primary, releaseUrl: release.url, workflowRun: Number(runId) };
 }
 

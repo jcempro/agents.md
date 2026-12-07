@@ -1,0 +1,4 @@
+FT-115|nome=Substituição transacional de governança com hardlinks|tipo=correcao_codigo|escopo=Tecnico|status=concluida|criado_em=2026-12-05T12:00:00-03:00|autorizacao=humana|validacao=pendente_desenvolvedor
+origem=.ia.rules/state/requests/FT-115/request.md|baseline=4ebbefb|release=0.1.15-rc1
+resultado=Fix 86aab29; release 32e435d; adoção cf26680. 31 suítes e matriz em 3 plataformas; force/check aprovados, 9 snapshots íntegros. Evidências: constructor/reports/FT-115.md.
+pendencias=Validação do desenvolvedor; metadados resolvidos pela FT-116.

@@ -51,14 +51,16 @@ async function main() {
   const todoRoot = fs.mkdtempSync(path.join(os.tmpdir(), "agents-state-"));
   try {
     fs.mkdirSync(path.join(todoRoot, ".ia.rules"), { recursive: true });
-    const sourceTodo = fs.readFileSync(path.join(root, "TODO.ia.md"), "utf8");
+    const governance = fs.readFileSync(path.join(root, "TODO.ia.md"), "utf8").split("\n# TO-DOs")[0];
+    const sourceTodo = governance + "\n# TO-DOs\n\n⬜ Evoluir a governança de teste\n";
     fs.writeFileSync(path.join(todoRoot, "TODO.ia.md"), sourceTodo);
     fs.writeFileSync(path.join(todoRoot, ".ia.rules", "continue.ia"), "FT-001|status=pendente\n");
     const parsed = todo.parseGovernedTodo(sourceTodo);
     assert.ok(parsed.roots.some((item) => item.text.startsWith("Evoluir a governança")));
     const migrated = todo.migrateCanonicalState(todoRoot);
     assert.equal(migrated.code, "STATE_MIGRATED");
-    assert.equal(fs.readFileSync(path.join(todoRoot, "TODO.ia.md"), "utf8"), fs.readFileSync(path.join(todoRoot, ".ia.rules", "state", "TODO.ia.md"), "utf8"));
+    assert.equal(fs.existsSync(path.join(todoRoot, ".ia.rules", "state", "TODO.ia.md")), false);
+    assert.equal(todo.migrateCanonicalState(todoRoot).baseline.governanceHash, parsed.governanceHash);
     assert.equal(todo.inspectTodoIa(todoRoot).status, "ok");
     const task = parsed.roots.find((item) => item.text.startsWith("Evoluir a governança")).text;
     assert.throws(() => todo.transitionTodoRoot(todoRoot, task, "⏳"), /TODO_IMPLEMENTACAO_NAO_AUTORIZADA/u);
@@ -71,7 +73,7 @@ async function main() {
     fs.mkdirSync(refusedDir, { recursive: true });
     fs.writeFileSync(path.join(refusedDir, "index.json"), `${JSON.stringify({ entries: [{ relatedArtifacts: [".ia.rules/continue.ia#FT-001"] }] }, null, 2)}\n`);
     todo.concludeFeatureState(todoRoot, ["FT-001"], { authorization: "human" });
-    const concludedState = fs.readFileSync(path.join(todoRoot, ".ia.rules", "state", "continue.ia"), "utf8");
+    const concludedState = fs.readFileSync(path.join(todoRoot, ".ia.rules", "continue.ia"), "utf8");
     assert.match(concludedState, /FT-001\|status=concluida\|[^\r\n]*autorizacao=humana\|[^\r\n]*validacao=pendente_desenvolvedor/u);
     assert.doesNotMatch(concludedState, /\[pendente\]/u);
     assert.match(concludedState, /historico=\.ia\.rules\/state\/history\/FT-001\.ia\|sha256=[a-f0-9]{64}/u);
@@ -80,24 +82,24 @@ async function main() {
     assert.throws(() => todo.reconcileFeatureState(todoRoot, { validated: ["FT-001"] }, { authorization: "human" }), /FT_VALIDACAO_DESENVOLVEDOR_AUSENTE/u);
     const archived = todo.reconcileFeatureState(todoRoot, { validated: ["FT-001"] }, { authorization: "human", validatedBy: "developer" });
     assert.equal(archived.code, "FT_STATE_RECONCILED");
-    assert.doesNotMatch(fs.readFileSync(path.join(todoRoot, ".ia.rules", "state", "continue.ia"), "utf8"), /^FT-001\|/mu);
+    assert.doesNotMatch(fs.readFileSync(path.join(todoRoot, ".ia.rules", "continue.ia"), "utf8"), /^FT-001\|/mu);
     assert.equal(fs.readFileSync(historyPath, "utf8"), historyBefore);
     assert.deepEqual(todo.reconcileFeatureState(todoRoot, { validated: ["FT-001"] }, { authorization: "human", validatedBy: "developer" }).unchanged, ["FT-001"]);
     assert.match(fs.readFileSync(path.join(todoRoot, ".ia.rules", "state", "FT.implementados.md"), "utf8"), /FT-001.*estado: validada.*history\/FT-001\.ia/u);
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(refusedDir, "index.json"), "utf8")).entries[0].relatedArtifacts, [".ia.rules/state/history/FT-001.ia#FT-001"]);
 
-    fs.writeFileSync(path.join(todoRoot, ".ia.rules", "state", "continue.ia"), "FT-002|nome=Ativa|status=em_andamento\n", "utf8");
+    fs.writeFileSync(path.join(todoRoot, ".ia.rules", "continue.ia"), "FT-002|nome=Ativa|status=em_andamento\n", "utf8");
     assert.throws(() => todo.reconcileFeatureState(todoRoot, { pendingValidation: ["FT-002"] }, { authorization: "human" }), /FT_NAO_CONCLUIDA:FT-002/u);
 
-    fs.writeFileSync(path.join(todoRoot, ".ia.rules", "state", "continue.ia"), "FT-003|nome=Duplicada|status=concluida\nresultado=primeiro\n\nFT-003|nome=Duplicada|status=concluida\nresultado=segundo\n", "utf8");
+    fs.writeFileSync(path.join(todoRoot, ".ia.rules", "continue.ia"), "FT-003|nome=Duplicada|status=concluida\nresultado=primeiro\n\nFT-003|nome=Duplicada|status=concluida\nresultado=segundo\n", "utf8");
     todo.reconcileFeatureState(todoRoot, { validated: ["FT-003"] }, { authorization: "human", validatedBy: "developer" });
     const duplicateHistory = fs.readFileSync(path.join(todoRoot, ".ia.rules", "state", "history", "FT-003.ia"), "utf8");
     assert.match(duplicateHistory, /resultado=primeiro[\s\S]*resultado=segundo/u);
 
-    fs.writeFileSync(path.join(todoRoot, ".ia.rules", "state", "continue.ia"), "FT-004|nome=Colisão|status=concluida\nresultado=íntegro\n", "utf8");
+    fs.writeFileSync(path.join(todoRoot, ".ia.rules", "continue.ia"), "FT-004|nome=Colisão|status=concluida\nresultado=íntegro\n", "utf8");
     fs.writeFileSync(path.join(todoRoot, ".ia.rules", "state", "history", "FT-004.ia"), "divergente\n", "utf8");
     assert.throws(() => todo.reconcileFeatureState(todoRoot, { validated: ["FT-004"] }, { authorization: "human", validatedBy: "developer" }), /FT_HISTORICO_COLISAO:FT-004/u);
-    assert.match(fs.readFileSync(path.join(todoRoot, ".ia.rules", "state", "continue.ia"), "utf8"), /^FT-004\|/mu);
+    assert.match(fs.readFileSync(path.join(todoRoot, ".ia.rules", "continue.ia"), "utf8"), /^FT-004\|/mu);
   } finally { fs.rmSync(todoRoot, { recursive: true, force: true }); }
 
   assert.equal(longRun.deriveTimeout([100, 200, 300], { minimumMs: 1, maximumMs: 1000 }), 450);

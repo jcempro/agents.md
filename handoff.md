@@ -1,6 +1,6 @@
 <!-- Gerado por npm run agent:handoff. Nao editar manualmente. -->
 # Implementacoes em andamento
 
-Resumo operacional gerado de `.ia.rules/state/continue.ia`.
+Resumo operacional gerado de `.ia.rules/continue.ia`.
 
-Nenhuma FT tecnica em andamento.
+- **FT-117** — Revisão de issues e fila operacional. em andamento.

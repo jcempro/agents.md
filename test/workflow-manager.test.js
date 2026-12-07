@@ -6,7 +6,7 @@ const { installWorkflows, loadCatalog, verifyInstalled } = require("../.ia.rules
 
 function copyCatalog(root) {
   fs.mkdirSync(path.join(root, ".ia.rules", "workflows", "github"), { recursive: true });
-  for (const name of ["index.json", "github/normative-graph.yml", "github/rcf-trace.yml"]) {
+  for (const name of ["index.json", "github/normative-graph.yml", "github/rcf-trace.yml", "github/editorial-review.yml"]) {
     const source = path.join(__dirname, "..", "dist", ".ia.rules", "workflows", name);
     const target = path.join(root, ".ia.rules", "workflows", name);
     fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -18,7 +18,7 @@ function main() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "agents-workflows-"));
   try {
     copyCatalog(root);
-    assert.equal(loadCatalog(root).workflows.length, 2);
+    assert.equal(loadCatalog(root).workflows.length, 3);
     assert.deepEqual(installWorkflows(root, ["normative-graph"], { dryRun: true }).changed, ["normative-graph"]);
     assert.deepEqual(installWorkflows(root, ["normative-graph"]).changed, ["normative-graph"]);
     assert.equal(verifyInstalled(root).installed, 1);

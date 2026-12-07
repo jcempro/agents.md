@@ -1,0 +1,6 @@
+FT-110|nome=Integração e aceite de solicitações compactas|tipo=validacao_integracao|escopo=Tecnico|prioridade=critica|status=concluido|criado_em=2026-09-25T05:36:11-03:00|atualizacao=2026-09-25T05:36:11-03:00|autorizacao=humana
+objetivo=Comprovar redução contextual, integridade, paths únicos, retenção, migração, distribuição e ausência de regressão das FTs 104 a 109.
+origem=.ia.rules/state/requests/FT-107/request.md; depende=FT-105,FT-106,FT-109.
+resultado=Auditoria de aceitação e redução medida de 7.817 para 135 tokens nos itens operacionais.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.

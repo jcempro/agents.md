@@ -45,6 +45,10 @@ jobs:
         run: |
           if ! git diff --quiet -- .ia.rules/continue.ia; then
             git add .ia.rules/continue.ia
+            while IFS= read -r record; do
+              [[ "$record" =~ ^\.ia\.rules/state/requests/FT-[0-9]+/request\.md$ ]] || exit 1
+              git add -f -- "$record"
+            done < <(git diff --cached --unified=0 -- .ia.rules/continue.ia | sed -n 's/^+origem=//p')
             git commit -m "chore: importa issues aprovadas"
             git push origin HEAD:dev
           fi

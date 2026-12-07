@@ -2335,6 +2335,48 @@
         "destination-unique",
         "integrity-at-build"
       ]
+    },
+    {
+      "path": ".ia.rules/core/runtime/scripts/editorial-review.ts",
+      "profile": "consumer-runtime",
+      "destination": ".ia.rules/core/runtime/scripts/editorial-review.ts",
+      "purpose": "seleção editorial por diff e preparação de pacote somente leitura",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "editorial-review",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build",
+        "editorial-review-fixtures"
+      ],
+      "language": "typescript",
+      "artifact": {
+        "destination": ".ia.rules/core/runtime/scripts/editorial-review.js",
+        "format": "commonjs",
+        "target": "node24",
+        "builder": "typescript@7.0.2+esbuild@0.28.1"
+      }
+    },
+    {
+      "path": ".ia.rules/workflows/github/editorial-review.yml",
+      "profile": "consumer-scenario",
+      "destination": ".ia.rules/workflows/github/editorial-review.yml",
+      "purpose": "workflow opt-in de revisão editorial por diff",
+      "roles": [
+        "final",
+        "constructor"
+      ],
+      "condition": "editorial-review",
+      "ownership": "managed",
+      "validation": [
+        "source-exists",
+        "destination-unique",
+        "integrity-at-build"
+      ]
     }
   ],
   "integrity": {

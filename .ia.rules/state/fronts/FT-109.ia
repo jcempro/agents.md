@@ -1,0 +1,6 @@
+FT-109|nome=Runtime e migração de solicitações compactas|tipo=implementacao_codigo|escopo=Tecnico|prioridade=critica|status=concluido|criado_em=2026-09-25T05:36:11-03:00|atualizacao=2026-09-25T05:36:11-03:00|autorizacao=humana
+objetivo=Implementar registros/adendos, compactação do TODO, estado global, retenção segura e migração retrocompatível.
+origem=.ia.rules/state/requests/FT-107/request.md; depende=FT-108.
+resultado=Migração idempotente, solicitação/adendos imutáveis, compactação, retenção e consulta por FT.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.

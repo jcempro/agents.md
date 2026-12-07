@@ -1,0 +1,4 @@
+FT-116|nome=Metadados canônicos de release|tipo=correcao_codigo|escopo=Tecnico|status=concluida|criado_em=2026-12-07T04:19:08.618Z|autorizacao=humana|validacao=pendente_desenvolvedor
+origem=.ia.rules/state/requests/FT-116/request.md|baseline=576489f|release=0.1.15-rc2
+resultado=Fix fbdd839; release 8f81e5a; adoção b581b23. Trio AU-2 validado em build/ZIP/instalação, 31 suítes e 3 plataformas. Evidências: constructor/reports/FT-116.md.
+pendencias=Somente validação do desenvolvedor.

@@ -5035,12 +5035,9 @@
     {
       "artifacts": [
         "src/.ia.rules/core/runtime/scripts/issue-lifecycle.ts",
-        "src/.ia.rules/core/runtime/scripts/request-record.ts",
         "src/.ia.rules/core/runtime/scripts/state-manager.ts",
         "src/.ia.rules/core/runtime/scripts/todo-intake.ts",
-        "test/issue-lifecycle.test.js",
-        "test/request-record.test.js",
-        "test/todo-and-gate.test.js"
+        "test/state-request.test.js"
       ],
       "commit": "",
       "ft": "FT-109",
@@ -5054,12 +5051,9 @@
     {
       "artifacts": [
         "src/.ia.rules/core/runtime/scripts/issue-lifecycle.ts",
-        "src/.ia.rules/core/runtime/scripts/request-record.ts",
         "src/.ia.rules/core/runtime/scripts/state-manager.ts",
         "src/.ia.rules/core/runtime/scripts/todo-intake.ts",
-        "test/issue-lifecycle.test.js",
-        "test/request-record.test.js",
-        "test/todo-and-gate.test.js"
+        "test/state-request.test.js"
       ],
       "commit": "",
       "ft": "FT-109",
@@ -5073,12 +5067,9 @@
     {
       "artifacts": [
         "src/.ia.rules/core/runtime/scripts/issue-lifecycle.ts",
-        "src/.ia.rules/core/runtime/scripts/request-record.ts",
         "src/.ia.rules/core/runtime/scripts/state-manager.ts",
         "src/.ia.rules/core/runtime/scripts/todo-intake.ts",
-        "test/issue-lifecycle.test.js",
-        "test/request-record.test.js",
-        "test/todo-and-gate.test.js"
+        "test/state-request.test.js"
       ],
       "commit": "",
       "ft": "FT-109",
@@ -5092,12 +5083,9 @@
     {
       "artifacts": [
         "src/.ia.rules/core/runtime/scripts/issue-lifecycle.ts",
-        "src/.ia.rules/core/runtime/scripts/request-record.ts",
         "src/.ia.rules/core/runtime/scripts/state-manager.ts",
         "src/.ia.rules/core/runtime/scripts/todo-intake.ts",
-        "test/issue-lifecycle.test.js",
-        "test/request-record.test.js",
-        "test/todo-and-gate.test.js"
+        "test/state-request.test.js"
       ],
       "commit": "",
       "ft": "FT-109",

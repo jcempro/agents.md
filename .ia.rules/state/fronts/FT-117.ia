@@ -1,0 +1,4 @@
+FT-117|nome=Revisão de issues e fila operacional|escopo=Tecnico|status=em_andamento|autorizacao=humana
+origem=.ia.rules/state/requests/FT-117/request.md|baseline=fc54ac2|release=0.1.16
+plano=Reconciliar as FTs 104–110 com o estado efetivo, reparar consumidores, entregar revisão editorial e migração de estado, validar, publicar e conferir encerramento individual.
+resultado=Triagem e implementação registradas em constructor/reports/FT-117.md; conferir entrega remota.

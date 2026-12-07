@@ -1,0 +1,16 @@
+{
+  "schema": "agents-state-surfaces/v2",
+  "governanceHash": "be7e321c2d313ec0fc95dcf03c9e7b9924a86a9c0c34e5c185f59d1571190a4c",
+  "entries": [
+    {
+      "source": ".ia.rules/state/TODO.ia.md",
+      "destination": "TODO.ia.md",
+      "archivedSha256": "ff6348479bd214e85c1a0245b8dd9449476eacf249292a8db22aa9db388ad822"
+    },
+    {
+      "source": ".ia.rules/state/continue.ia",
+      "destination": ".ia.rules/continue.ia",
+      "archivedSha256": "b74849c35a410e203f898647aa2f75e814afccc8f25b6806f02536d876963e3e"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+FT-104|nome=RCF e Norma da revisão editorial portável por diff|tipo=implementacao_normativa|escopo=Tecnico|prioridade=alta|status=concluido|criado_em=2026-09-25T08:27:06Z|inicio=2026-09-25T08:27:06Z|atualizacao=2026-09-25T08:40:52-03:00|conclusao=2026-09-25T08:40:52-03:00|validacao=pendente_desenvolvedor
+objetivo=Normatizar a capacidade read-only da issue 14, com seleção mínima, pacote reproduzível, provedor opcional e achados estruturados.
+origem=.ia.rules/state/requests/FT-104/request.md.
+1/2 Equalização e RCF [concluida]
+2/2 Norma Operacional em src [concluida]
+
+issue_id=github:jcempro/agents.md#14
+issue_repo=jcempro/agents.md
+issue_number=14
+issue_url=https://github.com/jcempro/agents.md/issues/14
+issue_state=em_desenvolvimento
+release=0.1.16
+resultado=Contrato editorial §24.3 e rota de revisão publicados; implementação correlata FT-105.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.

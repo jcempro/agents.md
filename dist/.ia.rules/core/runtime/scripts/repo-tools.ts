@@ -1105,6 +1105,8 @@ function verifyInstalledGovernance() {
   }
   const installed = new Set();
   for (const entry of sourceManifest.entries) {
+    // Bridges transitórios pertencem ao ZIP de handoff, não à instalação moderna.
+    if (entry.condition === LEGACY_UPDATE_BRIDGE_CONDITION && entry.profile === "consumer-bootstrap") continue;
     for (const destination of [entry.destination, entry.artifact && entry.artifact.destination].filter(Boolean)) {
       const normalized = normalizeSourceDistributionPath(destination, "destination");
       if (installed.has(normalized)) throw new Error(`MANIFESTO_INSTALADO_DESTINO_DUPLICADO:${normalized}`);
@@ -1176,13 +1178,15 @@ function testAll() {
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "handoff-fallback.test.js")]);
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "governance-evolution.test.js")]);
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "editorial-authoring.test.js")]);
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "editorial-review.test.js")]);
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "spoken-normalization.test.js")]);
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "editorial-tts-integration.test.js")]);
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "context-cost-audit.test.js")]);
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "context-cost-report.test.js")]);
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "context-session-cache.test.js")]);
   runProcess(process.execPath, [path.join(ROOT_DIR, "test", "context-command-cache.test.js")]);
-  return ok("TEST_OK", { suites: 31 });
+  runProcess(process.execPath, [path.join(ROOT_DIR, "test", "state-request.test.js")]);
+  return ok("TEST_OK", { suites: 33 });
 }
 
 /** Executa validateIndex no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
@@ -1490,6 +1494,10 @@ function cleanGeneratedArtifacts() {
 
 /** Executa repairGeneratedArtifacts no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
 function repairGeneratedArtifacts() {
+  if (repositoryProfile() === "consumer") {
+    runNodeScript(path.join(".ia.rules", "core", "runtime", "scripts", "autoupdate.js"), ["--force"]);
+    return verifyInstalledGovernance();
+  }
   const index = buildIndex();
   writeJsonMinified(INDEX_PATH, index);
   runNodeScript(path.join(".ia.rules", "core", "runtime", "scripts", "generate-agents-status.js"));
@@ -1513,6 +1521,7 @@ function setup() {
 
 /** Executa doctor no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
 function doctor() {
+  if (repositoryProfile() === "consumer") verifyInstalledGovernance();
   const scripts = readPackageScripts();
   const commandSummary = summarizeCommands(scripts);
   const published = fs.existsSync(path.join(ROOT_DIR, ".ia.rules"));
@@ -2153,7 +2162,8 @@ function listFiles(dirPath) {
 function writeJsonMinified(filePath, value) {
   guardTarget(filePath, { allowHardlink: true });
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, JSON.stringify(value), "utf8");
+  const content = JSON.stringify(value);
+  if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== content) replaceRepositoryFile(REPOSITORY_BOUNDARY, filePath, content);
 }
 
 /** Valida destino físico pelo contrato comum antes de qualquer escrita/remoção deste runtime. */

@@ -37,6 +37,23 @@
       ],
       "install": "managed-copy",
       "sha256": "f43a9e5afb00775bf9b0723b3be2a2986d5990194dff5fca9ee15a5599aaa18f"
+    },
+    {
+      "id": "editorial-review",
+      "purpose": "preparar revisão dos documentos alterados",
+      "scope": "consumidor editorial com política local explícita",
+      "source": ".ia.rules/workflows/github/editorial-review.yml",
+      "destination": ".github/workflows/agents-editorial-review.yml",
+      "trigger": "workflow_dispatch opt-in",
+      "dependencies": [
+        "node>=24",
+        ".ia.rules/core/runtime/scripts/editorial-review.js"
+      ],
+      "permissions": [
+        "contents:read"
+      ],
+      "install": "managed-copy",
+      "sha256": "a61d8cf60c0ffe965baa74844baea7a484c971f6592f0d00e858d47b77a85051"
     }
   ]
 }

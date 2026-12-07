@@ -156,6 +156,7 @@ jobs:
           git tag "v${RELEASE_VERSION}"
           retry git push origin "v${RELEASE_VERSION}"
           retry gh release create "v${RELEASE_VERSION}" "dist/agents-v${RELEASE_VERSION}.zip" "dist/release-note.txt" --title "v${RELEASE_VERSION}" --notes-file "dist/release-note.txt" --latest
+          retry gh release view "v${RELEASE_VERSION}" --json assets | node -e 'const fs=require("node:fs");require("./.ia.rules/core/runtime/scripts/release-trigger-policy").assertReleaseAssets(process.env.RELEASE_VERSION,JSON.parse(fs.readFileSync(0,"utf8")).assets)'
           node .ia.rules/scenarios/release/scripts/release-hooks.js published "$RELEASE_VERSION" "dist/agents-v${RELEASE_VERSION}.zip"
           AGENTS_GITHUB_TOKEN="$GH_TOKEN" node .ia.rules/core/runtime/scripts/issue-lifecycle.js complete-release "$RELEASE_VERSION" --role constructor --authorize
           git add .ia.rules/continue.ia

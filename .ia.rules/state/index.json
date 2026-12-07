@@ -1,7 +1,7 @@
 {
   "schema": "agents-state-index/v1",
-  "active": "continue.ia",
-  "todo": "TODO.ia.md",
+  "active": "../continue.ia",
+  "todo": "../../TODO.ia.md",
   "durable": "memory.md",
   "corrections": "fix.md",
   "completed": "FT.implementados.md",

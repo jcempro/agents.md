@@ -220,24 +220,77 @@ resultado=Fronteira CommonJS própria distribuída em .ia.rules/package.json, va
 verificacoes=Worktree inicial limpo e dev alinhada a origin/dev; falha prévia da release vigente reproduzida; regressão literal npm run agents:update -- --check em consumidor type=module aprovada; grafo CommonJS entre subárvores aprovado; npm test aprovado com 31 suítes; agent:verify aprovado com TYPECHECK_OK, NORMATIVE_GRAPH_OK e VERIFY_OK para 160 arquivos; commits f3d74ef e 66c5f58; rastreabilidade 341/336 sincronizada; workflow 35037437346 concluído com sucesso; tag, artefatos e release v0.1.14-rc5 publicados; origin/dev e origin/main convergiram em 7780378.
 pendencias=Nenhuma pendência funcional; validação do desenvolvedor permanece externa.
 
-FT-104|nome=[AGENTS] Revisão editorial portável para documentos alterados|escopo=Tecnico|prioridade=alta|status=em_andamento|inicio=20260925.082706|atualizacao=20260925.082706
-objetivo=Implementar a issue aprovada github:jcempro/agents.md#14 com rastreabilidade ate o release.
+FT-104|nome=RCF e Norma da revisão editorial portável por diff|tipo=implementacao_normativa|escopo=Tecnico|prioridade=alta|status=concluido|criado_em=2026-09-25T08:27:06Z|inicio=2026-09-25T08:27:06Z|atualizacao=2026-09-25T08:40:52-03:00|conclusao=2026-09-25T08:40:52-03:00|validacao=pendente_desenvolvedor
+objetivo=Normatizar a capacidade read-only da issue 14, com seleção mínima, pacote reproduzível, provedor opcional e achados estruturados.
+origem=.ia.rules/state/requests/FT-104/request.md.
+1/2 Equalização e RCF [concluida]
+2/2 Norma Operacional em src [concluida]
+
 issue_id=github:jcempro/agents.md#14
 issue_repo=jcempro/agents.md
 issue_number=14
 issue_url=https://github.com/jcempro/agents.md/issues/14
 issue_state=em_desenvolvimento
-release=pendente
-1/3 Analise e plano [pendente]
-  1/2 Validar escopo e criterios de aceite da issue [pendente]
-  2/2 Atualizar plano e contratos aplicaveis [pendente]
-2/3 Implementacao e validacao [pendente]
-  1/2 Implementar sem regressao [pendente]
-  2/2 Executar validacoes proporcionais [pendente]
-3/3 Entrega [pendente]
-  1/2 Commitar e publicar desenvolvimento [pendente]
-  2/2 Incluir em release e encerrar issue [pendente]
-pendencias=Iniciar desenvolvimento e executar o plano da issue.
+release=0.1.16
+resultado=Contrato editorial §24.3 e rota de revisão publicados; implementação correlata FT-105.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.
+
+FT-105|nome=Implementação da revisão editorial portável por diff|tipo=implementacao_codigo|escopo=Tecnico|prioridade=alta|status=concluido|criado_em=2026-09-25T05:36:11-03:00|atualizacao=2026-09-25T05:36:11-03:00|autorizacao=humana
+objetivo=Implementar seleção segura, pacote determinístico, estado pendente sem provedor, CLI/workflow opt-in e testes da issue 14.
+origem=.ia.rules/state/requests/FT-104/request.md; depende=FT-104.
+
+issue_id=github:jcempro/agents.md#14
+issue_repo=jcempro/agents.md
+issue_number=14
+issue_url=https://github.com/jcempro/agents.md/issues/14
+issue_state=em_desenvolvimento
+release=0.1.16
+resultado=Runtime e workflow editorial funcionais; testes de pacote por diff e de provedor validado.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.
+
+FT-106|nome=Autoconsistência da distribuição gerenciada|tipo=implementacao_codigo|escopo=Tecnico|prioridade=critica|status=concluido|criado_em=2026-09-25T05:36:11-03:00|atualizacao=2026-09-25T05:36:11-03:00|autorizacao=humana
+objetivo=Corrigir as quatro inconsistências reproduzíveis da issue 13 e validar consumidor real sem alterar o consumidor externo.
+origem=.ia.rules/state/requests/FT-106/request.md.
+
+issue_id=github:jcempro/agents.md#13
+issue_repo=jcempro/agents.md
+issue_number=13
+issue_url=https://github.com/jcempro/agents.md/issues/13
+issue_state=em_desenvolvimento
+release=0.1.16
+resultado=Verificação, doctor/repair de consumidor, assets e cabeçalho do TODO reconciliados.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.
+
+FT-107|nome=Equalização e RCF de solicitações compactas|tipo=implementacao_normativa|escopo=Tecnico|prioridade=critica|status=concluido|criado_em=2026-09-25T05:36:11-03:00|inicio=2026-09-25T05:36:11-03:00|atualizacao=2026-09-25T08:40:52-03:00|conclusao=2026-09-25T08:40:52-03:00|validacao=pendente_desenvolvedor
+objetivo=Equalizar histórico individual, TODO/handoff/continue canônicos, retenção, fail-safe, documentação nativa e carregamento sob demanda.
+origem=.ia.rules/state/requests/FT-107/request.md; TODO.ia.md@dd54c5c.
+resultado=Contratos de solicitações compactas integrados com as FTs 108–110.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.
+
+FT-108|nome=Norma Operacional de solicitações compactas|tipo=implementacao_normativa|escopo=Tecnico|prioridade=critica|status=concluido|criado_em=2026-09-25T05:36:11-03:00|inicio=2026-09-25T08:40:52-03:00|atualizacao=2026-09-25T08:40:52-03:00|conclusao=2026-09-25T08:40:52-03:00|validacao=pendente_desenvolvedor
+objetivo=Projetar em src os contratos e paths canônicos da FT-107 sem antecipar migração/runtime.
+origem=.ia.rules/state/requests/FT-107/request.md; depende=FT-107.
+resultado=Rotas de estado e TODO integradas com o runtime canônico.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.
+
+FT-109|nome=Runtime e migração de solicitações compactas|tipo=implementacao_codigo|escopo=Tecnico|prioridade=critica|status=concluido|criado_em=2026-09-25T05:36:11-03:00|atualizacao=2026-09-25T05:36:11-03:00|autorizacao=humana
+objetivo=Implementar registros/adendos, compactação do TODO, estado global, retenção segura e migração retrocompatível.
+origem=.ia.rules/state/requests/FT-107/request.md; depende=FT-108.
+resultado=Migração idempotente, solicitação/adendos imutáveis, compactação, retenção e consulta por FT.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.
+
+FT-110|nome=Integração e aceite de solicitações compactas|tipo=validacao_integracao|escopo=Tecnico|prioridade=critica|status=concluido|criado_em=2026-09-25T05:36:11-03:00|atualizacao=2026-09-25T05:36:11-03:00|autorizacao=humana
+objetivo=Comprovar redução contextual, integridade, paths únicos, retenção, migração, distribuição e ausência de regressão das FTs 104 a 109.
+origem=.ia.rules/state/requests/FT-107/request.md; depende=FT-105,FT-106,FT-109.
+resultado=Auditoria de aceitação e redução medida de 7.817 para 135 tokens nos itens operacionais.
+verificacoes=constructor/reports/FT-117.md; regressões dirigidas e suíte do construtor.
+pendencias=Nenhuma funcional.
 
 FT-111|nome=Consulta econômica à cadeia normativa|escopo=Tecnico|status=concluida|validacao=pendente_desenvolvedor
 resultado=Descoberta e remissões verificadas; produto 1de58ba, auditoria 4028cf7. Detalhe: constructor/evaluations/context-cost-audit/FT-111.md.
@@ -264,6 +317,7 @@ origem=.ia.rules/state/requests/FT-116/request.md|baseline=576489f|release=0.1.1
 resultado=Fix fbdd839; release 8f81e5a; adoção b581b23. Trio AU-2 validado em build/ZIP/instalação, 31 suítes e 3 plataformas. Evidências: constructor/reports/FT-116.md.
 pendencias=Somente validação do desenvolvedor.
 
-FT-117|nome=Revisão de issues e fila operacional|status=em_andamento|autorizacao=humana
+FT-117|nome=Revisão de issues e fila operacional|escopo=Tecnico|status=em_andamento|autorizacao=humana
 origem=.ia.rules/state/requests/FT-117/request.md|baseline=fc54ac2|release=0.1.16
 plano=Reconciliar as FTs 104–110 com o estado efetivo, reparar consumidores, entregar revisão editorial e migração de estado, validar, publicar e conferir encerramento individual.
+resultado=Triagem e implementação registradas em constructor/reports/FT-117.md; conferir entrega remota.
