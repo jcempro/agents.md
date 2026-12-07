@@ -160,6 +160,9 @@ agents-governance-backups/
 !/.ia.rules/meta/validation.md
 !/.ia.rules/normative-index.json
 !/.ia.rules/package.json
+!/.ia.rules/package.release.json
+!/.ia.rules/release-manifest.json
+!/.ia.rules/release-version
 !/.ia.rules/resources/context-cost-audit.md
 !/.ia.rules/resources/editorial-authoring.md
 !/.ia.rules/resources/editorial-review.md

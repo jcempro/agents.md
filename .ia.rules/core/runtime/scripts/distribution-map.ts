@@ -9,6 +9,95 @@
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+const { FORMAT, MARKER, VERSION } = require("../../update/migrations/v1-to-v2");
+
+const RELEASE_METADATA = Object.freeze({
+  format: "agents-release-metadata/v1",
+  version: ".ia.rules/release-version",
+  manifest: ".ia.rules/release-manifest.json",
+  package: ".ia.rules/package.release.json",
+});
+
+/** Projeta o inventário já selecionado; o hash do próprio manifesto fica no envelope externo, sem autorreferência. */
+function createReleaseMetadata(manifest, version) {
+  distributionMapFileName(version);
+  return {
+    format: FORMAT, marker: MARKER, schema: VERSION, version, generated: true,
+    id: "agents.release-manifest", authority: "AGENTS.md#0.14", scope: "managed-governance",
+    integrity: { algorithm: "sha256-utf8-lf", self: "release.json#canonicalUpdate" },
+    preservedNamespaces: defaultPotentialEntries().filter((entry) => entry.updatePolicy === "preserve-local").map((entry) => entry.path),
+    files: [...manifest.files, {
+      path: RELEASE_METADATA.manifest, source: RELEASE_METADATA.manifest, profile: "generated-release",
+    }].map((entry) => ({ ...entry, type: "file", destination: entry.path }))
+      .sort((a, b) => a.path.localeCompare(b.path, "en")),
+  };
+}
+
+/** Valida o trio antes de efeitos; ausência integral só admite releases anteriores, e o envelope ancora a autoentrada. */
+function readReleaseMetadata(rootDir, release) {
+  const paths = [RELEASE_METADATA.version, RELEASE_METADATA.manifest, RELEASE_METADATA.package];
+  const present = paths.map((relativePath) => fs.existsSync(path.join(rootDir, relativePath)));
+  if (!release.releaseMetadata && present.every((value) => !value)) return null;
+  if (!present.every(Boolean)) throw new Error("RELEASE_METADATA_INCOMPLETA");
+  const declared = release.releaseMetadata;
+  if (declared && (declared.format !== RELEASE_METADATA.format || declared.manifest !== RELEASE_METADATA.manifest)) {
+    throw new Error("RELEASE_METADATA_DESCRITOR_INVALIDO");
+  }
+  const version = fs.readFileSync(path.join(rootDir, RELEASE_METADATA.version), "utf8").replace(/\r\n/gu, "\n");
+  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, RELEASE_METADATA.manifest), "utf8"));
+  const projection = fs.readFileSync(path.join(rootDir, RELEASE_METADATA.package), "utf8");
+  const pkg = JSON.parse(projection);
+  if (manifest.format !== FORMAT || manifest.marker !== MARKER || manifest.schema !== VERSION ||
+    manifest.generated !== true || manifest.id !== "agents.release-manifest" || manifest.authority !== "AGENTS.md#0.14" ||
+    manifest.scope !== "managed-governance" || !Array.isArray(manifest.files) || !manifest.integrity ||
+    manifest.integrity.algorithm !== "sha256-utf8-lf" || manifest.integrity.self !== "release.json#canonicalUpdate") {
+    throw new Error("RELEASE_METADATA_MANIFESTO_INVALIDO");
+  }
+  distributionMapFileName(manifest.version);
+  if (version !== `${manifest.version}\n` || pkg.version !== manifest.version ||
+    (declared && declared.version !== manifest.version) || (release.release && release.release.version !== manifest.version)) {
+    throw new Error("RELEASE_METADATA_VERSAO_DIVERGENTE");
+  }
+  const preserved = defaultPotentialEntries().filter((entry) => entry.updatePolicy === "preserve-local").map((entry) => entry.path);
+  if (JSON.stringify(manifest.preservedNamespaces) !== JSON.stringify(preserved)) throw new Error("RELEASE_METADATA_PRESERVACAO_DIVERGENTE");
+  if (!pkg.agentsGovernance || pkg.agentsGovernance.repositoryProfile !== "consumer" ||
+    metadataHash(projection) !== metadataHash(fs.readFileSync(path.join(rootDir, "package.json")))) {
+    throw new Error("RELEASE_METADATA_PACOTE_DIVERGENTE");
+  }
+  const expected = release.canonicalUpdate && release.canonicalUpdate.files;
+  if (!Array.isArray(expected)) throw new Error("RELEASE_METADATA_ANCORA_AUSENTE");
+  const managed = expected;
+  const anchors = new Map(managed.map((entry) => [entry.path, entry]));
+  if (anchors.size !== managed.length) throw new Error("RELEASE_METADATA_ANCORA_DUPLICADA");
+  const seen = new Set();
+  for (const entry of manifest.files) {
+    const relativePath = normalizeMapPath(entry.path);
+    const key = relativePath.toLocaleLowerCase("en-US");
+    const anchor = anchors.get(relativePath);
+    if (seen.has(key) || !anchor || entry.type !== "file" || entry.destination !== relativePath ||
+      entry.source !== anchor.source || entry.profile !== anchor.profile || entry.condition !== anchor.condition || entry.kind !== anchor.kind) {
+      throw new Error(`RELEASE_METADATA_INVENTARIO_DIVERGENTE:${relativePath}`);
+    }
+    seen.add(key);
+    if (!/^[a-f0-9]{64}$/u.test(anchor.sha256 || "") || (relativePath === RELEASE_METADATA.manifest ? entry.sha256 !== undefined : entry.sha256 !== anchor.sha256)) {
+      throw new Error(`RELEASE_METADATA_HASH_DIVERGENTE:${relativePath}`);
+    }
+  }
+  if (seen.size !== anchors.size) throw new Error("RELEASE_METADATA_INVENTARIO_INCOMPLETO");
+  for (const relativePath of paths) {
+    const anchor = anchors.get(relativePath);
+    if (!anchor || metadataHash(fs.readFileSync(path.join(rootDir, relativePath))) !== anchor.sha256) {
+      throw new Error(`RELEASE_METADATA_HASH_DIVERGENTE:${relativePath}`);
+    }
+  }
+  // A entrada sem auto-hash recebe somente o hash externo já conferido, para o coletor v2 existente.
+  return { ...manifest, files: manifest.files.map((entry) => ({ ...entry, sha256: anchors.get(entry.path).sha256 })) };
+}
+
+/** Aplica a convenção textual já usada pelo manifesto v2, preservando bytes binários fora deste contrato. */
+function metadataHash(content) {
+  return crypto.createHash("sha256").update(Buffer.from(content).toString("utf8").replace(/\r\n/gu, "\n"), "utf8").digest("hex");
+}
 
 const DISTRIBUTION_MAP_FORMAT = "agents-distribution-map/v1";
 const DISTRIBUTION_MAP_SCHEMA = 1;
@@ -278,6 +367,9 @@ function toPosixPath(value) {
 }
 
 module.exports = {
+  RELEASE_METADATA,
+  createReleaseMetadata,
+  readReleaseMetadata,
   ACTIVE_MAP_PATH,
   DISTRIBUTION_MAP_FORMAT,
   DISTRIBUTION_MAP_SCHEMA,
