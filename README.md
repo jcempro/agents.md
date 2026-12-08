@@ -10,7 +10,9 @@
 [![GitHub Release](https://img.shields.io/github/v/release/jcempro/agents.md?display_name=tag&sort=semver)](https://github.com/jcempro/agents.md/releases/latest)
 [![Licença MPL-2.0](https://img.shields.io/github/license/jcempro/agents.md)](LICENSE)
 
-# agents-governance
+# Axiotrel — agents-governance
+
+**Axiotrel** e `agents.md` designam o mesmo construtor de normas. Uma distinção expressa ou uma referência inequívoca, como o arquivo `AGENTS.md` de outro projeto, prevalece. O desenvolvedor pode substituir a marca conforme o RCF §0.
 
 Governança operacional portátil para agentes de IA, distribuída como contratos, cenários, configuração e runtime reutilizáveis. Este repositório exerce simultaneamente os papéis de Repositório Final, para a própria operação, e de Construtor, ao gerar e publicar a Norma.
 

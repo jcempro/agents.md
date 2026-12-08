@@ -354,6 +354,20 @@
     },
     {
       "artifacts": [
+        ".github/workflows/release.yml",
+        "package.json"
+      ],
+      "commit": "",
+      "ft": "FT-124",
+      "id": "a6648e1b53a0b5b82792323c",
+      "line": 81,
+      "rcf": "RCF.md",
+      "sentenceSha256": "5516a06093d870535b37421c61b67a3c964be8d9dc7fcd22c7f5a7ea46aba1f2",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "RCF.md"
       ],
       "commit": "16cdb8ffe0448c00cf3e3531c7f3c548d5443d42",

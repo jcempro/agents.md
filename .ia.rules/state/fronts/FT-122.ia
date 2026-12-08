@@ -1,3 +1,4 @@
-FT-122|nome=Identidade do construtor Axiotrel|tipo=implementacao_normativa|escopo=Tecnico|status=em_andamento|autorizacao=humana
+FT-122|nome=Identidade do construtor Axiotrel|tipo=implementacao_normativa|escopo=Tecnico|status=concluido|autorizacao=humana
 origem=.ia.rules/state/requests/FT-122/request.md
 plano=Fixar a identidade no RCF, projetar a convenção na extensão local e no README, validar equivalência e compatibilidade.
+resultado=README e extensão local referenciam a marca substituível no RCF §0. Diff do LocalWorker revisado; apresentação duplicada consolidada.
