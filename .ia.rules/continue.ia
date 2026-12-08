@@ -369,3 +369,7 @@ release=0.1.17
 objetivo=Vincular a mensagem final ao aviso real do mesmo trabalho, chat e turno; validar monitor, retomada anterior, nova ação e saldo sem replay.
 resultado=Aceite do roteador e do Stop do provedor em ambiente isolado: aceitou bloco completo e primeira delegação; bloqueou ausência de monitor/retomada, saldo genérico e job divergente.
 verificacoes=constructor/reports/FT-118-121.md
+
+FT-122|nome=Identidade do construtor Axiotrel|tipo=implementacao_normativa|escopo=Tecnico|status=em_andamento|autorizacao=humana
+origem=.ia.rules/state/requests/FT-122/request.md
+plano=Fixar a identidade no RCF, projetar a convenção na extensão local e no README, validar equivalência e compatibilidade.
