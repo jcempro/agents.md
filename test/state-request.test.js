@@ -12,9 +12,10 @@ const git = (...args) => cp.execFileSync("git", args, { cwd: root, windowsHide: 
 try {
   git("init", "-q"); git("config", "user.name", "Fixture"); git("config", "user.email", "fixture@example.invalid");
   put("AGENTS.md", "# Teste\n");
-  const header = fs.readFileSync(path.resolve(__dirname, "..", "TODO.ia.md"), "utf8").replace(/\r\n/gu, "\n").split("\n# TO-DOs\n")[0] + "\n# TO-DOs\n";
+  const currentHeader = fs.readFileSync(path.resolve(__dirname, "..", "TODO.ia.md"), "utf8").replace(/\r\n/gu, "\n").split("\n# TO-DOs\n")[0] + "\n# TO-DOs\n";
+  const header = currentHeader.replace("\n# TO-DOs", "\nA fila canônica reside em `.ia.rules/state/TODO.ia.md`.\n\n# TO-DOs").replace(/\n/gu, "\r\n");
   const task = "📜 Editar documentos\n  " + "Detalhes materiais. ".repeat(70) + "\n";
-  put(".ia.rules/state/TODO.ia.md", header + task);
+  put(".ia.rules/state/TODO.ia.md", header + task + "⬜ Segunda tarefa\n");
   put(".ia.rules/state/continue.ia", "FT-001|status=em_andamento\n");
   put("TODO.ia.md", header + "⬜ Outro\n");
   assert.throws(() => run("migrate"), /CONFLITO/);
@@ -22,6 +23,23 @@ try {
   fs.unlinkSync(file("TODO.ia.md"));
   const baseline = run("migrate").baseline;
   assert.deepEqual(run("migrate").baseline, baseline);
+  // A preferência de destino herdada é conteúdo histórico, inclusive após a migração v2.
+  const parser = require("../dist/.ia.rules/core/runtime/scripts/todo-intake");
+  const product = path.resolve(__dirname, "..", "dist", ".ia.rules");
+  const core = fs.readFileSync(path.join(product, "agents.inc.md"), "utf8");
+  const scenario = fs.readFileSync(path.join(product, "scenarios/governance/state-and-todo.md"), "utf8");
+  assert.match(core, /única fila canônica é `TODO\.ia\.md` na raiz/u);
+  assert.match(scenario, /canônico DEVE permanecer perene somente na raiz/u);
+  assert.match(scenario, /cabeçalho preservado tem valor histórico/u);
+  assert.equal(parser.CANONICAL_TODO, "TODO.ia.md");
+  const historical = fs.readFileSync(file(".ia.rules/state/TODO.ia.md"));
+  assert.deepEqual(fs.readFileSync(file("TODO.ia.md")), historical);
+  const indexPath = file(".ia.rules/state/index.json");
+  const idx = JSON.parse(fs.readFileSync(indexPath));
+  assert.equal(path.resolve(path.dirname(indexPath), idx.todo), file(parser.CANONICAL_TODO));
+  assert.equal(idx.governanceHash, baseline.governanceHash);
+  assert.deepEqual(parser.parseGovernedTodo(historical.toString()).roots.map((r) => r.status), ["📜", "⬜"]);
+  assert.equal(parser.parseGovernedTodo(historical.toString()).governanceHash, idx.governanceHash);
   const req = { id: "FT-001", content: "Origem humana" };
   assert.deepEqual(run("request", req), run("request", req));
   assert.throws(() => run("request", { ...req, content: "sobrescrita" }), /IMUTAVEL/);
@@ -32,6 +50,9 @@ try {
   assert.ok(compact.summaryBytes < compact.originalBytes * 0.3);
   assert.equal(run("compact", params).code, "TODO_COMPACTO");
   assert.ok(fs.readFileSync(file("TODO.ia.md"), "utf8").startsWith(header));
+  assert.deepEqual(fs.readFileSync(file(".ia.rules/state/TODO.ia.md")), historical);
+  assert.deepEqual(parser.parseGovernedTodo(fs.readFileSync(file("TODO.ia.md"), "utf8")).roots.map((r) => r.status), ["📜","⬜"]);
+  assert.equal(run("migrate").baseline.governanceHash, idx.governanceHash);
   run("sync"); assert.match(run("feature", "FT-001").content, /em_andamento/);
   const historic = ".ia.rules/state/contexts/FT-002/checkpoint.md";
   put(historic, "conteúdo encerrado");

@@ -136,3 +136,17 @@ try {
 } finally {
   rmSync(fixture,{recursive:true});
 }
+
+// O host entrega a obrigação somente ao Supervisor. O provedor conserva a verificação técnica.
+const supervisorRules = loadExecutionRole({ ...identity, supervisor }, root).rules.at(-1);
+const handoffRule = supervisorRules.split("**N7C.**")[0];
+for (const term of ["handoff.final_message", "mesmo job_id, raiz, conversa e turno", "monitor_url",
+  "monitor_index_url", "Retomada anterior", "ação, resultado comprovado, estado e saldo", "primeiro repasse sem retomada",
+  "Novo repasse", "objetivo global, objetivo imediato, ação delegada", "pendências da unidade e até a conclusão definitiva",
+  "impedem aceitar o repasse", "jamais fabrique link", "repita o despacho", "N7C", "FAILED", "COMPLETED"]) {
+  assert.ok(handoffRule.includes(term), "Contrato ausente do módulo entregue: " + term);
+}
+if (process.env.AGENTS_TEST_HANDOFF_PROVIDER) {
+  const { verifyProviderHandoff } = await import("./provider-handoff.fixture.mjs");
+  await verifyProviderHandoff(process.env.AGENTS_TEST_HANDOFF_PROVIDER);
+}

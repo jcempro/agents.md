@@ -1,0 +1,11 @@
+FT-119|nome=Fila canônica e cabeçalho legado · aceite|tipo=validacao_integracao|escopo=Tecnico|status=concluido|autorizacao=humana
+origem=.ia.rules/state/requests/FT-118/request.md
+issue_id=github:jcempro/agents.md#15
+issue_repo=jcempro/agents.md
+issue_number=15
+issue_url=https://github.com/jcempro/agents.md/issues/15
+issue_state=em_desenvolvimento
+release=0.1.17
+objetivo=Alinhar RCF, núcleo, cenário, parser e índice do consumidor; preservar bytes do cabeçalho legado, Equalizer, histórico e estados.
+resultado=Consumidor migrado e reexecutado: parser, fila, índice relativo e hash concordam; bytes do legado, Equalizer, ordem e estados preservados.
+verificacoes=constructor/reports/FT-118-121.md

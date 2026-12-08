@@ -1,0 +1,11 @@
+FT-121|nome=Mensagem de repasse do Supervisor · aceite|tipo=validacao_integracao|escopo=Tecnico|status=concluido|autorizacao=humana
+origem=.ia.rules/state/requests/FT-120/request.md
+issue_id=github:jcempro/agents.md#16
+issue_repo=jcempro/agents.md
+issue_number=16
+issue_url=https://github.com/jcempro/agents.md/issues/16
+issue_state=em_desenvolvimento
+release=0.1.17
+objetivo=Vincular a mensagem final ao aviso real do mesmo trabalho, chat e turno; validar monitor, retomada anterior, nova ação e saldo sem replay.
+resultado=Aceite do roteador e do Stop do provedor em ambiente isolado: aceitou bloco completo e primeira delegação; bloqueou ausência de monitor/retomada, saldo genérico e job divergente.
+verificacoes=constructor/reports/FT-118-121.md

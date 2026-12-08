@@ -322,7 +322,7 @@ origem=.ia.rules/state/requests/FT-117/request.md|baseline=fc54ac2|release=0.1.1
 plano=Reconciliar as FTs 104–110 com o estado efetivo, reparar consumidores, entregar revisão editorial e migração de estado, validar, publicar e conferir encerramento individual.
 resultado=Entrega 166f238, RCF 617cdd3, release 091e79d e adoção f29acf5. Issues #13/#14 encerradas, fila operacional vazia, atualização e verificação aprovadas. Evidências: constructor/reports/FT-117.md.
 
-FT-118|nome=Fila canônica e cabeçalho legado · contrato|tipo=implementacao_normativa|escopo=Tecnico|status=em_andamento|autorizacao=humana
+FT-118|nome=Fila canônica e cabeçalho legado · contrato|tipo=implementacao_normativa|escopo=Tecnico|status=concluido|autorizacao=humana
 origem=.ia.rules/state/requests/FT-118/request.md
 issue_id=github:jcempro/agents.md#15
 issue_repo=jcempro/agents.md
@@ -331,8 +331,10 @@ issue_url=https://github.com/jcempro/agents.md/issues/15
 issue_state=em_desenvolvimento
 release=0.1.17
 objetivo=Alinhar RCF, núcleo, cenário, parser e índice do consumidor; preservar bytes do cabeçalho legado, Equalizer, histórico e estados.
+resultado=RCF §§3/21/24, núcleo e cenário convergem para TODO.ia.md na raiz. Cabeçalho com destino antigo permanece íntegro como evidência histórica.
+verificacoes=constructor/reports/FT-118-121.md
 
-FT-119|nome=Fila canônica e cabeçalho legado · aceite|tipo=validacao_integracao|escopo=Tecnico|status=em_andamento|autorizacao=humana
+FT-119|nome=Fila canônica e cabeçalho legado · aceite|tipo=validacao_integracao|escopo=Tecnico|status=concluido|autorizacao=humana
 origem=.ia.rules/state/requests/FT-118/request.md
 issue_id=github:jcempro/agents.md#15
 issue_repo=jcempro/agents.md
@@ -341,8 +343,10 @@ issue_url=https://github.com/jcempro/agents.md/issues/15
 issue_state=em_desenvolvimento
 release=0.1.17
 objetivo=Alinhar RCF, núcleo, cenário, parser e índice do consumidor; preservar bytes do cabeçalho legado, Equalizer, histórico e estados.
+resultado=Consumidor migrado e reexecutado: parser, fila, índice relativo e hash concordam; bytes do legado, Equalizer, ordem e estados preservados.
+verificacoes=constructor/reports/FT-118-121.md
 
-FT-120|nome=Mensagem de repasse do Supervisor · contrato|tipo=implementacao_normativa|escopo=Tecnico|status=em_andamento|autorizacao=humana
+FT-120|nome=Mensagem de repasse do Supervisor · contrato|tipo=implementacao_normativa|escopo=Tecnico|status=concluido|autorizacao=humana
 origem=.ia.rules/state/requests/FT-120/request.md
 issue_id=github:jcempro/agents.md#16
 issue_repo=jcempro/agents.md
@@ -351,8 +355,10 @@ issue_url=https://github.com/jcempro/agents.md/issues/16
 issue_state=em_desenvolvimento
 release=0.1.17
 objetivo=Vincular a mensagem final ao aviso real do mesmo trabalho, chat e turno; validar monitor, retomada anterior, nova ação e saldo sem replay.
+resultado=A mensagem final usa o bloco do provedor para job, raiz, conversa e turno; retomada, objetivos, ações, todos os saldos e monitor são obrigatórios. N7C e U6C preservados.
+verificacoes=constructor/reports/FT-118-121.md
 
-FT-121|nome=Mensagem de repasse do Supervisor · aceite|tipo=validacao_integracao|escopo=Tecnico|status=em_andamento|autorizacao=humana
+FT-121|nome=Mensagem de repasse do Supervisor · aceite|tipo=validacao_integracao|escopo=Tecnico|status=concluido|autorizacao=humana
 origem=.ia.rules/state/requests/FT-120/request.md
 issue_id=github:jcempro/agents.md#16
 issue_repo=jcempro/agents.md
@@ -361,3 +367,5 @@ issue_url=https://github.com/jcempro/agents.md/issues/16
 issue_state=em_desenvolvimento
 release=0.1.17
 objetivo=Vincular a mensagem final ao aviso real do mesmo trabalho, chat e turno; validar monitor, retomada anterior, nova ação e saldo sem replay.
+resultado=Aceite do roteador e do Stop do provedor em ambiente isolado: aceitou bloco completo e primeira delegação; bloqueou ausência de monitor/retomada, saldo genérico e job divergente.
+verificacoes=constructor/reports/FT-118-121.md

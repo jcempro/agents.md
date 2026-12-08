@@ -1,0 +1,11 @@
+FT-118|nome=Fila canônica e cabeçalho legado · contrato|tipo=implementacao_normativa|escopo=Tecnico|status=concluido|autorizacao=humana
+origem=.ia.rules/state/requests/FT-118/request.md
+issue_id=github:jcempro/agents.md#15
+issue_repo=jcempro/agents.md
+issue_number=15
+issue_url=https://github.com/jcempro/agents.md/issues/15
+issue_state=em_desenvolvimento
+release=0.1.17
+objetivo=Alinhar RCF, núcleo, cenário, parser e índice do consumidor; preservar bytes do cabeçalho legado, Equalizer, histórico e estados.
+resultado=RCF §§3/21/24, núcleo e cenário convergem para TODO.ia.md na raiz. Cabeçalho com destino antigo permanece íntegro como evidência histórica.
+verificacoes=constructor/reports/FT-118-121.md
