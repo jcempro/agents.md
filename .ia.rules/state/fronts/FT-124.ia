@@ -1,0 +1,3 @@
+FT-124|nome=Fidelidade do manifesto do construtor|tipo=integracao|escopo=Tecnico|status=em_andamento|autorizacao=humana
+origem=.ia.rules/state/requests/FT-124/request.md
+plano=Confirmar release e identidade remota, normatizar, reconciliar manifesto e verificar o pacote real antes de publicar.
