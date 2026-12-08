@@ -146,6 +146,22 @@ for (const term of ["handoff.final_message", "mesmo job_id, raiz, conversa e tur
   "impedem aceitar o repasse", "jamais fabrique link", "repita o despacho", "N7C", "FAILED", "COMPLETED"]) {
   assert.ok(handoffRule.includes(term), "Contrato ausente do módulo entregue: " + term);
 }
+// A ponte conserva o estado e o vínculo do recibo, inclusive na promoção do mesmo job.
+for (const [operation, state, args] of [
+  ["local_analyze", "QUEUED", request],
+  ["local_status", "RUNNING", { job_id: jobId }],
+  ["local_analyze", "RUNNING", request],
+]) {
+  const expected = Object.freeze({ status: state, job_id: jobId, thread_id: threadId });
+  const provider = { ownsJob: host.ownsJob, authorize: () => () => expected };
+  assert.equal(operations.invokeOperation(sup, root, provider, operation, args), expected);
+}
+assert.doesNotMatch(handoffRule, /Só recibo RUNNING comprova despacho/u);
+for (const term of ["aceite durável sem início", "ordem de aceite de cada chat", "pendências podem mudar de posição",
+  "pedidos próprios ainda pendentes", "cancelamento antes de substituir", "Falha ou alteração parcial bloqueia",
+  "arquivos, estado, efeitos e pré-condições", "Uma pausa U6C não autoriza retomada por promoção"]) {
+  assert.ok(handoffRule.includes(term), "Contrato de fila ausente: " + term);
+}
 if (process.env.AGENTS_TEST_HANDOFF_PROVIDER) {
   const { verifyProviderHandoff } = await import("./provider-handoff.fixture.mjs");
   await verifyProviderHandoff(process.env.AGENTS_TEST_HANDOFF_PROVIDER);

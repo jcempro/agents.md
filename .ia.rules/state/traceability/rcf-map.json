@@ -5249,6 +5249,20 @@
       "sentenceSha256": "6ba157c300cfad5051d5b49447a6549cb5699eb237d65de879aa2d0c151cf239",
       "state": "synchronized",
       "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/.ia.rules/resources/execution-role/shared.md",
+        "src/.ia.rules/resources/execution-role/supervisor.md"
+      ],
+      "commit": "",
+      "ft": "FT-123",
+      "id": "7640ae0856a6cfb652d98c8c",
+      "line": 1810,
+      "rcf": "RCF.md",
+      "sentenceSha256": "091eff72c3f249147a648f9bdbd06f4039c9a271c4da6fad54f05ed468937189",
+      "state": "pending",
+      "syncCommit": ""
     }
   ]
 }
