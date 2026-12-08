@@ -8,6 +8,8 @@
 
 ## 0. Finalidade, escopo e autoridade
 
+Axiotrel é a marca vigente do projeto construtor das normas, também denominado `agents.md`. No contexto do construtor, ambas as denominações DEVEM identificar o mesmo projeto. Prevalecem a distinção expressa do interlocutor e a referência inequívoca a outro projeto ou a um arquivo específico, como `AGENTS.md` de um consumidor. O desenvolvedor PODE substituir a marca nesta cláusula e alinhar sua apresentação pública e normativa, preservando a equivalência com `agents.md` e os identificadores técnicos existentes. [PENDENTE-CODIGO]
+
 > Target Construtivo distribuível: `./src/`.
 >
 > Topologia obrigatória: raiz do repositório `./`; estrutura-fonte exclusivamente distribuível `./src/`; raiz do artefato publicado `./dist/`. `./` organiza a governança ativa e o ambiente interno do construtor, `./src/` contém somente fontes que produzem artefato útil aos Repositórios Finais e `./dist/` é a superfície materializada distribuível; a raiz da aplicação é declarada pelo cenário e, em Web Page Like, coincide com `./dist/` e com `/` público. Esses domínios NÃO são equivalentes. [b528cf3]

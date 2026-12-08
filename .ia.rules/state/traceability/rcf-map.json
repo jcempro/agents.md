@@ -32,6 +32,19 @@
       "artifacts": [
         "RCF.md"
       ],
+      "commit": "",
+      "ft": "FT-122",
+      "id": "cebc4bb6d0b0530c7e618bb0",
+      "line": 11,
+      "rcf": "RCF.md",
+      "sentenceSha256": "da7eb06095c6a079faf4be04ab582297d2f90b561b3b90eff977b55c0c2bd34f",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "RCF.md"
+      ],
       "commit": "ae461f26e6ed8a860fc88ebad1077cd15b528cf3",
       "ft": "FT-052",
       "id": "d53dc7ce22b894bca1c4ef0a",
