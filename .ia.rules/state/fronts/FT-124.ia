@@ -1,3 +1,5 @@
-FT-124|nome=Fidelidade do manifesto do construtor|tipo=integracao|escopo=Tecnico|status=em_andamento|autorizacao=humana
+FT-124|nome=Fidelidade do manifesto do construtor|tipo=integracao|escopo=Tecnico|status=concluido|autorizacao=humana
 origem=.ia.rules/state/requests/FT-124/request.md
 plano=Confirmar release e identidade remota, normatizar, reconciliar manifesto e verificar o pacote real antes de publicar.
+resultado=Identidade canônica Axiotrel/agents.md confirmada pelo ID GitHub 1302084478; pacote e lock em 0.1.18. Predecessores preservados. Validação de metadados, projeção e seleção npm integrada antes da tag.
+verificacoes=bc0cb15; npm test com 33 suítes; npm pack com 170 arquivos; versão, proprietário e arquivo divergentes rejeitados; preparo sem lock e com locks v1/v3.

@@ -357,13 +357,13 @@
         ".github/workflows/release.yml",
         "package.json"
       ],
-      "commit": "",
+      "commit": "bc0cb1503767f428f63ee8928d34494776b3de96",
       "ft": "FT-124",
       "id": "a6648e1b53a0b5b82792323c",
       "line": 81,
       "rcf": "RCF.md",
       "sentenceSha256": "5516a06093d870535b37421c61b67a3c964be8d9dc7fcd22c7f5a7ea46aba1f2",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
@@ -371,13 +371,13 @@
         "package.json",
         "src/.ia.rules/core/update/upstream.json"
       ],
-      "commit": "",
+      "commit": "bc0cb1503767f428f63ee8928d34494776b3de96",
       "ft": "FT-124",
       "id": "659f1f121f6a2fbd10f1b291",
       "line": 81,
       "rcf": "RCF.md",
       "sentenceSha256": "fff5f6a8f046b9875deb50b49e739ac9e39c1caba08432f6cc29ff848c86c582",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
