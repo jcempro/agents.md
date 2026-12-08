@@ -1,6 +1,6 @@
 # Mapa normativo gerado
 
-Origem: `b72210f90036aca8b5b28bac2b7d388adb14e111c47598f3d7565548207ec8c4`; revisão: `526db8e`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
+Origem: `3e52d26fd1cf65eb3f9b6bb0b3ae6db12044bd8d3c9fbbad7807801ec86ccc12`; revisão: `9ff18f9`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
 
 Custos são tokens acumulados do conteúdo efetivamente carregado. Aresta passiva lê o nó integral; imediata lê até seu marcador inclusivo; folha e híbrido terminal incluem conteúdo integral; rotas distintas permanecem separadas e um nó compartilhado não é contado duas vezes na mesma rota.
 
@@ -28,7 +28,7 @@ flowchart TD
   resource_workflows["resource.workflows\nleaf\n873 tokens"]
   resource_traceability["resource.traceability\nleaf\n965 tokens"]
   scenario_request_lifecycle["scenario.request-lifecycle\nhybrid\n963 tokens"]
-  scenario_state_and_todo["scenario.state-and-todo\nleaf\n1224 tokens"]
+  scenario_state_and_todo["scenario.state-and-todo\nleaf\n1302 tokens"]
   scenario_refused_decisions["scenario.refused-decisions\nleaf\n1201 tokens"]
   scenario_official_gap["scenario.official-gap\nleaf\n555 tokens"]
   scenario_upstream_sharing["scenario.upstream-sharing\nhybrid\n1198 tokens"]
@@ -107,7 +107,7 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 
 | Terminal | Rotas | Mínimo | Média | Mediana | Desvio padrão | Máximo |
 |---|---:|---:|---:|---:|---:|---:|
-| Folha | 40 | 499 | 1591.03 | 1163.5 | 1391.39 | 8628 |
+| Folha | 40 | 499 | 1592.97 | 1163.5 | 1391.49 | 8628 |
 | Híbrido | 6 | 400 | 1280.83 | 1480.5 | 519.39 | 1867 |
 
 ## Caminhos
@@ -152,7 +152,7 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 | path-036 | core.agents → resource.subagents | leaf | 916 |
 | path-037 | core.agents → resource.long-running | leaf | 911 |
 | path-038 | core.agents → resource.external-tools | leaf | 825 |
-| path-039 | core.agents → scenario.state-and-todo | leaf | 1624 |
+| path-039 | core.agents → scenario.state-and-todo | leaf | 1702 |
 | path-040 | core.agents → scenario.visual-precision | leaf | 853 |
 | path-041 | core.agents → core.agents-full | leaf | 8628 |
 | path-042 | core.agents → resource.editorial-authoring | leaf | 1119 |

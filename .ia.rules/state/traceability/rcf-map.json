@@ -524,6 +524,21 @@
     },
     {
       "artifacts": [
+        "src/.ia.rules/agents.inc.md",
+        "src/.ia.rules/scenarios/governance/state-and-todo.md",
+        "test/state-request.test.js"
+      ],
+      "commit": "",
+      "ft": "FT-118",
+      "id": "8dfc3a9bebe5798e53107c49",
+      "line": 115,
+      "rcf": "RCF.md",
+      "sentenceSha256": "58b9fb674fad8de2a0a5acb9b61f43936e7e377f4915ee241be7da312d1c34e6",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "RCF.md"
       ],
       "commit": "3cc84ebbf2ab5198b50ec433702ae321290ad88e",
@@ -4203,6 +4218,21 @@
     {
       "artifacts": [
         "src/.ia.rules/agents.inc.md",
+        "src/.ia.rules/scenarios/governance/state-and-todo.md",
+        "test/state-request.test.js"
+      ],
+      "commit": "",
+      "ft": "FT-118",
+      "id": "5f8875af828837b0460ce28c",
+      "line": 1644,
+      "rcf": "RCF.md",
+      "sentenceSha256": "9732a867b6870cb8f0d7d81e0c90c503f9a44a9fa19a5f002002fac3368d9c08",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/.ia.rules/agents.inc.md",
         "src/.ia.rules/core/routing.md",
         "src/.ia.rules/distribution/source-manifest.json",
         "src/.ia.rules/normative-index.json",
@@ -4265,6 +4295,21 @@
       "rcf": "RCF.md",
       "sentenceSha256": "b031ebf9cd82046e9df7bbaf369792f1dbaf7d5beb477c35ceb8e0c7329a4f75",
       "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/.ia.rules/agents.inc.md",
+        "src/.ia.rules/scenarios/governance/state-and-todo.md",
+        "test/state-request.test.js"
+      ],
+      "commit": "",
+      "ft": "FT-118",
+      "id": "20e4599ec66fc39f859be43c",
+      "line": 1650,
+      "rcf": "RCF.md",
+      "sentenceSha256": "62c1b15a036e6eb130c389e366367701d02a195f9e7e70f422d6abe2be98d3e2",
+      "state": "pending",
       "syncCommit": ""
     },
     {
@@ -5165,15 +5210,16 @@
     },
     {
       "artifacts": [
-        "src/.ia.rules/resources/execution-role/operations.ts"
+        "src/.ia.rules/resources/execution-role/supervisor.md",
+        "test/execution-role.test.mjs"
       ],
-      "commit": "26f5b46bacf1bc5381b721b58089180899cb230c",
-      "ft": "FT-113",
-      "id": "5cb082ce9b272452f97715c8",
+      "commit": "",
+      "ft": "FT-120",
+      "id": "eddc3dda86a55b8515e14fd5",
       "line": 1806,
       "rcf": "RCF.md",
-      "sentenceSha256": "5fec308441258e16efe49783271c89e3382ac07259f98eec2d0c1594ee2a46fd",
-      "state": "synchronized",
+      "sentenceSha256": "d55ec98e3a81c9b69e71eb15cd92499caf5c55c6c1c19003d4e7eb27b744572b",
+      "state": "pending",
       "syncCommit": ""
     },
     {
