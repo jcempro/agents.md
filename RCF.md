@@ -8,7 +8,7 @@
 
 ## 0. Finalidade, escopo e autoridade
 
-Axiotrel é a marca vigente do projeto construtor das normas, também denominado `agents.md`. No contexto do construtor, ambas as denominações DEVEM identificar o mesmo projeto. Prevalecem a distinção expressa do interlocutor e a referência inequívoca a outro projeto ou a um arquivo específico, como `AGENTS.md` de um consumidor. O desenvolvedor PODE substituir a marca nesta cláusula e alinhar sua apresentação pública e normativa, preservando a equivalência com `agents.md` e os identificadores técnicos existentes. [PENDENTE-CODIGO]
+Axiotrel é a marca vigente do projeto construtor das normas, também denominado `agents.md`. No contexto do construtor, ambas as denominações DEVEM identificar o mesmo projeto. Prevalecem a distinção expressa do interlocutor e a referência inequívoca a outro projeto ou a um arquivo específico, como `AGENTS.md` de um consumidor. O desenvolvedor PODE substituir a marca nesta cláusula e alinhar sua apresentação pública e normativa, preservando a equivalência com `agents.md` e os identificadores técnicos existentes. [197ab12]
 
 > Target Construtivo distribuível: `./src/`.
 >

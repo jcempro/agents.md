@@ -373,3 +373,13 @@ verificacoes=constructor/reports/FT-118-121.md
 FT-122|nome=Identidade do construtor Axiotrel|tipo=implementacao_normativa|escopo=Tecnico|status=em_andamento|autorizacao=humana
 origem=.ia.rules/state/requests/FT-122/request.md
 plano=Fixar a identidade no RCF, projetar a convenção na extensão local e no README, validar equivalência e compatibilidade.
+
+FT-123|nome=Coordenação das atribuições em fila|tipo=implementacao_normativa|escopo=Tecnico|status=em_andamento|autorizacao=humana
+origem=.ia.rules/state/requests/FT-123/request.md
+issue_id=github:jcempro/agents.md#17
+issue_repo=jcempro/agents.md
+issue_number=17
+issue_url=https://github.com/jcempro/agents.md/issues/17
+issue_state=em_desenvolvimento
+release=0.1.18
+plano=Atualizar o RCF e as regras entregues, validar o contrato pela rota oficial, publicar e confirmar a release.
