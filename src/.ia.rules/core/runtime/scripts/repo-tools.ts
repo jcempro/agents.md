@@ -1003,6 +1003,7 @@ function buildDistributionPackage() {
     files: [".ia.rules/", "AGENTS.md", "INIT-REPO.md", "release.json"],
     license: source.license || "MPL-2.0",
     description: source.description || "Governanca operacional portavel para agentes IA.",
+    ...Object.fromEntries(["repository", "homepage", "bugs", "author"].filter((key) => source[key]).map((key) => [key, source[key]])),
     main: source.main || "AGENTS.md",
     ...(source["agentsUpstream"] ? { agentsUpstream: source["agentsUpstream"] } : {}),
     scripts,

@@ -368,6 +368,20 @@
     },
     {
       "artifacts": [
+        "package.json",
+        "src/.ia.rules/core/update/upstream.json"
+      ],
+      "commit": "",
+      "ft": "FT-124",
+      "id": "659f1f121f6a2fbd10f1b291",
+      "line": 81,
+      "rcf": "RCF.md",
+      "sentenceSha256": "fff5f6a8f046b9875deb50b49e739ac9e39c1caba08432f6cc29ff848c86c582",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "RCF.md"
       ],
       "commit": "16cdb8ffe0448c00cf3e3531c7f3c548d5443d42",

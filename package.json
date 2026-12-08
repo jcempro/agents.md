@@ -3,7 +3,19 @@
   "version": "0.1.18",
   "private": false,
   "license": "MPL-2.0",
-  "description": "Governanca operacional portavel para agentes IA.",
+  "description": "Axiotrel (agents.md) fornece normas, contratos e ferramentas de governança para agentes de IA.",
+  "author": {
+    "name": "JeanCarloEM.com",
+    "url": "https://jeancarloem.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Axiotrel/agents.md.git"
+  },
+  "homepage": "https://github.com/Axiotrel/agents.md#readme",
+  "bugs": {
+    "url": "https://github.com/Axiotrel/agents.md/issues"
+  },
   "main": "AGENTS.md",
   "files": [
     "AGENTS.md",
@@ -11,19 +23,32 @@
     "README.md",
     "LICENSE",
     "package.json",
-    ".ia.rules/config/",
+    ".ia.rules/agents.inc.md",
     ".ia.rules/clients/",
+    ".ia.rules/config/",
     ".ia.rules/core/",
+    ".ia.rules/distribution/",
+    ".ia.rules/generated/",
     ".ia.rules/meta/",
+    ".ia.rules/normative-index.json",
+    ".ia.rules/package.json",
+    ".ia.rules/package.release.json",
+    ".ia.rules/release-manifest.json",
+    ".ia.rules/release-version",
+    ".ia.rules/resources/",
+    ".ia.rules/roles/",
+    ".ia.rules/runtime/",
     ".ia.rules/scenarios/",
     ".ia.rules/skills/",
     ".ia.rules/subagents/",
-    ".ia.rules/units/"
+    ".ia.rules/units/",
+    ".ia.rules/workflows/"
   ],
   "agentsUpstream": {
     "schema": 1,
-    "upstreamRepository": "jcempro/agents.md",
+    "upstreamRepository": "Axiotrel/agents.md",
     "predecessorRepositories": [
+      "jcempro/agents.md",
       "JeanCarloEM/agents.md"
     ]
   },

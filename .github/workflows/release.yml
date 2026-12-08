@@ -133,6 +133,15 @@ jobs:
           node .ia.rules/core/runtime/scripts/repo-tools.js agent:release "$env:RELEASE_VERSION"
         shell: pwsh
 
+      - name: Conferir manifesto e conteúdo npm do construtor
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          upstream="$(gh api "repositories/$GITHUB_REPOSITORY_ID" --jq .full_name)"
+          npm pack --dry-run --ignore-scripts --foreground-scripts=false --json > "$RUNNER_TEMP/agents-npm-pack.json"
+          node constructor/verify-package.mts "$RELEASE_VERSION" "$upstream" "$RUNNER_TEMP/agents-npm-pack.json"
+
       - name: Publicar release e finalizar marcador
         env:
           GH_TOKEN: ${{ github.token }}

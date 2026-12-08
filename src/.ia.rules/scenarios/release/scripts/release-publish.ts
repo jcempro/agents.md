@@ -10,11 +10,11 @@ const childProcess = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const { loadConfiguration } = require("../../../core/runtime/scripts/configuration");
+const { assertRepositoryTarget, replaceRepositoryFile, resolveRepositoryBoundary } = require("../../../core/runtime/scripts/repository-boundary");
 const { normalizeReleaseVersion } = require("./release-workflow");
 
 const ROOT_DIR = path.resolve(__dirname, "..", "..", "..", "..");
 const CONFIGURATION = loadConfiguration(ROOT_DIR);
-const PACKAGE_PATH = path.join(ROOT_DIR, "package.json");
 
 /** Representa entrada inválida da publicação sem mascarar falha operacional do release. */
 class UsageError extends Error {}
@@ -132,11 +132,19 @@ function assertPreflight(preflight) {
 
 /** Executa prepareVersionCommit no fluxo deste módulo; centraliza contrato reutilizável e preserva validações do chamador. */
 function prepareVersionCommit(version, options) {
-  const pkg = JSON.parse(fs.readFileSync(PACKAGE_PATH, "utf8"));
-  pkg.version = version;
-  fs.writeFileSync(PACKAGE_PATH, `${JSON.stringify(pkg, null, 2)}\n`, "utf8");
-  run("git", ["add", "--", "package.json"]);
-  assertStagedPaths(["package.json"]);
+  const boundary = resolveRepositoryBoundary(ROOT_DIR);
+  const locks = ["package-lock.json", "npm-shrinkwrap.json"].filter((name) => fs.existsSync(path.join(ROOT_DIR, name)));
+  const files = ["package.json", ...locks];
+  const manifests = files.map((name) => {
+    const target = assertRepositoryTarget(boundary, name, { allowHardlink: true });
+    const manifest = JSON.parse(fs.readFileSync(target, "utf8"));
+    manifest.version = version;
+    if (name !== "package.json" && manifest.packages?.[""]) manifest.packages[""].version = version;
+    return { name, content: JSON.stringify(manifest, null, 2) + "\n" };
+  });
+  for (const { name, content } of manifests) replaceRepositoryFile(boundary, name, content);
+  run("git", ["add", "--", ...files]);
+  assertStagedPaths(files);
   run("git", ["commit", "-m", `chore: prepara release v${version}`]);
   run("git", ["push", options.remote, options.branch], { timeout: 120000 });
 }

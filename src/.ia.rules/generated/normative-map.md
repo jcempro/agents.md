@@ -1,6 +1,6 @@
 # Mapa normativo gerado
 
-Origem: `bad8d686486db945bd1a60509bf9afd0b838a9e435ba88f7d5c34bf7e264ec4a`; revisão: `03fb1d7`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
+Origem: `a5d99cda5886bd425d083a9ee1046234fe436ce0e82c6961743ed9e848645ffc`; revisão: `ec5830d`; tokenizer: `tiktoken 0.13.0` / `o200k_base` / `gpt-4o`.
 
 Custos são tokens acumulados do conteúdo efetivamente carregado. Aresta passiva lê o nó integral; imediata lê até seu marcador inclusivo; folha e híbrido terminal incluem conteúdo integral; rotas distintas permanecem separadas e um nó compartilhado não é contado duas vezes na mesma rota.
 
@@ -33,7 +33,7 @@ flowchart TD
   scenario_official_gap["scenario.official-gap\nleaf\n555 tokens"]
   scenario_upstream_sharing["scenario.upstream-sharing\nhybrid\n1198 tokens"]
   scenario_issue_lifecycle["scenario.issue-lifecycle\nleaf\n459 tokens"]
-  scenario_release["scenario.release\nhybrid\n1268 tokens"]
+  scenario_release["scenario.release\nhybrid\n1373 tokens"]
   capability_package_registry["capability.package-registry\nleaf\n457 tokens"]
   scenario_application_update["scenario.application-update\nleaf\n398 tokens"]
   scenario_content_publication["scenario.content-publication\nleaf\n422 tokens"]
@@ -107,8 +107,8 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 
 | Terminal | Rotas | Mínimo | Média | Mediana | Desvio padrão | Máximo |
 |---|---:|---:|---:|---:|---:|---:|
-| Folha | 40 | 499 | 1592.85 | 1163.5 | 1391.36 | 8627 |
-| Híbrido | 6 | 400 | 1280.83 | 1480.5 | 519.39 | 1867 |
+| Folha | 40 | 499 | 1595.47 | 1163.5 | 1392.46 | 8627 |
+| Híbrido | 6 | 400 | 1298.33 | 1480.5 | 533.71 | 1867 |
 
 ## Caminhos
 
@@ -131,8 +131,8 @@ O desvio padrão é populacional e considera uma observação por rota válida.
 | path-015 | core.agents → resource.scripts → meta.cli | leaf | 2006 |
 | path-016 | core.agents → resource.workflows | leaf | 1273 |
 | path-017 | core.agents → resource.traceability | leaf | 1365 |
-| path-018 | core.agents → scenario.release | hybrid | 1668 |
-| path-019 | core.agents → scenario.release → capability.package-registry | leaf | 2125 |
+| path-018 | core.agents → scenario.release | hybrid | 1773 |
+| path-019 | core.agents → scenario.release → capability.package-registry | leaf | 2230 |
 | path-020 | core.agents → scenario.application-update | leaf | 798 |
 | path-021 | core.agents → scenario.content-publication | leaf | 822 |
 | path-022 | core.agents → scenario.web-page-like | hybrid | 789 |

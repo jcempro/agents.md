@@ -1,14 +1,14 @@
-[![Builder - matriz de runtimes](https://github.com/jcempro/agents.md/actions/workflows/runtime-matrix.yml/badge.svg?branch=dev)](https://github.com/jcempro/agents.md/actions/workflows/runtime-matrix.yml?query=branch%3Adev)
-[![Builder - mapa normativo](https://github.com/jcempro/agents.md/actions/workflows/normative-graph.yml/badge.svg?branch=dev)](https://github.com/jcempro/agents.md/actions/workflows/normative-graph.yml?query=branch%3Adev)
-[![Builder - rastreabilidade RCF](https://github.com/jcempro/agents.md/actions/workflows/rcf-trace.yml/badge.svg?branch=dev)](https://github.com/jcempro/agents.md/actions/workflows/rcf-trace.yml?query=branch%3Adev)
-[![Release](https://github.com/jcempro/agents.md/actions/workflows/release.yml/badge.svg?branch=dev)](https://github.com/jcempro/agents.md/actions/workflows/release.yml?query=branch%3Adev)
-[![Inbox de issues](https://github.com/jcempro/agents.md/actions/workflows/issues-inbox.yml/badge.svg)](https://github.com/jcempro/agents.md/actions/workflows/issues-inbox.yml)
-[![Issues aprovadas — agenda](https://github.com/jcempro/agents.md/actions/workflows/approved-issues.yml/badge.svg?event=schedule)](https://github.com/jcempro/agents.md/actions/workflows/approved-issues.yml?query=event%3Aschedule)
+[![Builder - matriz de runtimes](https://github.com/Axiotrel/agents.md/actions/workflows/runtime-matrix.yml/badge.svg?branch=dev)](https://github.com/Axiotrel/agents.md/actions/workflows/runtime-matrix.yml?query=branch%3Adev)
+[![Builder - mapa normativo](https://github.com/Axiotrel/agents.md/actions/workflows/normative-graph.yml/badge.svg?branch=dev)](https://github.com/Axiotrel/agents.md/actions/workflows/normative-graph.yml?query=branch%3Adev)
+[![Builder - rastreabilidade RCF](https://github.com/Axiotrel/agents.md/actions/workflows/rcf-trace.yml/badge.svg?branch=dev)](https://github.com/Axiotrel/agents.md/actions/workflows/rcf-trace.yml?query=branch%3Adev)
+[![Release](https://github.com/Axiotrel/agents.md/actions/workflows/release.yml/badge.svg?branch=dev)](https://github.com/Axiotrel/agents.md/actions/workflows/release.yml?query=branch%3Adev)
+[![Inbox de issues](https://github.com/Axiotrel/agents.md/actions/workflows/issues-inbox.yml/badge.svg)](https://github.com/Axiotrel/agents.md/actions/workflows/issues-inbox.yml)
+[![Issues aprovadas — agenda](https://github.com/Axiotrel/agents.md/actions/workflows/approved-issues.yml/badge.svg?event=schedule)](https://github.com/Axiotrel/agents.md/actions/workflows/approved-issues.yml?query=event%3Aschedule)
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![OS: Ubuntu, macOS e Windows](https://img.shields.io/badge/OS-Ubuntu%20%7C%20macOS%20%7C%20Windows-4c566a)](#plataformas-runtimes-e-hooks)
 [![Hooks: core, release, publish e dev-live](https://img.shields.io/badge/Hooks-core%20%7C%20release%20%7C%20publish%20%7C%20dev--live-6f42c1)](#plataformas-runtimes-e-hooks)
-[![GitHub Release](https://img.shields.io/github/v/release/jcempro/agents.md?display_name=tag&sort=semver)](https://github.com/jcempro/agents.md/releases/latest)
-[![Licença MPL-2.0](https://img.shields.io/github/license/jcempro/agents.md)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/Axiotrel/agents.md?display_name=tag&sort=semver)](https://github.com/Axiotrel/agents.md/releases/latest)
+[![Licença MPL-2.0](https://img.shields.io/github/license/Axiotrel/agents.md)](LICENSE)
 
 # Axiotrel — agents-governance
 
@@ -45,14 +45,14 @@ Governança operacional portátil para agentes de IA, distribuída como contrato
 <!-- agents:normative-metrics:start -->
 ### Métricas do grafo normativo
 
-Tokenizer exato: `tiktoken 0.13.0` (`o200k_base`, alvo `gpt-4o`); revisão `03fb1d7`; fonte `bad8d686486d`. [Mapa completo](src/.ia.rules/generated/normative-map.md).
+Tokenizer exato: `tiktoken 0.13.0` (`o200k_base`, alvo `gpt-4o`); revisão `ec5830d`; fonte `a5d99cda5886`. [Mapa completo](src/.ia.rules/generated/normative-map.md).
 
 O desvio padrão é populacional e considera uma observação por rota válida.
 
 | Terminal | Rotas | Mínimo | Média | Mediana | Desvio padrão | Máximo |
 |---|---:|---:|---:|---:|---:|---:|
-| Folha | 40 | 499 | 1592.85 | 1163.5 | 1391.36 | 8627 |
-| Híbrido | 6 | 400 | 1280.83 | 1480.5 | 519.39 | 1867 |
+| Folha | 40 | 499 | 1595.47 | 1163.5 | 1392.46 | 8627 |
+| Híbrido | 6 | 400 | 1298.33 | 1480.5 | 533.71 | 1867 |
 <!-- agents:normative-metrics:end -->
 
 ## Contratos de scripts
@@ -257,7 +257,7 @@ O último comando deve retornar sucesso: `main` está no mesmo commit de `dev` o
 
 ## Repositório
 
-[jcempro/agents.md](https://github.com/jcempro/agents.md), migrado de [JeanCarloEM/agents.md](https://github.com/JeanCarloEM/agents.md).
+[Axiotrel/agents.md](https://github.com/Axiotrel/agents.md), transferido de `jcempro/agents.md` e anteriormente mantido em [JeanCarloEM/agents.md](https://github.com/JeanCarloEM/agents.md).
 
 ## Licença
 
